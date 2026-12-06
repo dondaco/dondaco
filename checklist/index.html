@@ -119,4 +119,12 @@ $('raz').onclick=()=>{if(confirm('Tout décocher ?')){ALL.forEach(i=>delete S[i.
 $('pdf').onclick=()=>{$('print').innerHTML=`<h2 style="font:700 18pt Arial;margin:0 0 3mm">Checklist pré-release${S.titre?' · '+esc(S.titre):''}</h2><p>${S.date?'Sortie : '+new Date(S.date+'T12:00:00').toLocaleDateString('fr-BE'):''}</p>`+SECS.map(s=>`<h3>${s.n}</h3><ul>${s.items.map(it=>{const d=dueOf(it);return `<li>${S[it.k]?'☑':'☐'} <b>${esc(it.t)}</b>${d?' (avant le '+d.toLocaleDateString('fr-BE')+')':' (J-'+it.j+')'} : ${esc(it.c)}</li>`}).join('')}</ul>`).join('')+`<p style="font-size:9pt;color:#555">Outil gratuit DONDA⁺ Skool.</p>`;window.print()};
 render();
 }
-</script></body></html>
+</script>
+<style id="theme-clair">
+/* généré par outils/theme-clair.py (thème clair par défaut, html.sombre = foncé) */
+html:root:not(.sombre){--bg:#fcf8f5;--pan:#faf5f1;--win:#f8f3ed;--os:#45301c;--gris:#907155;--ambre:#b87511;--dore:#c26300;--filet:rgba(174,111,45,.22);--vert:#59af3d;--rouge:#ac3618}
+:where(html:not(.sombre)) body{background:radial-gradient(70% 40% at 50% 0%,#faf2eb,var(--bg) 70%)}
+:where(html:not(.sombre)) .it input:checked::after{color:#fcf6f2}
+:where(html:not(.sombre)) .btn{color:#fcf6f2}
+</style>
+</body></html>
