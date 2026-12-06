@@ -1,0 +1,122 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist pré-release · DONDA⁺ Skool</title>
+<meta name="description" content="Outil gratuit : ta checklist pré-release. Tu mets ta date de sortie, l'outil te donne la date limite de chaque étape.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0603;--pan:#16120d;--win:#1e1812;--os:#f4ede2;--gris:#b3a491;--ambre:#e8a33d;--dore:#f5c400;--filet:rgba(207,158,83,.22);--vert:#8fce7a;--rouge:#e0603f}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg)}
+body{margin:0;background:radial-gradient(70% 40% at 50% 0%,#2a1707,var(--bg) 70%);color:var(--os);font:16px/1.55 Inter,Arial,sans-serif;min-height:100vh;min-height:100dvh;overflow-x:clip}
+.w{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+.sys{font:700 13px 'Courier New',monospace;letter-spacing:.08em;color:var(--ambre);margin:0}
+h1{font:400 clamp(40px,8vw,64px)/1 Anton;margin:10px 0 10px}h1 i{font-style:normal;color:var(--dore)}
+h2{font:400 26px/1.1 Anton;margin:0}
+.lead{opacity:.9;max-width:640px;margin:0}
+.win{background:var(--pan);border:1px solid var(--filet);border-radius:14px;padding:18px;margin-top:16px}
+label{display:block;font:700 12px 'Courier New',monospace;letter-spacing:.08em;color:var(--gris);text-transform:uppercase;margin-bottom:6px}
+input[type=date],input[type=text]{width:100%;background:var(--win);color:var(--os);border:1px solid var(--filet);border-radius:8px;padding:12px;font:500 16px Inter;min-height:46px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ambre);outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar{height:10px;border-radius:6px;background:var(--win);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ambre),var(--dore));background:linear-gradient(90deg in oklch,var(--ambre),var(--dore));transition:width .3s}
+.prog{display:flex;justify-content:space-between;gap:10px;font:700 14px 'Courier New',monospace;margin-top:12px}
+.sec{margin-top:22px}
+.sec .head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.it{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px;border:1px solid var(--filet);border-radius:12px;background:var(--pan);margin-top:8px}
+.it input{appearance:none;width:26px;height:26px;border:2px solid var(--ambre);border-radius:7px;margin:2px 0 0;cursor:pointer;display:grid;place-items:center}
+.it input:checked{background:var(--ambre)}
+.it input:checked::after{content:"✓";color:#150b03;font-weight:700;font-size:17px}
+.it b{display:block;font-weight:600}
+.it.done b{text-decoration:line-through;opacity:.6}
+.it p{margin:4px 0 0;font-size:14px;color:var(--gris)}
+.it a{color:var(--ambre)}
+.due{font:700 12px 'Courier New',monospace;white-space:nowrap;text-align:right;color:var(--gris)}
+.due.late{color:var(--rouge)}.due.soon{color:var(--dore)}.due.ok{color:var(--vert)}
+.btn{font:400 20px Anton;letter-spacing:.03em;background:var(--ambre);color:#150b03;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:50px}
+.btn:hover{background:var(--dore)}
+.btn.ghost{background:transparent;color:var(--ambre);border:1px solid var(--filet)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.note{font-size:13px;color:var(--gris)}
+.pro{border-color:var(--ambre)}.pro b{color:var(--dore)}.pro a{color:var(--ambre)}
+@media(max-width:640px){.g2{grid-template-columns:1fr}.it{grid-template-columns:30px minmax(0,1fr)}.due{grid-column:2;text-align:left}}
+#print{display:none}
+@media print{body{background:#fff;color:#000}.w>*:not(#print){display:none!important}#print{display:block;font:11pt/1.45 Arial,sans-serif;color:#000}#print h3{margin:5mm 0 2mm;font-size:12pt}#print li{margin:1mm 0}@page{size:A4;margin:14mm}}
+</style></head><body><div class="w">
+<p class="sys">&gt; DONDA⁺ SKOOL · OUTIL GRATUIT</p>
+<h1>Ta checklist <i>pré-release.</i></h1>
+<p class="lead">Un single, ça se prépare 4 à 6 semaines avant. Mets ta date de sortie : l'outil te donne la date limite de chaque étape. Tu coches au fur et à mesure, et tu sais toujours où t'en es.</p>
+
+<div class="win"><div class="g2">
+  <div><label for="t">Titre du morceau</label><input id="t" type="text" placeholder="Ex. Neige en été"></div>
+  <div><label for="d">Date de sortie</label><input id="d" type="date"></div>
+</div>
+<p class="note" id="conseil" style="margin:10px 0 0"></p>
+<div class="prog"><span id="pt">0 / 0 prêt</span><span id="pp">0 %</span></div>
+<div class="bar"><i id="pb"></i></div></div>
+
+<div id="list"></div>
+
+<div class="acts"><button class="btn" id="pdf" type="button">IMPRIMER / PDF</button><button class="btn ghost" id="raz" type="button">Tout décocher</button></div>
+<p class="note">Tes coches restent sur cet appareil (rien n'est envoyé). Pour le PDF : choisis « Enregistrer en PDF » dans la fenêtre d'impression.</p>
+
+<div class="win pro"><p class="sys" style="margin-bottom:8px">&gt; DANS LA DONDA⁺ SKOOL</p>
+<p><b>Ta sortie, on la prépare ensemble.</b> Dans l'étape DROP de mon accompagnement, on construit ton plan de sortie, ton calendrier de contenus et ton pitch, et on en parle chaque semaine en appel.</p>
+<p style="margin:0"><a id="join" href="https://www.skool.com/studio-virtuel-8936/about">Rejoindre la DONDA⁺ Skool (c'est gratuit) →</a></p></div>
+<div id="print"></div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+// j = nombre de jours avant la sortie (date limite)
+const SECS=[
+ {n:'1 · Le son',items:[
+  {k:'master',j:42,t:'Le master final',c:'Le mix et le master sont validés, écoutés sur plusieurs systèmes (casque, voiture, téléphone). Plus de retouche après ça.'},
+  {k:'titre',j:42,t:'Le titre',c:'Le titre définitif, écrit exactement comme il sera partout (majuscules, feat., accents).'},
+  {k:'pochette',j:35,t:'La pochette',c:'3000 × 3000 px, sans texte flou ni logo de réseau social. Elle doit se lire en tout petit, sur un téléphone.'},
+  {k:'credits',j:35,t:'Les crédits',c:'Qui a écrit, composé, produit, mixé, masterisé. Les noms exacts, tels qu\'ils apparaîtront sur les plateformes.'},
+  {k:'split',j:35,t:'Les pourcentages de droits d\'auteur',c:'Mets-vous d\'accord AVANT la sortie, par écrit. Je vois trop souvent des embrouilles après coup.',lien:['Mon outil Split Sheet gratuit','https://dondaco.github.io/dondaco/split/']}]},
+ {n:'2 · La distribution',items:[
+  {k:'datesortie',j:42,t:'La date de sortie',c:'Un vendredi, c\'est le jour des nouveautés sur les plateformes. Et choisis une date où tu es disponible pour la défendre.'},
+  {k:'upload',j:28,t:'L\'envoi chez ton distributeur',c:'Envoie le morceau plusieurs semaines avant la sortie : la validation peut prendre du temps, et sans ça, pas de pitch Spotify.'},
+  {k:'presave',j:21,t:'Le lien pre-save',c:'Tes fans ajoutent le morceau à leur bibliothèque avant la sortie : le jour J, il arrive direct chez eux. Mais un pre-save sans contenu, sans histoire, ça sert à rien.'},
+  {k:'pitch',j:21,t:'Ton pitch Spotify',c:'Depuis Spotify for Artists. Au moins 7 jours avant la sortie pour la Release Radar de tes followers, mais plus tôt c\'est fait, plus les éditeurs ont le temps de t\'écouter.'}]},
+ {n:'3 · Le contenu',items:[
+  {k:'plan',j:28,t:'Ton plan de contenu',c:'Quoi poster, quel jour, avant, pendant et après la sortie. Tu ne décides pas tout au dernier moment.'},
+  {k:'teasers',j:21,t:'Les teasers',c:'Des extraits qui donnent envie : le refrain, une ligne forte, les coulisses de la session.'},
+  {k:'reels',j:14,t:'Les réels et les TikToks',c:'Prépare-en plusieurs d\'avance, pour ne pas être à court le jour J et la semaine qui suit.'},
+  {k:'visuels',j:14,t:'Les visuels',c:'Photos, canvas Spotify, stories prêtes à poster. Le même univers que la pochette.'}]},
+ {n:'4 · Les contacts',items:[
+  {k:'fans',j:14,t:'Tes fans et tes proches',c:'La liste des gens à prévenir en premier : ce sont eux qui lancent la machine.'},
+  {k:'medias',j:14,t:'Les médias et les pages',c:'Les petites pages et blogs qui partagent ton style. Un message court et personnel, avec ton lien.'},
+  {k:'playlists',j:14,t:'Les playlists',c:'Les playlists indépendantes qui collent à ton son. Et tu ne paies jamais pour des écoutes.'},
+  {k:'salles',j:7,t:'Les salles et les autres artistes',c:'Les lieux où tu veux jouer, les artistes avec qui tu veux collaborer : ta sortie, c\'est une bonne raison de leur écrire.'}]}
+];
+const ALL=SECS.flatMap(s=>s.items);
+let S={};try{S=JSON.parse(localStorage.getItem('prerelease')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('prerelease',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=d=>d.toLocaleDateString('fr-BE',{weekday:'short',day:'numeric',month:'short'});
+function dueOf(it){if(!S.date)return null;const d=new Date(S.date+'T12:00:00');d.setDate(d.getDate()-it.j);return d}
+function render(){
+ const today=new Date();today.setHours(12,0,0,0);
+ $('list').innerHTML=SECS.map(s=>`<div class="sec"><div class="head"><h2>${s.n}</h2><span class="sys">${s.items.filter(i=>S[i.k]).length}/${s.items.length}</span></div>${s.items.map(it=>{
+  const d=dueOf(it);let cls='',txt=`J-${it.j}`;
+  if(d){const diff=Math.round((d-today)/864e5);txt=`avant le ${fmt(d)}`;cls=S[it.k]?'ok':diff<0?'late':diff<=3?'soon':'';if(!S[it.k]&&diff<0)txt=`en retard · ${fmt(d)}`}
+  if(S[it.k])txt='✓ prêt';
+  return `<div class="it${S[it.k]?' done':''}"><input type="checkbox" data-k="${it.k}" ${S[it.k]?'checked':''} aria-label="${esc(it.t)}"><div><b>${esc(it.t)}</b><p>${esc(it.c)}${it.lien?` <a href="${it.lien[1]}" target="_blank" rel="noopener">${esc(it.lien[0])} →</a>`:''}</p></div><span class="due ${cls}">${txt}</span></div>`}).join('')}</div>`).join('');
+ const n=ALL.filter(i=>S[i.k]).length,p=Math.round(n/ALL.length*100);
+ $('pt').textContent=`${n} / ${ALL.length} prêt`;$('pp').textContent=p+' %';$('pb').style.width=p+'%';
+ let c='Mets ta date de sortie pour voir tes dates limites.';
+ if(S.date){const days=Math.round((new Date(S.date+'T12:00:00')-today)/864e5);
+  c=days<0?'Ta date de sortie est passée : bravo si c\'est sorti ! Garde la liste pour ta prochaine sortie.':days<28?`Sortie dans ${days} jours : c'est court. Priorité à l'envoi au distributeur et au pitch Spotify, le reste suit.`:days<=42?`Sortie dans ${days} jours : t'es dans les temps.`:`Sortie dans ${days} jours : parfait, t'as le temps de bien faire les choses.`}
+ if(p===100)c='Tout est prêt. Il reste le plus important : défendre ton son le jour J. 🔥';
+ $('conseil').textContent=c;
+}
+$('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;save();render()});
+$('d').value=S.date||'';$('t').value=S.titre||'';
+$('d').addEventListener('change',()=>{S.date=$('d').value;save();render()});
+$('t').addEventListener('input',()=>{S.titre=$('t').value;save()});
+$('raz').onclick=()=>{if(confirm('Tout décocher ?')){ALL.forEach(i=>delete S[i.k]);save();render()}};
+$('pdf').onclick=()=>{$('print').innerHTML=`<h2 style="font:700 18pt Arial;margin:0 0 3mm">Checklist pré-release${S.titre?' · '+esc(S.titre):''}</h2><p>${S.date?'Sortie : '+new Date(S.date+'T12:00:00').toLocaleDateString('fr-BE'):''}</p>`+SECS.map(s=>`<h3>${s.n}</h3><ul>${s.items.map(it=>{const d=dueOf(it);return `<li>${S[it.k]?'☑':'☐'} <b>${esc(it.t)}</b>${d?' (avant le '+d.toLocaleDateString('fr-BE')+')':' (J-'+it.j+')'} : ${esc(it.c)}</li>`}).join('')}</ul>`).join('')+`<p style="font-size:9pt;color:#555">Outil gratuit DONDA⁺ Skool.</p>`;window.print()};
+render();
+}
+</script></body></html>
