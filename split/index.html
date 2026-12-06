@@ -72,4 +72,15 @@ $('print').innerHTML=`<h2>SPLIT SHEET</h2><p><b>Titre :</b> ${esc($('t').value)}
 <table><tr><th>Nom</th><th>Rôle</th><th>Paroles %</th><th>Musique %</th><th>Société</th><th>Signature</th></tr>${a.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.r)}</td><td>${x.p}</td><td>${x.m}</td><td>${esc(x.s)}</td><td class="sig"></td></tr>`).join('')}</table>
 <p>Les soussignés confirment la répartition ci-dessus des droits d'auteur (paroles et musique) de l'œuvre. Fait le ${new Date().toLocaleDateString('fr-BE')}.</p><p style="font-size:9pt;color:#555">Modèle gratuit STUDIO_OS. Ne remplace pas le dépôt auprès de votre société de gestion ni un avis juridique.</p>`;window.print()};
 row({r:'Auteur-compositeur'});row({r:'Beatmaker / producteur'});tot();
-</script></body></html>
+</script>
+<style id="theme-clair">
+/* généré par outils/theme-clair.py (thème clair par défaut, html.sombre = foncé) */
+html:root:not(.sombre){--bg:#fcf8f5;--pan:#faf5f1;--ambre:#aa690e;--dore:#b96f23;--os:#58402a;--gris:#7c786b;--filet:rgba(170,105,14,.45);--rouge:#ac3618}
+:where(html:not(.sombre)) body{background:radial-gradient(70% 50% at 50% 0%,#faf2eb,var(--bg) 70%)}
+:where(html:not(.sombre)) input,:where(html:not(.sombre)) select{background:#fbf7f4;border:1px solid rgba(174,111,45,.22)}
+:where(html:not(.sombre)) .row{border-bottom:1px solid rgba(174,111,45,.12)}
+:where(html:not(.sombre)) .row button.x{border:1px solid rgba(174,111,45,.22)}
+:where(html:not(.sombre)) .btn{color:#fcf6f2}
+:where(html:not(.sombre)) .ok{color:#59af3d}
+</style>
+</body></html>
