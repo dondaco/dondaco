@@ -218,7 +218,7 @@ html:root:not(.sombre) input,html:root:not(.sombre) select,html:root:not(.sombre
 </head><body>
 <div class="wrap">
   <header>
-    <span class="tag">&gt; STUDIO OS · guide gratuit · Donda Cruz</span>
+    <span class="tag">&gt; DONDA⁺ SKOOL · guide gratuit</span>
     <h1>Tes 500 premiers euros <span>avec ta musique</span></h1>
     <p class="lead" id="lead"></p>
   </header>
@@ -293,7 +293,7 @@ html:root:not(.sombre) input,html:root:not(.sombre) select,html:root:not(.sombre
     </div>
   </div>
 
-  <footer>&gt; STUDIO OS · Donda Cruz, ingé son et coach d'artistes_</footer>
+  <footer>&gt; DONDA⁺ Skool · Donda, ingé son et coach d'artistes_</footer>
 </div>
 
 <script src="etapes.js"></script>
@@ -429,7 +429,7 @@ html:root:not(.sombre) input,html:root:not(.sombre) select,html:root:not(.sombre
   }
   $('commit').addEventListener('click',()=>{if(!st.chosen.length)return;st.committed=true;save();show();window.scrollTo({top:0,behavior:'smooth'})});
   $('edit').addEventListener('click',()=>{st.committed=false;save();show()});
-  if(window.IN_TDB){ const dl=document.getElementById('deal'); if(dl) dl.hidden=false; document.querySelectorAll('.end,.home').forEach(e=>e.hidden=true); const t=document.querySelector('header .tag'); if(t) t.textContent='> STUDIO OS · gagner de l\'argent avec ta musique'; }
+  if(window.IN_TDB){ const dl=document.getElementById('deal'); if(dl) dl.hidden=false; document.querySelectorAll('.end,.home').forEach(e=>e.hidden=true); const t=document.querySelector('header .tag'); if(t) t.textContent='> DONDA⁺ SKOOL · gagner de l\'argent avec ta musique'; }
   let tsel=0; const ET=window.ETAPES||[];
   function renderTrk(){ const t=$('trk'), p=$('stg'); if(!t||!ET.length){ if(t) t.closest('.end') && (t.hidden=p.hidden=true); return; } t.textContent='';
     ET.forEach((e,i)=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.setAttribute('aria-selected',String(i===tsel)); b.textContent=e.name; b.onclick=()=>{tsel=i;renderTrk();}; t.append(b); });
