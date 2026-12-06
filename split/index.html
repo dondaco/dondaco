@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Split Sheet · STUDIO_OS</title>
+<title>Split Sheet · DONDA⁺ Skool</title>
 <meta name="description" content="Outil gratuit : remplis ta split sheet (répartition des droits d'un morceau) et télécharge-la en PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -30,7 +30,7 @@ input:focus,select:focus{outline:2px solid var(--ambre);border-color:transparent
 #print h2{font:700 20pt Arial;margin:0 0 4mm}#print table{width:100%;border-collapse:collapse;margin:4mm 0}#print td,#print th{border:1px solid #999;padding:2mm;text-align:left;font-size:10pt}
 #print .sig{height:14mm}@page{size:A4;margin:14mm}}
 </style></head><body><div class="w">
-<div class="sys">&gt; STUDIO_OS · OUTIL GRATUIT</div>
+<div class="sys">&gt; DONDA⁺ SKOOL · OUTIL GRATUIT</div>
 <h1>Ta split sheet, <i>en 5 minutes.</i></h1>
 <p class="lead">Une page, signée par tout le monde, qui dit qui a fait quoi sur le morceau et qui touche quelle part. Remplis, vérifie que ça fait 100 %, télécharge le PDF, faites signer.</p>
 
@@ -70,7 +70,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 $('pdf').onclick=()=>{if(!tot()&&!confirm('Les totaux ne font pas 100 %. Télécharger quand même ?'))return;const a=all().filter(x=>x.n);
 $('print').innerHTML=`<h2>SPLIT SHEET</h2><p><b>Titre :</b> ${esc($('t').value)}<br><b>Artiste :</b> ${esc($('ar').value)}<br><b>Date :</b> ${esc($('d').value)} · <b>Version :</b> ${esc($('v').value)}<br><b>Label / éditeur :</b> ${esc($('lab').value||'Aucun')}</p>
 <table><tr><th>Nom</th><th>Rôle</th><th>Paroles %</th><th>Musique %</th><th>Société</th><th>Signature</th></tr>${a.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.r)}</td><td>${x.p}</td><td>${x.m}</td><td>${esc(x.s)}</td><td class="sig"></td></tr>`).join('')}</table>
-<p>Les soussignés confirment la répartition ci-dessus des droits d'auteur (paroles et musique) de l'œuvre. Fait le ${new Date().toLocaleDateString('fr-BE')}.</p><p style="font-size:9pt;color:#555">Modèle gratuit STUDIO_OS. Ne remplace pas le dépôt auprès de votre société de gestion ni un avis juridique.</p>`;window.print()};
+<p>Les soussignés confirment la répartition ci-dessus des droits d'auteur (paroles et musique) de l'œuvre. Fait le ${new Date().toLocaleDateString('fr-BE')}.</p><p style="font-size:9pt;color:#555">Modèle gratuit DONDA⁺ Skool. Ne remplace pas le dépôt auprès de votre société de gestion ni un avis juridique.</p>`;window.print()};
 row({r:'Auteur-compositeur'});row({r:'Beatmaker / producteur'});tot();
 </script>
 <style id="theme-clair">
