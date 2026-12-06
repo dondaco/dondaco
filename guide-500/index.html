@@ -197,6 +197,22 @@ h1,h2{color:var(--os)!important;text-shadow:none!important}
 
 h1 span{color:var(--dore)!important}
 
+/* STUDIO OS · DA V4 CLAIRE (décision de Donda, 06/12/2026)
+   Thème clair par défaut pour les pages publiques et le tableau de bord artiste.
+   Le thème foncé revient avec la classe « sombre » sur <html> (bouton du tableau de bord artiste).
+   Le tableau de bord Studio OS de Donda, les réels, les PAI et les couvertures restent foncés. */
+html:root:not(.sombre){
+  color-scheme:light;
+  --ambre:#b8690f; --encre:#ffffff; --dore:#c2700c; --rouille:#c2412a; --os:#2a1c10; --gris:#7a6a58; --trait:#d9cbb4;
+  --bg:#f5efe4; --panel:#fffaf2; --card:#fffaf2; --screen:#fdf6ea; --soft:#f3e8d6;
+  --line:rgba(120,80,30,.18); --fg:#2a1c10; --dim:#6f5f4c; --muted:#6f5f4c; --grey:#8a7a66;
+  --amber:#b8690f; --amber-soft:#c97a12; --accent:#b8690f; --accent2:#c2700c; --accent-ink:#ffffff; --ink:#ffffff;
+  --cut:#c2412a; --hot:#c2412a; --ok:#3f8a2e; --okbg:#e8f1dc; --okbg2:#f1f6ea; --gauge-bg:#eadfcb;
+}
+html:root:not(.sombre),html:root:not(.sombre) body{background:radial-gradient(120% 60% at 50% 0%,#fbe3bf 0%,#f7ecdc 40%,#f5efe4 100%) fixed,#f5efe4!important;color:var(--fg)}
+html:root:not(.sombre) .win,html:root:not(.sombre) .card,html:root:not(.sombre) .panel{box-shadow:0 1px 2px rgba(60,35,10,.06),0 8px 24px rgba(60,35,10,.06)}
+html:root:not(.sombre) input,html:root:not(.sombre) select,html:root:not(.sombre) textarea{background:#fffdf8;color:var(--fg);border-color:rgba(120,80,30,.25)}
+
 </style>
 
 </head><body>
@@ -441,4 +457,15 @@ h1 span{color:var(--dore)!important}
   $('homebtn').addEventListener('click',()=>{const h=$('homehelp');h.hidden=!h.hidden;$('homebtn').setAttribute('aria-expanded',String(!h.hidden))});
 })();
 </script>
+<style id="theme-clair">
+/* généré par outils/theme-clair.py (thème clair par défaut, html.sombre = foncé) */
+:where(html:not(.sombre)) .gauge{box-shadow:inset 0 1px 3px rgba(60,35,10,0.100)}
+:where(html:not(.sombre)) .gauge i{background:linear-gradient(90deg,var(--accent),#ff8506);box-shadow:0 0 12px rgba(194,107,0,.45)}
+:where(html:not(.sombre)) .bar.won .gauge i{background:linear-gradient(90deg,#25742f,#4ab131);box-shadow:0 0 14px rgba(46,132,54,.5)}
+:where(html:not(.sombre)) .bar.won{box-shadow:0 8px 28px rgba(37,116,47,.22)}
+:where(html:not(.sombre)) .gwrap .tick{background:rgba(253,251,250,.28)}
+:where(html:not(.sombre)) .dmbtn{color:#231e1a}
+:where(html:not(.sombre)) .commit{box-shadow:0 6px 24px rgba(60,35,10,0.100)}
+:where(html:not(.sombre)) .deal{border:1px dashed rgba(86,186,56,.5)}
+</style>
 </body></html>
