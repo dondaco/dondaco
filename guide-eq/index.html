@@ -115,6 +115,22 @@ h1,h2{color:var(--os)!important;text-shadow:none!important}
 .ttl b{color:var(--dore)!important}
 @media print{html,body{background:#0b0603!important;background-attachment:scroll!important}}
 
+/* STUDIO OS · DA V4 CLAIRE (décision de Donda, 06/12/2026)
+   Thème clair par défaut pour les pages publiques et le tableau de bord artiste.
+   Le thème foncé revient avec la classe « sombre » sur <html> (bouton du tableau de bord artiste).
+   Le tableau de bord Studio OS de Donda, les réels, les PAI et les couvertures restent foncés. */
+html:root:not(.sombre){
+  color-scheme:light;
+  --ambre:#b8690f; --encre:#ffffff; --dore:#c2700c; --rouille:#c2412a; --os:#2a1c10; --gris:#7a6a58; --trait:#d9cbb4;
+  --bg:#f5efe4; --panel:#fffaf2; --card:#fffaf2; --screen:#fdf6ea; --soft:#f3e8d6;
+  --line:rgba(120,80,30,.18); --fg:#2a1c10; --dim:#6f5f4c; --muted:#6f5f4c; --grey:#8a7a66;
+  --amber:#b8690f; --amber-soft:#c97a12; --accent:#b8690f; --accent2:#c2700c; --accent-ink:#ffffff; --ink:#ffffff;
+  --cut:#c2412a; --hot:#c2412a; --ok:#3f8a2e; --okbg:#e8f1dc; --okbg2:#f1f6ea; --gauge-bg:#eadfcb;
+}
+html:root:not(.sombre),html:root:not(.sombre) body{background:radial-gradient(120% 60% at 50% 0%,#fbe3bf 0%,#f7ecdc 40%,#f5efe4 100%) fixed,#f5efe4!important;color:var(--fg)}
+html:root:not(.sombre) .win,html:root:not(.sombre) .card,html:root:not(.sombre) .panel{box-shadow:0 1px 2px rgba(60,35,10,.06),0 8px 24px rgba(60,35,10,.06)}
+html:root:not(.sombre) input,html:root:not(.sombre) select,html:root:not(.sombre) textarea{background:#fffdf8;color:var(--fg);border-color:rgba(120,80,30,.25)}
+
 </style>
 </head>
 <body>
@@ -172,4 +188,20 @@ h1,h2{color:var(--os)!important;text-shadow:none!important}
  const e=ET[tsel];p.innerHTML='<b>'+esc(e.name)+'</b><p>'+esc(e.goal)+'</p>';const ol=document.createElement('ol');e.items.forEach(it=>{const li=document.createElement('li');li.textContent=it.do||it.t;const tag=it.cours?'Chapitre DONDA⁺ Skool':it.appel?'Appel avec Donda':'';if(tag){const sp=document.createElement('span');sp.className='tagc';sp.textContent=tag;li.append(sp)}ol.append(li)});p.append(ol)}r()})();
 (async function(){const b=document.getElementById('dlb');try{const d=window.claude&&await window.claude.use('downloads');if(!d)return;b.addEventListener('click',async e=>{e.preventDefault();try{const blob=await (await fetch('guide-eq-vocal.pdf')).blob();await d.save({filename:'Guide EQ vocal - Dondacruz.pdf',data:blob});}catch(err){}});}catch(e){}})();
 </script>
+<style id="theme-clair">
+/* généré par outils/theme-clair.py (thème clair par défaut, html.sombre = foncé) */
+:where(html:not(.sombre)) .page{background:radial-gradient(120% 90% at 15% 0%,rgba(194,107,0,.10),transparent 60%),radial-gradient(90% 80% at 100% 100%,rgba(240,39,0,.07),transparent 60%),var(--bg)}
+:where(html:not(.sombre)) .ttl{text-shadow:0 0 18px rgba(194,107,0,.35)}
+:where(html:not(.sombre)) .screen{background:linear-gradient(rgba(35,30,26,.018) 50%,transparent 50%) 0 0/100% 4px,
+ radial-gradient(100% 120% at 50% 40%,#faf2ed,var(--screen) 70%,#fcf7f5);box-shadow:0 0 0 4px rgba(194,107,0,.08),0 0 40px rgba(194,107,0,.12),inset 0 0 60px rgba(60,35,10,0.100)}
+:where(html:not(.sombre)) .grid{background:linear-gradient(to bottom,rgba(255,147,36,.06) 1px,transparent 1px) 0 0/100% 12.5%}
+:where(html:not(.sombre)) .cell .y{text-shadow:0 0 12px rgba(86,186,56,.35)}
+:where(html:not(.sombre)) .cell .n{text-shadow:0 0 12px rgba(240,39,0,.3)}
+:where(html:not(.sombre)) .useless{background:repeating-linear-gradient(135deg,rgba(101,86,68,.07) 0 6px,transparent 6px 12px)}
+@media screen{:where(html:not(.sombre)) .dl a:hover{background:rgba(194,107,0,.12)}}
+:where(html:not(.sombre)) .end{background:#faf3ed}
+:where(html:not(.sombre)) .trk button[aria-selected="true"]{color:#fbf6f1}
+:where(html:not(.sombre)) .stg{background:#faf2ea}
+:where(html:not(.sombre)) .cta{color:#fbf6f1}
+</style>
 </body></html>
