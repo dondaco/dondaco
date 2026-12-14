@@ -22,7 +22,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .ph{display:block;text-decoration:none;color:var(--os);border:1px solid var(--filet);border-radius:10px;padding:10px;background:var(--win)}
 .ph span{display:block;font:400 18px/1.1 Anton}
-.ph small{font:700 12px 'Courier New',monospace;color:var(--gris)}
+.ph small{display:block;font:700 12px 'Courier New',monospace;color:var(--gris)}
 .ph.now{border-color:var(--ambre);box-shadow:inset 0 0 0 1px var(--ambre)}
 .ph.now small{color:var(--ambre)}
 .sec{margin-top:26px;scroll-margin-top:12px}
@@ -69,8 +69,8 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 <p class="note">Tes coches restent sur cet appareil (rien n'est envoyé). Pour le PDF : choisis « Enregistrer en PDF » dans la fenêtre d'impression.</p>
 
 <div class="win pro"><p class="sys" style="margin-bottom:8px">&gt; DANS LA DONDA⁺ SKOOL</p>
-<p><b>Ta sortie, on la prépare ensemble.</b> Dans l'étape DROP de ma méthode, on construit ton plan de sortie, ton calendrier de contenus et ton pitch, et on en parle chaque semaine en appel, avec des artistes au même stade que toi.</p>
-<div class="acts"><a class="btn" href="https://www.skool.com/studio-virtuel-8936/about" target="_blank" rel="noopener">REJOINDRE LA SKOOL (C'EST GRATUIT)</a><a class="btn ghost" href="https://dondaco.github.io/dondaco/liens/">MES AUTRES OUTILS GRATUITS</a></div></div>
+<p><b>Ta sortie, on la prépare ensemble.</b> Dans l'étape DROP de ma méthode, on construit ton plan de sortie, ton calendrier de contenus et ton pitch, et on en parle chaque semaine en appel, avec des artistes au même stade que toi. Et la Skool, c'est gratuit.</p>
+<div class="acts"><a class="btn" href="https://www.skool.com/studio-virtuel-8936/about" target="_blank" rel="noopener">REJOINDRE LA SKOOL</a><a class="btn ghost" href="https://dondaco.github.io/dondaco/liens/">MES AUTRES OUTILS GRATUITS</a></div></div>
 <div id="print"></div>
 </div>
 <script>
@@ -132,7 +132,7 @@ function render(){
   if(d){const diff=Math.round((d-today)/864e5);txt=`${lab(it.j)} · ${fmt(d)}`;cls=ok?'ok':diff<0?'late':diff<=3?'soon':'';if(!ok&&diff<0)txt=`en retard · ${fmt(d)}`}
   if(ok)txt='✓ fait';
   return `<div class="it${ok?' done':''}"><input type="checkbox" data-k="${it.k}" ${ok?'checked':''} aria-label="${esc(it.t)}"><div><b>${esc(it.t)}</b><p>${esc(it.c)}${it.lien?` <a href="${it.lien[1]}" target="_blank" rel="noopener">${esc(it.lien[0])} →</a>`:''}</p></div><span class="due ${cls}">${txt}</span></div>`}).join('')}</section>`).join('');
- $('phases').innerHTML=SECS.map(sec=>`<a class="ph${cur===sec.id?' now':''}" href="#${sec.id}"><span>${sec.court}</span><small>${cur===sec.id?'TU ES ICI · ':''}${sec.items.filter(i=>S.c[i.k]).length}/${sec.items.length}</small></a>`).join('');
+ $('phases').innerHTML=SECS.map(sec=>`<a class="ph${cur===sec.id?' now':''}" href="#${sec.id}"><span>${sec.court}</span><small>${sec.items.filter(i=>S.c[i.k]).length}/${sec.items.length}</small>${cur===sec.id?'<small>TU ES ICI</small>':''}</a>`).join('');
  const n=ALL.filter(i=>S.c[i.k]).length,p=Math.round(n/ALL.length*100);
  $('pt').textContent=`${n} / ${ALL.length} fait`;$('pp').textContent=p+' %';$('pb').style.width=p+'%';
  let c='Mets ta date de sortie pour voir la date de chaque étape.';
