@@ -1394,14 +1394,16 @@ P={...mod.params}; renderMods(); goStep(0,true); route(); loop();
 </style>
 <!-- verre:debut · Verre liquide, DA de la liste d’attente (Donda, 18/12). Fichiers publiés à côté : verre.css, verre.js, fonds/*.jpg -->
 <style id="verre-page">
-.wrap.verre{margin:20px auto 40px;padding:26px 24px 30px}
-@media(max-width:640px){.wrap.verre{margin:10px 8px 30px;padding:18px 12px 24px;border-radius:22px}}
+.wrap{padding:22px 16px 60px}
+html.verre-da :is(.btn.amb){background:#2a1c10!important;color:#fbf6ee!important;border:0!important;border-radius:18px!important;text-shadow:none!important;font-family:Inter,system-ui,sans-serif!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 6px 20px rgba(42,28,16,.25)!important}
+html.verre-da :is(.btn.amb):not(:disabled):hover{background:#4a2e14!important}
+html.verre-da.sombre :is(.btn.amb){background:#f6ecdf!important;color:#1a0d06!important}
 @media print{html.verre-on,html.verre-on body{background:#fff!important}
   .verre{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
   .verre::before,.verre::after{display:none!important}}
 </style>
 <link rel="stylesheet" href="verre.css">
-<script>window.VERRE={"verre": ".wrap", "cartes": ".mod,.rail,.rack,.labcta,.join,.homehelp", "boutons": ".btn.amb", "boutons2": ".btn:not(.amb),.linkb", "vivant": ".mod,.btn", "da": true};if(!window.IN_TDB){var s=document.createElement('script');s.src='verre.js';document.body.appendChild(s)}</script>
+<script>window.VERRE={"cartes": ".mod,.rail,.rack,.labcta,.join,.homehelp", "boutons": ".btn.amb", "boutons2": ".btn:not(.amb),.linkb", "vivant": ".mod,.btn", "da": true};if(!window.IN_TDB){var s=document.createElement('script');s.src='verre.js';document.body.appendChild(s)}</script>
 <link rel="stylesheet" href="morceau-tdb.css">
 <script>window.MORCEAU={"onglet": "Le Labo", "haut": ".wrap", "avant": "#labcta", "apercu": false};if(!window.IN_TDB){var m=document.createElement('script');m.src='morceau-tdb.js';document.body.appendChild(m)}</script>
 <!-- verre:fin -->
