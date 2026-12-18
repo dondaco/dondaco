@@ -108,15 +108,21 @@ html.verre-da .vd-carte{background:rgba(255,255,255,.55)!important;border:1px so
 html.verre-da .vd-titre{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:var(--vd-w,400)!important;letter-spacing:-.025em!important;text-transform:none!important;line-height:1.06}
 html.verre-da .vd-mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace!important;font-weight:500!important;letter-spacing:.14em}
 html.verre-da .vd-go.vd-go,html.verre-da .vd-pill.vd-pill{font-family:Inter,system-ui,sans-serif!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;border-radius:99px!important}
-html.verre-da .vd-go.vd-go{background:#2a1c10!important;color:#fbf6ee!important;border:0!important;box-shadow:0 6px 20px rgba(42,28,16,.25)!important}
+html.verre-da .vd-pill.vd-pill{font-size:15.5px!important;line-height:1.2!important;padding:12px 22px!important}
+html.verre-da .vd-go.vd-go{line-height:1.2!important;padding:12px 20px!important}
+/* bouton principal : le brun de « Continuer » sur l'accueil (choix de Donda, 18/12 : « brun comme l'accueil ») */
+html.verre-da .vd-go.vd-go{background:#2a1c10!important;color:#fbf6ee!important;border:0!important;border-radius:18px!important;text-shadow:none!important;font-family:Inter,system-ui,sans-serif!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 6px 20px rgba(42,28,16,.25)!important}
 html.verre-da .vd-go.vd-go:not(:disabled):hover{background:#4a2e14!important}
 html.verre-da .vd-go.vd-go:disabled{opacity:.35}
-html.verre-da .vd-pill.vd-pill{background:rgba(255,255,255,.5)!important;color:#2a1c10!important;border:1px solid rgba(120,70,20,.22)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)!important}
+html.verre-da .vd-pill.vd-pill{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.4))!important;color:#2a1c10!important;border:1px solid rgba(255,255,255,.7)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2px 4px rgba(120,60,10,.12),0 6px 16px -8px rgba(120,50,10,.35),0 0 0 1px rgba(120,70,20,.1)!important}
 html.verre-da .vd-champ{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.26))!important;border:1px solid rgba(120,70,20,.16)!important;border-radius:14px!important;
   box-shadow:inset 0 2px 5px rgba(60,30,5,.13),inset 0 0 0 1px rgba(60,30,5,.03)!important;color:#2a1c10!important}
 html.verre-da .vd-champ:focus{border-color:#b8690f!important;box-shadow:inset 0 2px 5px rgba(60,30,5,.13),0 0 0 4px rgba(184,105,15,.14)!important;outline:none}
 html.verre-da.sombre .vd-carte{background:rgba(52,24,9,.42)!important;border-color:rgba(255,226,190,.2)!important}
-html.verre-da.sombre .vd-go.vd-go{background:#ffecd2!important;color:#2a1c10!important}
+html.verre-da.sombre .vd-go.vd-go{background:#f6ecdf!important;color:#1a0d06!important}
+html.verre-da.sombre .vd-go.vd-go:not(:disabled):hover{background:#f6d690!important}
+html.verre-da.sombre .vd-pill.vd-pill{box-shadow:inset 0 1px 0 rgba(255,236,200,.25),inset 0 -2px 4px rgba(0,0,0,.3),0 6px 16px -8px rgba(0,0,0,.6)!important}
 html.verre-da.sombre .vd-pill.vd-pill,html.verre-da.sombre .vd-champ{background:rgba(22,9,3,.45)!important;color:#ffecd2!important;border-color:rgba(255,226,190,.25)!important}
 @media print{html.verre-da .verre{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   html.verre-da .vd-carte{background:#fff!important;box-shadow:none!important;border-color:#ddd!important}
@@ -126,3 +132,130 @@ html.verre-da .verre-monte{animation-name:verre-monte-net}
 @keyframes verre-monte-net{from{opacity:0;transform:translateY(14px)}}
 /* bas du fond un peu éclairci (le halo devient rouge foncé en bas) : texte lisible sur le verre */
 html.verre-da:not(.sombre):not(.verre-sombre) .verre-voile{background:linear-gradient(180deg,rgba(245,239,228,.06),rgba(245,239,228,.26) 70%,rgba(245,239,228,.34))}
+
+/* ===== v2 (Donda, 18/12 : « exactement la même ambiance que la page d'accueil », « des petits carrés en emboss ») =====
+   Composants repris tels quels de la liste d'attente (livrables/liste-attente) et du tableau de bord artiste (v5-da) :
+   cartes = verre .lg, champs = creusés v2, bouton principal = brun de « Continuer » (accueil), boutons secondaires = pilule de verre en relief,
+   cases à cocher = petit carré creusé, orange plein + coche blanche quand coché. */
+html.verre-da .vd-carte{
+  background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.20) 55%,rgba(255,255,255,.34))!important;
+  border:1px solid rgba(255,255,255,.6)!important;border-radius:18px!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 22px rgba(255,255,255,.22),0 12px 34px -14px rgba(120,50,10,.22),0 1px 2px rgba(120,50,10,.10)!important}
+html.verre-da .vd-champ{background:linear-gradient(180deg,rgba(110,40,0,.20),rgba(110,40,0,.07))!important;border:0!important;border-radius:16px!important;color:#2a1c10!important;
+  box-shadow:inset 0 2px 4px rgba(90,30,0,.24),inset 0 10px 18px -12px rgba(70,20,0,.45)!important}
+html.verre-da .vd-champ::placeholder{color:rgba(60,25,5,.45)}
+html.verre-da .vd-champ:focus{background:linear-gradient(180deg,rgba(110,40,0,.14),rgba(255,250,240,.25))!important;border:0!important;
+  box-shadow:inset 0 2px 4px rgba(90,30,0,.22),inset 0 10px 18px -12px rgba(70,20,0,.4),0 0 0 3px rgba(231,98,25,.18)!important;outline:none}
+html.verre-da select.vd-champ option{background:#fbf6ee;color:#2a1c10}
+html.verre-da input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;min-width:22px;margin:2px 0 0;padding:0;border:0!important;border-radius:7px!important;flex:none;cursor:pointer;
+  display:inline-grid;place-items:center;vertical-align:middle;
+  background:linear-gradient(180deg,rgba(110,40,0,.30),rgba(110,40,0,.12))!important;box-shadow:inset 0 2px 3px rgba(90,30,0,.38),inset 0 8px 12px -8px rgba(70,20,0,.6),0 1px 0 rgba(255,255,255,.7)!important;transition:background .2s,box-shadow .2s}
+html.verre-da input[type=checkbox]::after{content:none!important}
+html.verre-da input[type=checkbox]:checked{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat,linear-gradient(180deg,#ff8a2a,#d9560f)!important;
+  box-shadow:0 6px 14px -6px rgba(200,80,10,.8),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html.verre-da input[type=checkbox]:focus-visible{outline:2px solid #e76219;outline-offset:2px}
+html.verre-da input[type=radio]{accent-color:#e76219}
+html.verre-da .vd-texte{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important}
+html.verre-da.sombre .vd-champ{background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.04)),rgba(10,6,3,.42)!important;color:#ffecd2!important;
+  box-shadow:inset 1px 1px 1px -1px rgba(255,255,255,.55),inset 0 8px 16px -10px rgba(0,0,0,.7)!important}
+html.verre-da.sombre select.vd-champ option{background:#1a0d06;color:#ffecd2}
+html.verre-da.sombre input[type=checkbox]:not(:checked){background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,.2))!important;box-shadow:inset 0 2px 3px rgba(0,0,0,.6)!important}
+html.verre-da.sombre .vd-carte{background:linear-gradient(135deg,rgba(255,240,225,.16),rgba(255,240,225,.04) 55%,rgba(255,240,225,.09))!important;border-color:rgba(255,230,200,.22)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),0 14px 34px rgba(0,0,0,.45)!important}
+@media print{html.verre-da .vd-champ{background:#fff!important;box-shadow:inset 0 0 0 1px #ccc!important}
+  html.verre-da input[type=checkbox]{box-shadow:inset 0 0 0 1.5px #999!important;background:#fff!important}
+  html.verre-da input[type=checkbox]:checked{background:#333!important}}
+
+/* ===== v3 (Donda, 18/12 : « on n'a pas du tout la même DA que sur la page d'accueil ») =====
+   LA RÉFÉRENCE = la page d'accueil (livrables/liste-attente/index.html), CSS copié, pas imité :
+   fond halo seul (pas de voile, nuages, étoiles ni sélecteur), AUCUN panneau englobant (titres et textes posés sur le fond),
+   seules les cartes sont en verre (laiteux, comme l'aperçu du tableau de bord de l'accueil), h1 de l'accueil, étiquettes .lab,
+   bouton .go dans son plateau .bar.lg, champs creusés v2 de l'accueil. Plus aucun Courier visible. */
+@font-face{font-family:"Courier New";font-style:normal;font-weight:100 450;font-display:swap;src:url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2) format("woff2")}
+@font-face{font-family:"Courier New";font-style:normal;font-weight:451 900;font-display:swap;src:url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgsAXHNk.woff2) format("woff2")}
+@font-face{font-family:"Courier";font-style:normal;font-weight:100 450;font-display:swap;src:url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2) format("woff2")}
+@font-face{font-family:"Courier";font-style:normal;font-weight:451 900;font-display:swap;src:url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgsAXHNk.woff2) format("woff2")}
+
+/* fond : .bgimg + html.halo .bgimg::after + .blob + .grain de l'accueil */
+html.verre-da .vd-decor{background:#f5efe4}
+html.verre-da .vd-halo{position:absolute;inset:0;background:#f5efe4 center top/cover no-repeat;transform:scale(1.04);filter:saturate(1.05);animation:vd-drift 26s ease-in-out infinite alternate}
+@keyframes vd-drift{from{transform:scale(1.06) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-2%)}}
+@media (prefers-reduced-motion:reduce){html.verre-da .vd-halo{animation:none}}
+html.verre-da .vd-halo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,248,236,.25),rgba(255,248,236,0) 45%,rgba(60,15,0,0) 60%)}
+html.verre-da .vd-blob{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(60px);opacity:.35;mix-blend-mode:soft-light;background:radial-gradient(circle,#fff6e0,transparent 60%);left:-10vmax;top:-20vmax}
+html.verre-da .vd-grain{position:absolute;inset:-50%;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+html.verre-da .verre-choix{display:none!important}
+html.verre-da:not(.sombre):not(.verre-sombre){--v-fg:#2a1c10;--vd-dim:rgba(42,20,6,.74);--vd-faint:rgba(42,20,6,.55)}
+
+/* pas de panneau englobant : ce qui reste marqué .verre devient une carte */
+html.verre-da:not(.sombre):not(.verre-sombre) .verre,
+html.verre-da:not(.sombre):not(.verre-sombre) .vd-carte,
+html.verre-da:not(.sombre):not(.verre-sombre) .mtdb,
+html.verre-da:not(.sombre):not(.verre-sombre) .mtdb-bas{
+  /* verre laiteux : .app + .amain de l'aperçu du tableau de bord (accueil) */
+  background:linear-gradient(170deg,rgba(255,255,255,.46),rgba(255,255,255,.2)),linear-gradient(160deg,rgba(255,248,238,.5),rgba(255,214,160,.22) 60%,rgba(231,98,25,.18))!important;
+  -webkit-backdrop-filter:blur(26px) saturate(1.2);backdrop-filter:blur(26px) saturate(1.2);
+  border:1px solid rgba(255,255,255,.6)!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.5),0 6px 16px rgba(120,40,0,.08),0 30px 60px -30px rgba(120,35,0,.35)!important}
+
+/* titres : h1 de l'accueil */
+html.verre-da .vd-h1{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:400!important;font-size:clamp(34px,7.4vw,52px)!important;line-height:1.04!important;letter-spacing:-.025em!important;text-transform:none!important;text-wrap:balance}
+html.verre-da:not(.sombre):not(.verre-sombre) .vd-titre{color:#2a1c10!important;-webkit-text-fill-color:currentColor;background:none}
+html.verre-da:not(.sombre):not(.verre-sombre) .vd-titre :is(span,i,em,b,strong,mark){color:var(--vd-dim)!important;-webkit-text-fill-color:currentColor;background:none;font-style:normal;font-weight:inherit}
+
+/* étiquettes : .lab de l'accueil (Plex Mono, très espacé, brun) */
+html.verre-da .vd-mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace!important;font-weight:400!important;letter-spacing:.08em}
+html.verre-da .vd-mono.vd-lab{letter-spacing:.22em!important}
+html.verre-da:not(.sombre):not(.verre-sombre) .vd-mono.vd-lab-c{color:var(--vd-dim)!important}
+
+/* bouton principal : .go de l'accueil, tel quel, dans son plateau .bar.lg */
+html.verre-da .vd-go.vd-go{font-family:Inter,system-ui,sans-serif!important;font-size:15px!important;font-weight:500!important;line-height:1.2!important;color:#fbf6ee!important;background:#2a1c10!important;border:0!important;border-radius:18px!important;padding:12px 20px!important;box-shadow:0 6px 20px rgba(42,28,16,.25)!important;text-shadow:none!important;letter-spacing:0!important;transition:transform .18s cubic-bezier(.3,1.6,.5,1),background .2s}
+html.verre-da .vd-go.vd-go:not(:disabled):hover{background:#4a2e14!important}
+html.verre-da .vd-go.vd-go:disabled{opacity:.35!important;box-shadow:none!important}
+html.verre-da .vd-go.vd-go:active{transform:scale(.95)}
+html.verre-da .vd-plateau{position:relative;isolation:isolate;box-sizing:border-box;align-items:center;gap:12px;padding:8px;border-radius:26px;max-width:100%;
+  background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.20) 55%,rgba(255,255,255,.34));
+  -webkit-backdrop-filter:blur(20px) saturate(1.9) brightness(1.04);backdrop-filter:blur(20px) saturate(1.9) brightness(1.04);
+  border:1px solid rgba(255,255,255,.6);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 22px rgba(255,255,255,.22),0 12px 34px rgba(120,50,10,.16),0 1px 2px rgba(120,50,10,.12)}
+html.verre-da .vd-plateau::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;
+  background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,0) 35%,rgba(255,200,150,.5) 70%,rgba(255,255,255,.8));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+html.verre-da .vd-plateau>.vd-dans-plateau{margin:0!important;flex:1 1 auto;max-width:100%}
+html.verre-da .vd-plateau[style*="display: flex"]>.vd-dans-plateau{width:100%!important;justify-content:center}
+html.verre-da.sombre .vd-plateau,html.verre-da.verre-sombre .vd-plateau{background:rgba(255,236,214,.07);border-color:rgba(255,230,200,.22)}
+
+/* champs : creusés v2 de l'accueil (input.lg[type]), mêmes valeurs */
+html.verre-da:not(.sombre):not(.verre-sombre) .vd-champ{background:linear-gradient(180deg,rgba(110,40,0,.24),rgba(110,40,0,.08))!important;border:0!important;border-radius:18px!important;color:#2a1c10!important;
+  box-shadow:inset 0 2px 4px rgba(90,30,0,.26),inset 0 10px 18px -12px rgba(70,20,0,.5)!important;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+html.verre-da:not(.sombre):not(.verre-sombre) .vd-champ:focus{background:linear-gradient(180deg,rgba(110,40,0,.16),rgba(255,250,240,.25))!important;
+  box-shadow:inset 0 2px 4px rgba(90,30,0,.24),inset 0 10px 18px -12px rgba(70,20,0,.45),0 0 0 3px rgba(231,98,25,.18)!important}
+html.verre-da .vd-champ::placeholder{color:rgba(60,25,5,.45)}
+
+/* boutons secondaires : .pick de l'accueil (pilule de verre) */
+html.verre-da:not(.sombre):not(.verre-sombre) .vd-pill.vd-pill{background:rgba(255,250,242,.55)!important;border:1px solid rgba(120,70,20,.16)!important;color:#2a1c10!important;font-size:15px!important;padding:11px 17px!important;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:none!important}
+html.verre-da:not(.sombre):not(.verre-sombre) .vd-pill.vd-pill:hover{border-color:rgba(120,70,20,.30)!important}
+
+/* « morceau de ton tableau de bord » : même style */
+html.verre-da .mtdb,html.verre-da .mtdb-bas{--m-dim:rgba(42,20,6,.74);--m-amb:rgba(42,20,6,.74)}
+html.verre-da .mtdb-plus,html.verre-da .mtdb-k{font:400 11px/1.3 "IBM Plex Mono",ui-monospace,Menlo,monospace!important;letter-spacing:.22em!important;color:rgba(42,20,6,.74)!important}
+html.verre-da .mtdb-logo{color:#2a1c10}
+html.verre-da .mtdb-tabs span:not(.on){background:rgba(255,250,242,.55);border-color:rgba(120,70,20,.16)}
+html.verre-da .mtdb-tabs span.lock::after{color:rgba(42,20,6,.55)}
+html.verre-da .mtdb-bas h2{font-weight:400;letter-spacing:-.025em}
+html.verre-da .mtdb-cta{border-radius:18px;font-weight:500;font-size:15px}
+html.verre-da .vd-plateau~.vd-pill,html.verre-da .vd-pill:has(~.vd-plateau){align-self:center}
+/* texte hors cartes : brun sur le haut du halo, crème sur le bas rouge (verre.js pose vd-sur-rouge selon la place à l'écran) */
+html.verre-da .vd-libre{transition:color .35s ease}
+html.verre-da:not(.sombre):not(.verre-sombre) .vd-libre.vd-sur-rouge{color:rgba(253,246,236,.94)!important;-webkit-text-fill-color:currentColor}
+html.verre-da:not(.sombre):not(.verre-sombre) .vd-libre.vd-sur-rouge :not(input):not(select):not(textarea):not(button):not(.vd-go):not(.vd-pill){color:inherit!important}
+html.verre-da:not(.sombre):not(.verre-sombre) .vd-titre.vd-sur-rouge :is(span,i,em,b,strong,mark){color:rgba(253,246,236,.74)!important}
+html.verre-da:not(.sombre):not(.verre-sombre) .vd-dim{color:rgba(42,20,6,.74)!important}
+
+/* Donda 19/12 : pas de bordure épaisse autour des boutons foncés, pas d'animation bizarre au survol : le plateau devient invisible, le bouton ne bouge plus, seule sa couleur change */
+html.verre-da .vd-plateau{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.verre-da .vd-plateau::before,html.verre-da .vd-plateau::after{display:none!important}
+html.verre-da .vd-go.vd-go,html.verre-da .vd-go.vd-go:hover{transform:none!important}
+html.verre-da .vd-go.vd-go::before,html.verre-da .vd-go.vd-go::after{display:none!important}
+html.verre-da .vd-go.vd-go{transition:background .2s!important}
