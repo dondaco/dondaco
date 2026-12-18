@@ -23,6 +23,7 @@ input:focus,select:focus{outline:2px solid var(--ambre);border-color:transparent
 .pro{border-color:var(--ambre)}.pro b{color:var(--dore)}
 .pro a{color:var(--ambre)}
 .note{font-size:13px;color:var(--gris)}
+.suite{max-width:860px;margin:0 auto 60px;padding:0 16px}.suite>.win:first-child{margin-top:0}
 @media(max-width:640px){.g2,.g3{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.row .x{grid-column:span 2}}
 /* impression = la split sheet seule */
 #print{display:none}
@@ -47,15 +48,17 @@ input:focus,select:focus{outline:2px solid var(--ambre);border-color:transparent
 <div class="acts"><button class="btn ghost" id="add" type="button">+ Ajouter une personne</button>
 <button class="btn ghost" id="eq" type="button">Répartir à parts égales</button></div></div>
 
-<div class="acts"><button class="btn" id="pdf" type="button">TÉLÉCHARGER LE PDF</button><button class="btn ghost" id="raz" type="button">Tout effacer</button></div>
+<div class="acts"><button class="btn" id="pdf" type="button">Télécharger le PDF</button><button class="btn ghost" id="raz" type="button">Tout effacer</button></div>
 <p class="note">Le PDF : choisis « Enregistrer en PDF » dans la fenêtre d'impression. Rien n'est envoyé : tout reste sur ton appareil, et s'efface quand tu fermes la page.</p>
 
-<div class="win pro"><div class="sys">&gt; DANS TON TABLEAU DE BORD (PREMIUM)</div>
-<p><b>Garde tes collaborateurs et toutes tes split sheets</b> : tu ne retapes plus jamais les mêmes noms, tu retrouves chaque morceau, d'un appareil à l'autre. Avec tes autres outils (contrats, devis) et ta quête du moment.</p>
-<p><a href="https://www.skool.com/studio-virtuel-8936/about">Rejoindre la DONDA⁺ Skool (c'est gratuit) →</a></p></div>
 <p class="note">Ce document aide à se mettre d'accord. Il ne remplace pas le dépôt de tes œuvres auprès de ta société de gestion (Sabam, Sacem…) ni l'avis d'un juriste.</p>
 
 <div id="print"></div>
+</div>
+<div class="suite">
+
+
+
 </div>
 <script>
 const $=id=>document.getElementById(id);const R=$('rows');
@@ -85,15 +88,20 @@ html:root:not(.sombre){--bg:#fcf8f5;--pan:#faf5f1;--ambre:#aa690e;--dore:#b96f23
 </style>
 <!-- verre:debut · Verre liquide, DA de la liste d’attente (Donda, 18/12). Fichiers publiés à côté : verre.css, verre.js, fonds/*.jpg -->
 <style id="verre-page">
-.w.verre{margin:20px auto 40px;padding:26px 22px 30px}
-@media(max-width:640px){.w.verre{margin:10px 8px 30px;padding:18px 14px 24px;border-radius:22px}}
+.w{padding-top:22px}
+@media(max-width:640px){.suite{margin:0 8px 30px;padding:0}}
+.verre-on .suite{padding:0}
+html.verre-da :is(.btn:not(.ghost)){background:#2a1c10!important;color:#fbf6ee!important;border:0!important;border-radius:18px!important;text-shadow:none!important;font-family:Inter,system-ui,sans-serif!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 6px 20px rgba(42,28,16,.25)!important}
+html.verre-da :is(.btn:not(.ghost)):not(:disabled):hover{background:#4a2e14!important}
+html.verre-da.sombre :is(.btn:not(.ghost)){background:#f6ecdf!important;color:#1a0d06!important}
 @media print{html.verre-on,html.verre-on body{background:#fff!important}
+  .suite{display:none!important}
   .verre{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
   .verre::before,.verre::after{display:none!important}}
 </style>
 <link rel="stylesheet" href="verre.css">
-<script>window.VERRE={"verre": ".w", "cartes": ".win", "boutons": ".btn:not(.ghost)", "boutons2": ".btn.ghost", "vivant": ".btn", "da": true};if(!window.IN_TDB){var s=document.createElement('script');s.src='verre.js';document.body.appendChild(s)}</script>
+<script>window.VERRE={"cartes": ".win", "boutons": ".btn:not(.ghost)", "boutons2": ".btn.ghost", "vivant": ".btn", "da": true};if(!window.IN_TDB){var s=document.createElement('script');s.src='verre.js';document.body.appendChild(s)}</script>
 <link rel="stylesheet" href="morceau-tdb.css">
-<script>window.MORCEAU={"onglet": "Split sheet", "haut": ".w", "bas": ".w"};if(!window.IN_TDB){var m=document.createElement('script');m.src='morceau-tdb.js';document.body.appendChild(m)}</script>
+<script>window.MORCEAU={"plus": "Pour tes split sheets : tu gardes tes collaborateurs, tu ne retapes plus jamais les mêmes noms et tu retrouves chaque morceau, d’un appareil à l’autre.", "onglet": "Split sheet", "haut": ".w", "bas": ".suite"};if(!window.IN_TDB){var m=document.createElement('script');m.src='morceau-tdb.js';document.body.appendChild(m)}</script>
 <!-- verre:fin -->
 </body></html>
