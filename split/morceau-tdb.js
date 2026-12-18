@@ -20,9 +20,9 @@
 
   /* bandeau du haut */
   var haut=D.createElement('a');haut.className='mtdb';haut.href='#tdb-complet';
-  haut.setAttribute('aria-label','Ceci est un morceau de ton tableau de bord. Voir la version complète en bas de page.');
+  haut.setAttribute('aria-label','Ceci est un morceau de ton tableau de bord. Voir tous les outils en bas de page.');
   haut.innerHTML='<span class="mtdb-l1"><span class="mtdb-logo" aria-hidden="true">D<sup>+</sup></span><span class="mtdb-nom">Ton tableau de bord</span>'+
-    '<span class="mtdb-plus">Version complète ↓</span></span>'+
+    '<span class="mtdb-plus">Tous les outils ↓</span></span>'+
     '<span class="mtdb-tabs" aria-hidden="true">'+ONGLETS.map(function(o){return '<span class="'+(o===C.onglet?'on':'lock')+'">'+esc(o)+'</span>'}).join('')+'</span>'+
     '<span class="mtdb-msg">Ceci est un morceau de ton tableau de bord.</span>';
   var h=q(C.haut);if(h)h.insertBefore(haut,h.firstChild);else D.body.insertBefore(haut,D.body.firstChild);
@@ -34,7 +34,8 @@
   bas.innerHTML='<p class="mtdb-k">&gt; TON TABLEAU DE BORD</p>'+
     '<h2 id="mtdb-t">Cet outil est gratuit, en entier.</h2>'+
     '<p>Tu as entre les mains un morceau de ton tableau de bord : il marche en entier, sans compte.</p>'+
-    '<p>La version complète (Premium) réunit tous les outils au même endroit, avec le suivi : ta progression gardée d’une fois à l’autre, et la prochaine chose à faire à ton étape.</p>'+
+    '<p>Le tableau de bord Premium réunit tous les outils au même endroit, avec le suivi : ta progression gardée d’une fois à l’autre, et la prochaine chose à faire à ton étape.</p>'+
+    (C.plus?'<p>'+esc(C.plus)+'</p>':'')+
     (C.apercu===false?'':
     '<p class="mtdb-hint">Le parcours en 4 étapes, dans la DONDA<sup>+</sup> Skool : touche une étape pour voir ce qu’on y fait.</p>'+
     '<div class="mtdb-trk" role="tablist" aria-label="Les 4 étapes"></div><div class="mtdb-stg" role="tabpanel"></div>'+
