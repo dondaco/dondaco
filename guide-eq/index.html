@@ -204,4 +204,16 @@ html:root:not(.sombre) input,html:root:not(.sombre) select,html:root:not(.sombre
 :where(html:not(.sombre)) .stg{background:#faf2ea}
 :where(html:not(.sombre)) .cta{color:#fbf6f1}
 </style>
+<!-- verre:debut · Verre liquide, DA de la liste d’attente (Donda, 18/12). Fichiers publiés à côté : verre.css, verre.js, fonds/*.jpg -->
+<style id="verre-page">
+.end.verre{border-radius:24px}
+.dl a{padding:9px 16px!important}
+@media screen{html.verre-on .page{border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(90,40,5,.5)}}
+@media print{html.verre-on,html.verre-on body{background:#fff!important}
+  .verre{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+  .verre::before,.verre::after{display:none!important}}
+</style>
+<link rel="stylesheet" href="verre.css">
+<script>window.VERRE={"verre": ".end", "garder": ".page", "boutons": ".cta", "boutons2": ".dl a", "vivant": ".cta,.dl a", "da": true};if(!window.IN_TDB){var s=document.createElement('script');s.src='verre.js';document.body.appendChild(s)}</script>
+<!-- verre:fin -->
 </body></html>

@@ -1,0 +1,128 @@
+/* STUDIO OS · verre liquide (validé par Donda le 17/12/2026, essai : outils/tableau-de-bord/essai-verre/)
+   À charger APRÈS les styles de la page (fin de <body>), avec verre.js juste après.
+   Fond fixe (#verre-fond) + voile + 3 nuages qui dérivent + étoiles, posés derrière la page (z-index -1).
+   .verre  = fenêtre de verre flou ; .vivant = monte au survol, s'enfonce au clic, onde de lumière.
+   Thème clair par défaut ; foncé avec la classe « sombre » (ou « verre-sombre ») sur <html>.
+   Lisibilité d'abord : verre teinté (sombre .42 + voile .46 ; clair .55/.72). */
+:root{
+  --v-fg:#2a1c10; --v-acc:#b8690f;
+  --v-glass:rgba(255,250,242,.55); --v-glass2:rgba(255,250,242,.72);
+  --v-edge:rgba(255,255,255,.65); --v-edge-hi:rgba(255,255,255,.95);
+  --v-shadow:0 24px 50px -26px rgba(90,50,10,.45);
+  --v-veil:rgba(245,239,228,.30); --v-bg:#f5efe4;
+  --v-reflet:rgba(255,255,255,.35);
+  --v-ease:cubic-bezier(.2,.8,.2,1); --v-spring:cubic-bezier(.34,1.56,.64,1);
+}
+html.sombre,html.verre-sombre{
+  --v-fg:#ffecd2; --v-acc:#ffbe5c;
+  --v-glass:rgba(22,9,3,.55); --v-glass2:rgba(52,24,9,.50); /* plus couvrant que l'essai (.42) : lisibilité sur les fonds clairs */
+  --v-edge:rgba(255,226,190,.30); --v-edge-hi:rgba(255,240,220,.60);
+  --v-shadow:0 24px 60px -28px rgba(10,4,0,.85);
+  --v-veil:rgba(17,9,4,.46); --v-bg:#110904;
+  --v-reflet:rgba(255,236,200,.22);
+}
+
+/* la page laisse voir le décor */
+html.verre-on.verre-on:root{background:var(--v-bg)!important}
+html.verre-on.verre-on:root body{background:transparent!important}
+
+/* décor */
+.verre-decor{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--v-bg)}
+#verre-fond{position:absolute;inset:-40px;background:var(--v-bg) center/cover no-repeat;filter:saturate(1.1);transition:opacity .6s var(--v-ease)}
+#verre-fond.charge{opacity:.001}
+.verre-voile{position:absolute;inset:0;background:var(--v-veil);transition:background .4s var(--v-ease)}
+.verre-nuage{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;mix-blend-mode:screen}
+html:not(.sombre):not(.verre-sombre) .verre-nuage{mix-blend-mode:soft-light;opacity:.7}
+.verre-n1{width:46vw;height:46vw;left:-8vw;top:10vh;background:radial-gradient(circle,#ffb46a,transparent 65%);animation:verre-derive 38s ease-in-out infinite alternate}
+.verre-n2{width:40vw;height:40vw;right:-6vw;top:-6vh;background:radial-gradient(circle,#ff7a4d,transparent 65%);animation:verre-derive 46s ease-in-out infinite alternate-reverse}
+.verre-n3{width:36vw;height:36vw;left:35vw;bottom:-14vh;background:radial-gradient(circle,#ffd9a0,transparent 65%);animation:verre-derive 52s ease-in-out infinite alternate}
+@keyframes verre-derive{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,4vh) scale(1.12)}100%{transform:translate(-4vw,8vh) scale(.95)}}
+.verre-etoile{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff3dc;animation:verre-scint 3.4s ease-in-out infinite}
+@keyframes verre-scint{0%,100%{transform:scale(.6);opacity:.25}50%{transform:scale(1.15);opacity:.95}}
+
+/* le verre liquide (position laissée à la page si elle en a une : sticky, fixed…) */
+:where(.verre){position:relative}
+.verre{isolation:isolate;
+  background:linear-gradient(160deg,var(--v-glass2),var(--v-glass) 55%);
+  -webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+  border:1px solid var(--v-edge);
+  box-shadow:var(--v-shadow),inset 0 1px 0 var(--v-edge-hi),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 24px rgba(255,255,255,.04)}
+/* reflet qui suit la souris */
+.verre::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),var(--v-reflet),transparent 60%);transition:opacity .25s var(--v-ease)}
+/* bord qui s'allume du côté de la souris */
+.verre::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;padding:1px;opacity:0;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),var(--v-edge-hi),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:opacity .25s var(--v-ease)}
+.verre.vivant:hover::before,.verre.vivant:hover::after{opacity:1}
+
+/* survol et clic */
+.vivant{transition:transform .22s var(--v-ease),box-shadow .22s var(--v-ease),border-color .22s var(--v-ease),background-color .22s var(--v-ease),color .22s var(--v-ease);cursor:pointer}
+@media (hover:hover){.vivant:not(:disabled):hover{transform:translateY(-3px)}
+  .verre.vivant:hover{box-shadow:0 34px 70px -30px rgba(10,4,0,.55),inset 0 1px 0 var(--v-edge-hi)}}
+.vivant:not(:disabled):active{transform:translateY(0) scale(.97);transition-duration:.09s}
+.verre-ondes{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+.verre-onde{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--v-reflet),transparent 65%);transform:translate(-50%,-50%) scale(0);animation:verre-onde .6s var(--v-ease) forwards}
+@keyframes verre-onde{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+/* apparition en cascade (une seule fois, à l'ouverture) */
+.verre-monte{animation:verre-monte .7s var(--v-ease) backwards}
+@keyframes verre-monte{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+
+/* choix du fond : petite pastille en bas à droite */
+.verre-choix{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;font:500 12px/1.2 Inter,system-ui,sans-serif;color:var(--v-fg)}
+.verre-pastille{display:block;width:40px;height:40px;padding:0;border-radius:50%;cursor:pointer;
+  border:2px solid var(--v-edge-hi);background:var(--v-bg) center/cover no-repeat;
+  box-shadow:0 8px 22px -8px rgba(10,4,0,.6),0 0 0 1px rgba(0,0,0,.12);transition:transform .2s var(--v-spring)}
+.verre-pastille:hover{transform:scale(1.08)}
+.verre-pastille:focus-visible,.verre-vignettes button:focus-visible{outline:2px solid var(--v-acc);outline-offset:2px}
+.verre-vignettes{position:absolute;right:0;bottom:52px;width:min(316px,calc(100vw - 28px));padding:12px;border-radius:18px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;transform-origin:100% 100%;
+  transition:opacity .2s var(--v-ease),transform .3s var(--v-spring),visibility 0s}
+.verre-vignettes[hidden]{display:grid;opacity:0;visibility:hidden;transform:scale(.9) translateY(8px);pointer-events:none;transition:opacity .15s,transform .15s,visibility 0s .15s}
+.verre-vignettes p{grid-column:1/-1;margin:0 2px 2px;font-weight:600}
+.verre-vignettes button{position:relative;aspect-ratio:3/4;width:100%;padding:0;border-radius:10px;border:2px solid transparent;background:var(--v-bg) center/cover no-repeat;cursor:pointer;transition:transform .2s var(--v-spring),border-color .2s}
+.verre-vignettes button:hover{transform:translateY(-2px) scale(1.04)}
+.verre-vignettes button[aria-pressed=true]{border-color:var(--v-acc);box-shadow:0 0 0 3px rgba(232,154,44,.3)}
+.verre-vignettes button span{position:absolute;left:4px;right:4px;bottom:3px;font-size:10px;line-height:1.1;color:#fff;text-shadow:0 1px 3px #000;text-align:left}
+
+@media (prefers-reduced-motion:reduce){
+  .verre-nuage,.verre-etoile{display:none}
+  .verre-monte,.verre-onde{animation:none}
+  .vivant,.vivant:hover,.vivant:active{transform:none!important;transition:none}
+}
+@media print{.verre-decor,.verre-choix{display:none!important}html.verre-on.verre-on:root,html.verre-on.verre-on:root body{background:#fff!important}}
+
+/* ===== DA « liste d'attente » (Donda, 18/12 : « que tout ait cette DA ») — seulement avec VERRE.da (classe verre-da sur <html>)
+   Verre .lg (blanc, gradient de bord), titres Inter léger, étiquettes Plex Mono, boutons en pilule, champs creusés.
+   Les classes vd-* sont posées par verre.js (titres Anton → vd-titre, Courier → vd-mono, boutons → vd-go / vd-pill, cartes → vd-carte). */
+html.verre-da:not(.sombre):not(.verre-sombre){--v-glass:rgba(255,253,249,.50);--v-glass2:rgba(255,253,249,.76);--v-edge:rgba(255,255,255,.6);--v-veil:rgba(245,239,228,.12)}
+html.verre-da .verre{
+  background:linear-gradient(135deg,var(--v-glass2),var(--v-glass) 55%,rgba(255,255,255,.34))!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.35) brightness(1.08);backdrop-filter:blur(22px) saturate(1.35) brightness(1.08);
+  border:1px solid var(--v-edge)!important;border-radius:28px;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 22px rgba(255,255,255,.22),0 12px 34px rgba(120,50,10,.16),0 1px 2px rgba(120,50,10,.12)!important}
+html.verre-da.sombre .verre,html.verre-da.verre-sombre .verre{background:linear-gradient(160deg,var(--v-glass2),var(--v-glass) 55%)!important}
+html.verre-da .vd-carte{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.62)!important;border-radius:18px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 14px -8px rgba(120,50,10,.18)!important}
+html.verre-da .vd-titre{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:var(--vd-w,400)!important;letter-spacing:-.025em!important;text-transform:none!important;line-height:1.06}
+html.verre-da .vd-mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace!important;font-weight:500!important;letter-spacing:.14em}
+html.verre-da .vd-go.vd-go,html.verre-da .vd-pill.vd-pill{font-family:Inter,system-ui,sans-serif!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;border-radius:99px!important}
+html.verre-da .vd-go.vd-go{background:#2a1c10!important;color:#fbf6ee!important;border:0!important;box-shadow:0 6px 20px rgba(42,28,16,.25)!important}
+html.verre-da .vd-go.vd-go:not(:disabled):hover{background:#4a2e14!important}
+html.verre-da .vd-go.vd-go:disabled{opacity:.35}
+html.verre-da .vd-pill.vd-pill{background:rgba(255,255,255,.5)!important;color:#2a1c10!important;border:1px solid rgba(120,70,20,.22)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)!important}
+html.verre-da .vd-champ{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.26))!important;border:1px solid rgba(120,70,20,.16)!important;border-radius:14px!important;
+  box-shadow:inset 0 2px 5px rgba(60,30,5,.13),inset 0 0 0 1px rgba(60,30,5,.03)!important;color:#2a1c10!important}
+html.verre-da .vd-champ:focus{border-color:#b8690f!important;box-shadow:inset 0 2px 5px rgba(60,30,5,.13),0 0 0 4px rgba(184,105,15,.14)!important;outline:none}
+html.verre-da.sombre .vd-carte{background:rgba(52,24,9,.42)!important;border-color:rgba(255,226,190,.2)!important}
+html.verre-da.sombre .vd-go.vd-go{background:#ffecd2!important;color:#2a1c10!important}
+html.verre-da.sombre .vd-pill.vd-pill,html.verre-da.sombre .vd-champ{background:rgba(22,9,3,.45)!important;color:#ffecd2!important;border-color:rgba(255,226,190,.25)!important}
+@media print{html.verre-da .verre{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html.verre-da .vd-carte{background:#fff!important;box-shadow:none!important;border-color:#ddd!important}
+  html.verre-da .vd-go.vd-go,html.verre-da .vd-pill.vd-pill{box-shadow:none!important}}
+/* pas de flou sur le contenu (Donda, 18/12 : « ça fait très cheap ») : apparition en fondu seulement */
+html.verre-da .verre-monte{animation-name:verre-monte-net}
+@keyframes verre-monte-net{from{opacity:0;transform:translateY(14px)}}
+/* bas du fond un peu éclairci (le halo devient rouge foncé en bas) : texte lisible sur le verre */
+html.verre-da:not(.sombre):not(.verre-sombre) .verre-voile{background:linear-gradient(180deg,rgba(245,239,228,.06),rgba(245,239,228,.26) 70%,rgba(245,239,228,.34))}

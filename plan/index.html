@@ -1,135 +1,372 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ton calendrier de posts · DONDA⁺ Skool</title>
-<meta name="description" content="Outil gratuit : ton calendrier de posts sur 4 semaines, selon ton étape (REC, POST, DROP, LIVE). Les 4 types de posts, dans le bon ordre.">
+<title>Ton planning de posts · DONDA⁺ Skool</title>
+<meta name="description" content="Outil gratuit : 5 questions, puis tes prochains posts en cycles de 7 (attraction, fidélisation, expertise, conversion), à ton rythme, avec une idée pour chaque post selon ton profil : artiste, beatmaker ou ingé son.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0b0603;--pan:#16120d;--win:#1e1812;--os:#f4ede2;--gris:#b3a491;--ambre:#e8a33d;--dore:#f5c400;--filet:rgba(207,158,83,.22);--vert:#8fce7a;--rouge:#e0603f}
-*{box-sizing:border-box;min-width:0}html{background:var(--bg)}
-body{margin:0;background:radial-gradient(70% 40% at 50% 0%,#2a1707,var(--bg) 70%);color:var(--os);font:16px/1.55 Inter,Arial,sans-serif;min-height:100vh;min-height:100dvh;overflow-x:clip}
+:root{color-scheme:light;--bg:#fcf8f5;--pan:#faf5f1;--win:#f8f3ed;--os:#45301c;--gris:#857055;--ambre:#b87511;--ambre-t:#9a600a;--dore:#c26300;--filet:rgba(174,111,45,.22);--vert:#59af3d;--rouge:#ac3618;--encre:#fcf6f2}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(70% 40% at 50% 0%,#faf2eb,var(--bg) 70%);color:var(--os);font:16px/1.55 Inter,Arial,sans-serif;min-height:100vh;min-height:100dvh;overflow-x:clip}
 .w{max-width:860px;margin:0 auto;padding:28px 16px 60px}
-.sys{font:700 13px 'Courier New',monospace;letter-spacing:.08em;color:var(--ambre);margin:0}
+.sys{font:700 13px 'Courier New',monospace;letter-spacing:.08em;color:var(--ambre-t);margin:0}
 h1{font:400 clamp(40px,8vw,64px)/1 Anton;margin:10px 0 10px}h1 i{font-style:normal;color:var(--dore)}
 h2{font:400 26px/1.1 Anton;margin:0}
-.lead{opacity:.9;max-width:640px;margin:0}
+.lead{opacity:.92;max-width:640px;margin:0}
 .win{background:var(--pan);border:1px solid var(--filet);border-radius:14px;padding:18px;margin-top:16px}
 label{display:block;font:700 12px 'Courier New',monospace;letter-spacing:.08em;color:var(--gris);text-transform:uppercase;margin-bottom:6px}
 input[type=date],input[type=text]{width:100%;background:var(--win);color:var(--os);border:1px solid var(--filet);border-radius:8px;padding:12px;font:500 16px Inter;min-height:46px}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ambre);outline-offset:2px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bar{height:10px;border-radius:6px;background:var(--win);overflow:hidden;margin-top:10px}
+[hidden]{display:none!important}
+
+/* Questionnaire */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.dots{display:flex;gap:6px}.dots i{width:28px;height:6px;border-radius:3px;background:var(--filet)}.dots i.on{background:var(--ambre)}
+#qt{font:400 clamp(28px,6vw,38px)/1.1 Anton;margin:0;outline:none}
+#qh{margin:8px 0 0;color:var(--gris);font-size:15px}
+.reps{display:grid;gap:10px;margin-top:16px}
+.rep{display:block;width:100%;text-align:left;background:var(--win);color:var(--os);border:1px solid var(--filet);border-radius:10px;padding:14px 16px;cursor:pointer;font:600 17px/1.3 Inter;min-height:56px}
+.rep small{display:block;font:400 14px/1.4 Inter;color:var(--gris);margin-top:2px}
+.rep:hover{border-color:var(--ambre);box-shadow:inset 0 0 0 1px var(--ambre)}
+.back{background:none;border:0;color:var(--ambre-t);font:700 13px 'Courier New',monospace;letter-spacing:.06em;cursor:pointer;padding:8px 0;margin-top:12px}
+
+/* Résultat */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px}
+.step{border:1px solid var(--filet);border-radius:10px;padding:8px;background:var(--win);font:500 12px/1.3 Inter;color:var(--gris)}
+.step b{display:block;font:400 20px Anton;letter-spacing:.03em;color:var(--gris)}
+.step.now{border-color:var(--ambre);box-shadow:inset 0 0 0 1px var(--ambre);color:var(--os)}.step.now b{color:var(--ambre-t)}
+.reglages{margin-top:16px}
+.rh{font:400 clamp(26px,5.5vw,34px)/1.15 Anton;margin:0;outline:none}.rh span{display:block}.rh span:first-child{color:var(--ambre-t)}
+.clair{font-size:18px;font-weight:600;margin:10px 0 0}
+.rythme{border-top:1px solid var(--filet);padding-top:12px}
+.big{font:400 clamp(22px,4.6vw,30px)/1.2 Anton;margin:16px 0 0}
+.big em{font-style:normal;color:var(--c)}
+.mix{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.mx{border:1px solid var(--filet);border-radius:10px;padding:10px;background:var(--win)}
+.mx b{font:400 32px/1 Anton;display:block;color:var(--c)}
+.mx span{display:block;font:700 11px 'Courier New',monospace;letter-spacing:.06em;color:var(--c);margin-top:4px}
+.mx small{display:block;font-size:13px;line-height:1.35;color:var(--gris);margin-top:4px}
+.t-K{--c:#5f4b8b}.it.t-K{border-style:dashed}
+.t-A{--c:#9a5a05}.t-L{--c:#9c3a64}.t-E{--c:#2a6399}.t-C{--c:#3a7426}
+.why{font-size:15px;color:var(--os);margin:14px 0 0}
+.bar{height:10px;border-radius:6px;background:var(--win);border:1px solid var(--filet);overflow:hidden;margin-top:10px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ambre),var(--dore));background:linear-gradient(90deg in oklch,var(--ambre),var(--dore));transition:width .3s}
-.prog{display:flex;justify-content:space-between;gap:10px;font:700 14px 'Courier New',monospace;margin-top:12px}
+.prog{display:flex;justify-content:space-between;gap:10px;font:700 14px 'Courier New',monospace;margin-top:14px}
+
+/* Calendrier */
 .sec{margin-top:22px}
 .sec .head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
 .it{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px;border:1px solid var(--filet);border-radius:12px;background:var(--pan);margin-top:8px}
-.it input{appearance:none;width:26px;height:26px;border:2px solid var(--ambre);border-radius:7px;margin:2px 0 0;cursor:pointer;display:grid;place-items:center}
+.it input{appearance:none;width:26px;height:26px;border:2px solid var(--ambre);border-radius:7px;margin:2px 0 0;cursor:pointer;display:grid;place-items:center;background:var(--bg)}
 .it input:checked{background:var(--ambre)}
-.it input:checked::after{content:"✓";color:#150b03;font-weight:700;font-size:17px}
+.it input:checked::after{content:"✓";color:var(--encre);font-weight:700;font-size:17px}
 .it b{display:block;font-weight:600}
 .it.done b{text-decoration:line-through;opacity:.6}
-.it p{margin:4px 0 0;font-size:14px;color:var(--gris)}
-.it a{color:var(--ambre)}
+.tag{font:700 11px 'Courier New',monospace;letter-spacing:.06em;color:var(--c);border:1px solid var(--c);border-radius:5px;padding:1px 6px;display:inline-block;margin-bottom:4px}
+.pq{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--os);background:var(--win);border-left:3px solid var(--ambre);border-radius:0 6px 6px 0;padding:6px 10px}.pq b{display:inline;font-weight:700}.pq a{color:var(--ambre-t)}
+.liens{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.alt{background:none;border:0;padding:6px 0 0;color:var(--ambre-t);font:600 13px Inter;cursor:pointer}
+.ex{padding-top:6px;color:var(--ambre-t);font:600 13px Inter;text-decoration:underline;text-underline-offset:2px}
 .due{font:700 12px 'Courier New',monospace;white-space:nowrap;text-align:right;color:var(--gris)}
-.due.late{color:var(--rouge)}.due.soon{color:var(--dore)}.due.ok{color:var(--vert)}
-.btn{font:400 20px Anton;letter-spacing:.03em;background:var(--ambre);color:#150b03;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:50px}
+.btn{font:400 20px Anton;letter-spacing:.03em;background:var(--ambre);color:var(--encre);border:0;border-radius:10px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:50px}
 .btn:hover{background:var(--dore)}
-.btn.ghost{background:transparent;color:var(--ambre);border:1px solid var(--filet)}
+.btn.ghost{background:transparent;color:var(--ambre-t);border:1px solid var(--filet)}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.note{font-size:13px;color:var(--gris)}
-.pro{border-color:var(--ambre)}.pro b{color:var(--dore)}.pro a{color:var(--ambre)}
-@media(max-width:640px){.g2{grid-template-columns:1fr}.it{grid-template-columns:30px minmax(0,1fr)}.due{grid-column:2;text-align:left}}
+.note{font-size:14px;color:var(--gris)}
+.pro{border-color:var(--ambre);margin-top:26px}.pro h2{margin:6px 0 8px}.pro p{margin:0 0 10px}
+@media(max-width:640px){.g2{grid-template-columns:1fr}.mix{grid-template-columns:1fr 1fr}.it{grid-template-columns:30px minmax(0,1fr)}.due{grid-column:2;text-align:left}.step{padding:6px;font-size:11px}.step b{font-size:17px}}
+
+/* Cadre « morceau du tableau de bord » (Donda, 17/12) */
+.tdb{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin:-8px -6px 18px;border-radius:18px;padding:10px 12px;
+ background:linear-gradient(160deg,rgba(255,252,247,.82),rgba(250,242,233,.62));-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+ border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 40px -26px rgba(90,50,10,.45),inset 0 1px 0 #fff}
+.tdb-l1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tdb-logo{font:400 22px/1 Anton;color:var(--ambre)}.tdb-logo sup{font-size:.55em}
+.tdb-nom{font:600 14px Inter;color:var(--os)}
+.tdb-badge{margin-left:auto;font:700 11px 'Courier New',monospace;letter-spacing:.06em;color:var(--ambre-t);border:1px solid var(--filet);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tdb-tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
+.tdb-tabs span{flex:0 0 auto;font:600 13px Inter;padding:7px 12px;border-radius:999px;color:var(--gris);background:rgba(174,111,45,.07);white-space:nowrap}
+.tdb-tabs span.on{background:var(--ambre);color:var(--encre);box-shadow:0 6px 16px -8px var(--ambre)}
+.tdb-tabs span.lock{opacity:.55}.tdb-tabs span.lock::after{content:" · Premium";font-weight:500;font-size:11px}
+.tdb-msg{margin:8px 2px 0;font-size:13.5px;color:var(--os)}
+.premium{margin-top:22px;border-style:dashed}
+@media(max-width:640px){.tdb{position:relative;top:0}}
+.premium ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.premium li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--win);border:1px solid var(--filet);color:var(--os)}
+.premium li svg{flex:0 0 16px;margin-top:3px;stroke:var(--ambre);fill:none;stroke-width:1.6;stroke-linecap:round}
+.pm-maj{display:inline-block;margin:2px 0 4px;font:700 11px 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ambre-t);border:1px solid var(--filet);border-radius:999px;padding:4px 11px}
+.premium li b{color:var(--os);font-weight:600}
 #print{display:none}
 @media print{body{background:#fff;color:#000}.w>*:not(#print){display:none!important}#print{display:block;font:11pt/1.45 Arial,sans-serif;color:#000}#print h3{margin:5mm 0 2mm;font-size:12pt}#print li{margin:1mm 0}@page{size:A4;margin:14mm}}
-
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.step{background:var(--win);color:var(--os);border:1px solid var(--filet);border-radius:10px;padding:10px 8px;cursor:pointer;text-align:left;font:500 13px/1.3 Inter;min-height:70px}
-.step b{display:block;font:400 22px Anton;letter-spacing:.03em;color:var(--ambre)}
-.step[aria-pressed=true]{border-color:var(--ambre);box-shadow:inset 0 0 0 1px var(--ambre)}
-.mix{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-.mx{border:1px solid var(--filet);border-radius:10px;padding:8px 10px;background:var(--win)}
-.mx b{font:400 28px/1 Anton;display:block}.mx span{font:700 11px 'Courier New',monospace;letter-spacing:.06em;color:var(--gris)}
-.t-A{--c:#e8a33d}.t-L{--c:#d77fa1}.t-E{--c:#7fb2e0}.t-C{--c:#8fce7a}
-.mx b,.tag{color:var(--c)}
-.tag{font:700 11px 'Courier New',monospace;letter-spacing:.06em;border:1px solid var(--c);border-radius:5px;padding:1px 6px;display:inline-block;margin-bottom:4px}
-.why{font-size:14px;color:var(--gris);margin:10px 0 0}
-@media(max-width:640px){.steps,.mix{grid-template-columns:1fr 1fr}}
 </style></head><body><div class="w">
-<p class="sys">&gt; DONDA⁺ SKOOL · OUTIL GRATUIT</p>
-<h1>Ton calendrier <i>de posts.</i></h1>
-<p class="lead">Il existe 4 types de posts : <b>attirer</b>, <b>créer le lien</b>, <b>montrer ton expertise</b> et <b>convertir</b>. Le bon mélange dépend de là où t'en es. Choisis ton étape : l'outil te donne tes 4 semaines, 7 posts par semaine, avec une idée pour chaque jour. Tu coches au fur et à mesure.</p>
-
-<div class="win">
- <label>Ton étape</label>
- <div class="steps" id="steps"></div>
- <div class="mix" id="mix"></div>
- <p class="why" id="why"></p>
- <div class="g2" style="margin-top:14px">
-  <div><label for="d">Premier jour</label><input id="d" type="date"></div>
-  <div><label for="n">Ton nom d'artiste (pour le PDF)</label><input id="n" type="text" placeholder="Ex. Neige"></div>
- </div>
- <div class="prog"><span id="pt">0 / 28 postés</span><span id="pp">0 %</span></div>
- <div class="bar"><i id="pb"></i></div>
+<div class="tdb" role="note">
+ <div class="tdb-l1"><span class="tdb-logo">D<sup>+</sup></span><span class="tdb-nom">Ton tableau de bord</span><span class="tdb-badge">ESSAI GRATUIT</span></div>
+ <div class="tdb-tabs" aria-hidden="true"><span class="lock">Accueil</span><span class="on">Planning de posts</span><span class="lock">Quêtes</span><span class="lock">Défi 30 jours</span><span class="lock">Contrats</span></div>
+ <p class="tdb-msg">Ceci est un morceau de ton tableau de bord. Ici, tu l'essaies gratuitement.</p>
 </div>
+<p class="sys">&gt; DONDA⁺ SKOOL · OUTIL GRATUIT</p>
+<h1>Ton planning <i>de posts.</i></h1>
+<p class="lead">J'ai créé cet outil pour ceux que j'accompagne : artistes, beatmakers et ingés son. Tu réponds à 5 questions, et tu sais quoi poster : tes prochains posts d'<b>attraction</b>, de <b>fidélisation</b>, d'<b>expertise</b> et de <b>conversion</b>, dans le bon ordre, à ton rythme, avec une idée pour chacun.</p>
 
-<div id="list"></div>
+<!-- 1. Questionnaire -->
+<section class="win" id="quiz" aria-live="polite">
+ <div class="qhead"><span class="sys" id="qn">QUESTION 1 / 5</span><span class="dots" id="dots" aria-hidden="true"></span></div>
+ <h2 id="qt" tabindex="-1"></h2>
+ <p id="qh"></p>
+ <div class="reps" id="reps"></div>
+ <button type="button" class="back" id="back" hidden>&lt; QUESTION PRÉCÉDENTE</button>
+</section>
 
-<div class="acts"><button class="btn" id="pdf" type="button">IMPRIMER / PDF</button><button class="btn ghost" id="raz" type="button">Tout décocher</button></div>
-<p class="note">Tes coches restent sur cet appareil (rien n'est envoyé). Les idées sont des pistes : garde le type de post, change l'idée si une autre te parle plus.</p>
+<!-- 2. Résultat -->
+<section id="res" hidden>
+ <div class="g2 reglages">
+  <div><label for="d">Ton premier jour</label><input id="d" type="date"></div>
+  <div><label for="n">Ton nom (pour le PDF)</label><input id="n" type="text" placeholder="Ex. Neige"></div>
+ </div>
+ <div class="win">
+  <h2 class="rh" id="rt" tabindex="-1"><span id="rsys">Ton résultat</span><span id="rstep">Ton étape</span></h2>
+  <p class="clair" id="clair"></p>
+  <div class="steps" id="steps"></div>
+  <p class="big" id="big"></p>
+  <p class="why" id="encore">Peu importe que tu les postes en une semaine ou en un mois. Ensuite, tu recommences.</p>
+  <div class="mix" id="mix"></div>
+  <p class="why" id="why"></p>
+  <p class="why rythme" id="rythme"></p>
+  <div class="prog"><span id="pt">0 / 16 faits</span><span id="pp">0 %</span></div>
+  <div class="bar"><i id="pb"></i></div>
+  <button type="button" class="back" id="redo">&lt; REFAIRE LE QUESTIONNAIRE</button>
+ </div>
 
-<div class="win pro"><p class="sys" style="margin-bottom:8px">&gt; DANS LA DONDA⁺ SKOOL</p>
-<p><b>Tu postes, on regarde ensemble.</b> À l'étape POST de mon accompagnement, tes 4 semaines sont planifiées dans ton tableau de bord, tu postes tes démos et tes réels dans la communauté, et on regarde chaque semaine ce qui fait réagir.</p>
-<p style="margin:0"><a href="https://www.skool.com/studio-virtuel-8936/about">Rejoindre la DONDA⁺ Skool (c'est gratuit) →</a></p></div>
+ <!-- 3. Calendrier -->
+ <div id="list"></div>
+
+ <div class="acts"><button class="btn" id="pdf" type="button">IMPRIMER / PDF</button><button class="btn ghost" id="raz" type="button">Tout décocher</button></div>
+ <p class="note">Les idées sont des pistes : garde le type de post, et si une idée ne te parle pas, clique sur « Autre idée ».</p>
+
+ <div class="win premium">
+  <p class="sys">&gt; DANS LE PREMIUM</p>
+  <h2>Le reste de ton tableau de bord.</h2>
+  <p class="pm-maj">Mis à jour chaque semaine</p>
+  <ul>
+   <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg><span><b>Ton planning gardé</b> d'une semaine à l'autre, sur ton téléphone et ton ordi.</span></li>
+   <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg><span><b>De nouvelles idées de posts</b> chaque semaine, pour ton profil et ton étape.</span></li>
+   <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg><span><b>Les quêtes de ton étape</b> : la prochaine chose à faire, une à la fois.</span></li>
+   <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg><span><b>Le défi 30 jours</b> du mois, avec tes progrès.</span></li>
+  </ul>
+ </div>
+
+ <div class="win pro">
+  <p class="sys">&gt; VERSION GRATUITE</p>
+  <h2>Ici, rien n'est gardé.</h2>
+  <p>Dans cette version gratuite, rien n'est enregistré. Si tu fermes ou recharges la page, tout repart de zéro : tu refais le questionnaire et tu recoches tes posts. Pour garder ton planning sous la main, imprime-le ou fais-en un PDF.</p>
+  <p>Dans la <b>DONDA⁺ Skool</b>, ta progression est sauvegardée d'une semaine à l'autre, et tu reçois automatiquement de nouvelles idées de posts, mises à jour pour ton profil et ton étape.</p>
+  <!-- PARRAINAGE : vérifier qu'il existe dans la Skool avant la mise en ligne publique -->
+  <p><b>Garde tes progrès :</b> passe au Premium, ou invite 3 amis et c'est gratuit.</p>
+  <p style="margin:0"><a class="btn" href="https://www.skool.com/studio-virtuel-8936/about">Rejoindre la DONDA⁺ Skool</a></p>
+ </div>
+</section>
 <div id="print"></div>
 </div>
 <script>
 {
 const $=id=>document.getElementById(id);
-const TYPES={A:'ATTIRER',L:'CRÉER LE LIEN',E:'EXPERTISE',C:'CONVERTIR'};
-const STEPS={
- REC:{t:'Tu finis tes sons',mix:{A:4,L:1,E:2,C:0},ordre:'AEALAEA',why:"Personne ne te connaît encore : tu attires, tu montres ce que tu fais, et tu ne vends rien. Zéro « écoute mon son » pour l'instant."},
- POST:{t:'Tu postes tes démos',mix:{A:3,L:1,E:2,C:1},ordre:'AEALEAC',why:"Tu testes tes démos en public. Ton seul post « convertir », c'est de demander aux gens laquelle tu dois sortir."},
- DROP:{t:'Tu sors un son',mix:{A:2,L:1,E:1,C:3},ordre:'ACLCEAC',why:"Ta sortie arrive : là, tu as le droit de demander. Pré-save, écoute, partage. La semaine 3 est celle de ta sortie."},
- LIVE:{t:'Après la sortie, ta DA',mix:{A:2,L:2,E:1,C:2},ordre:'ALCELAC',why:"Ton son est sorti : tu le fais vivre et tu transformes les curieux en vrais fans. Plus de lien, des appels réguliers à écouter."}
-};
-const IDEES={
- A:["Ton meilleur passage (10 s) posé sur une trend audio de ta niche","« POV : t'as enfin trouvé le refrain à 3 h du mat' » avec ta démo en fond","Réponds en vidéo à la question qu'on te pose le plus","Ta voix brute puis ta voix mixée : 7 secondes d'avant / après","Ton refrain chanté a cappella, en un seul plan","Une phrase choc sur la vie d'artiste, ton son en fond","Un classement : « 3 erreurs que je faisais quand j'ai commencé »","Un duo ou une réaction avec un son d'un artiste de ta niche","Un format que tu as vu marcher cette semaine, à ta façon","Une impro ou un freestyle de 15 s, cadré serré","« Tu fais de la musique et t'as jamais… » : la question qui interpelle","Ton son dans un lieu inattendu (rue, voiture, cuisine)","La ligne de ton texte dont t'es le plus fier, écrite à l'écran","Un mini tuto ultra court sur un truc que tu maîtrises"],
- L:["Une journée de studio, filmée vite fait au téléphone","Ta galère de la semaine, racontée en 30 s","L'artiste ou le film qui t'a donné envie de faire ce son","Ton coin de création chez toi : là où tout se passe","Pourquoi tu fais de la musique, sans filtre","Réponds aux commentaires de ta dernière vidéo","Un souvenir : ton tout premier son, que tu fais réécouter"],
- E:["Ta session en accéléré, du début à la fin du refrain","Comment t'écris un refrain : ta méthode en 3 étapes","Ta chaîne vocale : les 3 réglages que tu mets toujours","Toi qui t'entraînes (voix, piano, flow) : brut, sans montage","La leçon que t'as apprise ce mois-ci et qui t'a fait progresser","Avant / après d'une prise : ce que t'as changé et pourquoi","Comment tu choisis une prod : ce que t'écoutes en premier"],
- C:["« Laquelle je sors ? A ou B » : deux démos, tu fais voter","« Donne-moi ton avis sur cette démo, je lis tout »","Pré-save : « dans X jours, ajoute-le maintenant, lien en bio »","« Envoie ça à quelqu'un qui vit exactement ça en ce moment »","Le jour J : « il est sorti, écoute-le en entier, lien en bio »","Merci à ceux qui ont partagé : tu reposte leurs stories","Annonce ton prochain live ou concert, avec la date","« Si t'as aimé, sauvegarde-le dans ta playlist du moment »"]
-};
-let S={};try{S=JSON.parse(localStorage.getItem('planposts')||'{}')}catch(e){}
-if(!S.step)S.step='REC';if(!S.done)S.done={};
-const save=()=>{try{localStorage.setItem('planposts',JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=d=>d.toLocaleDateString('fr-BE',{weekday:'short',day:'numeric',month:'short'});
-function plan(){const st=STEPS[S.step],cnt={A:0,L:0,E:0,C:0},out=[];
- for(let w=0;w<4;w++){const wk=[];for(let d=0;d<7;d++){const ty=st.ordre[d],pool=IDEES[ty],i=cnt[ty]++;wk.push({k:S.step+'-'+w+'-'+d,ty,idee:pool[i%pool.length]})}out.push(wk)}return out}
-function dayOf(w,d){if(!S.date)return null;const x=new Date(S.date+'T12:00:00');x.setDate(x.getDate()+w*7+d);return x}
-function render(){
- const st=STEPS[S.step];
- $('steps').innerHTML=Object.keys(STEPS).map(k=>`<button type="button" class="step" data-s="${k}" aria-pressed="${k===S.step}"><b>${k}</b>${esc(STEPS[k].t)}</button>`).join('');
- $('mix').innerHTML=Object.keys(TYPES).map(t=>`<div class="mx t-${t}"><b>${st.mix[t]}</b><span>${TYPES[t]}</span></div>`).join('');
- $('why').textContent=st.why+' Sur 7 posts : '+Object.keys(TYPES).map(t=>st.mix[t]).join(' · ')+'.';
- const P=plan();
- $('list').innerHTML=P.map((wk,w)=>`<div class="sec"><div class="head"><h2>Semaine ${w+1}${S.step==='DROP'&&w===2?' · ta sortie':''}</h2><span class="sys">${wk.filter(x=>S.done[x.k]).length}/7</span></div>${wk.map((x,d)=>{const day=dayOf(w,d);return `<div class="it t-${x.ty}${S.done[x.k]?' done':''}"><input type="checkbox" data-k="${x.k}" ${S.done[x.k]?'checked':''} aria-label="Jour ${d+1}"><div><span class="tag">${TYPES[x.ty]}</span><b>${esc(x.idee)}</b></div><span class="due">${day?fmt(day):'Jour '+(w*7+d+1)}</span></div>`}).join('')}</div>`).join('');
- const all=P.flat(),n=all.filter(x=>S.done[x.k]).length,p=Math.round(n/all.length*100);
- $('pt').textContent=`${n} / ${all.length} postés`;$('pp').textContent=p+' %';$('pb').style.width=p+'%';
+
+/* Les 4 types de posts (termes de Donda) */
+const TYPES={A:'ATTRACTION',L:'FIDÉLISATION',E:'EXPERTISE',C:'CONVERSION',K:'CONSEIL'};
+const DEF={A:'Des inconnus te découvrent.',L:'Ceux qui te suivent s\'attachent à toi.',E:'Tu montres ce que tu sais faire.',C:'Tu demandes une action : écouter, voter, t\'écrire.'};
+const PHRASE={A:'d\'attraction',L:'de fidélisation',E:'d\'expertise',C:'de conversion'};
+
+/* Mélange par étape, sur 7 posts par semaine, et ordre des jours */
+const MIX={
+ REC:{mix:{A:4,L:1,E:2,C:0},ordre:'AEALAEA'},
+ POST:{mix:{A:3,L:1,E:2,C:1},ordre:'AEALEAC'},
+ DROP:{mix:{A:2,L:1,E:1,C:3},ordre:'ACLCEAC'},
+ LIVE:{mix:{A:2,L:2,E:1,C:2},ordre:'ALCELAC'}
+};
+
+/* Profils : nom, questions adaptées, étapes expliquées */
+const PROFILS={
+ artiste:{nom:'Artiste',sous:'Tu chantes ou tu rappes',
+  q2:['T\'as déjà sorti un son ?','Sur Spotify, YouTube, SoundCloud… Peu importe le nombre d\'écoutes.'],
+  q3:['Tu postes déjà sur les réseaux ?','Au moins une fois par semaine, sur ta musique.'],
+  q4:['Tu prépares une sortie ?','Un son qui sort dans le mois qui vient.'],
+  steps:{
+   REC:['Tu finis tes premiers sons','tu dois d\'abord finir tes premiers sons','Personne ne te connaît encore : tu attires, tu montres ce que tu fais, et tu ne vends rien. Zéro « écoute mon son » pour l\'instant.'],
+   POST:['Tu postes tes sons','tu postes tes sons pour voir lesquels touchent les gens','Tu testes tes sons en public. Ton seul post de conversion, c\'est de demander aux gens lequel tu dois sortir.'],
+   DROP:['Tu prépares une sortie','tu prépares ta sortie','Ta sortie arrive : là, tu as le droit de demander. Pré-save, écoute, partage. Cale le post « jour J » sur ta date de sortie.'],
+   LIVE:['Ton son est sorti, tu le fais vivre','ton son est sorti, tu le fais vivre','Ton son est sorti : tu le fais vivre et tu transformes les curieux en vrais fans. Plus de fidélisation, et des appels réguliers à l\'écouter.']}},
+ beatmaker:{nom:'Beatmaker / producteur',sous:'Tu fais des prods',
+  q2:['T\'as déjà sorti une prod ?','Un type beat sur YouTube, une beat tape, ou le son d\'un artiste sur ta prod.'],
+  q3:['Tu postes déjà sur les réseaux ?','Au moins une fois par semaine, sur tes prods.'],
+  q4:['Tu prépares une sortie ?','Une beat tape, un pack ou le son d\'un artiste sur ta prod, dans le mois qui vient.'],
+  steps:{
+   REC:['Tu fais tes premières prods','tu dois d\'abord faire tes premières prods','Personne ne te connaît encore : tu attires, tu montres comment tu bosses, et tu ne vends rien. Pas de « achète ma prod » pour l\'instant.'],
+   POST:['Tu postes tes prods','tu postes tes prods pour voir lesquelles touchent les artistes','Tu testes tes prods en public. Ton seul post de conversion : faire voter, ou inviter des artistes à poser dessus.'],
+   DROP:['Tu prépares une sortie','tu prépares ta sortie','Ta sortie arrive (beat tape, pack ou son d\'un artiste sur ta prod) : là, tu as le droit de demander. Cale le post « jour J » sur ta date de sortie.'],
+   LIVE:['Tes prods tournent, tu trouves tes artistes','tes prods sont sorties, tu trouves tes artistes','Tes prods sont sorties : tu les fais vivre et tu transformes les curieux en artistes qui reviennent bosser avec toi.']}},
+ inge:{nom:'Ingé son',sous:'Tu mixes les sons des autres',
+  q2:['Un son que t\'as mixé est déjà sorti ?','Pour un artiste ou pour toi, sur n\'importe quelle plateforme.'],
+  q3:['Tu postes déjà sur les réseaux ?','Au moins une fois par semaine, sur ton travail.'],
+  q4:['Tu prépares une sortie ?','Un son que t\'as mixé qui sort, ou ton offre de mix que tu lances, dans le mois qui vient.'],
+  steps:{
+   REC:['Tu fais tes premiers mix','tu dois d\'abord faire tes premiers mix','Personne ne te connaît encore : tu attires avec tes avant / après, tu montres ce que tu sais faire, et tu ne vends rien.'],
+   POST:['Tu montres ton travail','tu montres ton travail pour te faire connaître','Tu montres tes mix en public. Ton seul post de conversion : proposer ton avis sur une voix, en message privé.'],
+   DROP:['Tu prépares une sortie','tu prépares une sortie ou ton offre de mix','Un son que t\'as mixé sort, ou tu lances ton offre de mix : là, tu as le droit de demander. Cale le post « jour J » sur la date de sortie.'],
+   LIVE:['Tes sons sont sortis, tu trouves tes clients','tes sons sont sortis, tu trouves tes clients','Des sons que t\'as mixés sont sortis : tu les montres et tu transformes les curieux en clients qui reviennent.']}}
+};
+
+/* Banque d'idées : profil × type × étape. Pour chaque type : idées de l'étape d'abord, puis idées de toutes les étapes.
+   DROP · conversion : les 6 premières dans l'ordre du temps (cycle 1 : annonce, pré-save, jour J ; cycle 2 : après la sortie), les 6 suivantes servent à « Autre idée ». */
+const IDEES={
+ artiste:{
+  A:{tous:["Les 10 meilleures secondes de ton son, montées comme une vidéo qui marche en ce moment chez les artistes de ton style","Une vidéo « POV » (filmée de ton point de vue) : « t'as enfin trouvé ton refrain à 3 h du matin », avec ta démo en fond","Ton refrain chanté sans musique (a cappella), filmé d'une traite, sans couper","Un freestyle (ou une impro) de 15 secondes, filmé de près","Ton son dans un lieu inattendu : la rue, la voiture, la cuisine","La phrase de ton texte dont t'es le plus fier, écrite à l'écran, ton son derrière","Un duo ou une réaction sur le son d'un artiste qui fait le même style que toi","Réponds en vidéo à la question qu'on te pose le plus","« Si t'as déjà vécu ça, ce son est pour toi » : la scène de ta vie qui a donné le son","Ta voix seule quelques secondes, puis toute la musique qui démarre d'un coup : l'effet surprise en 7 secondes","Une vidéo que t'as vue marcher cette semaine sur Instagram ou TikTok, refaite à ta façon avec ton son","Une phrase forte sur la vie d'artiste, avec ton son en fond"],
+   REC:["Un extrait pas fini : « il manque un truc, je sais pas quoi »","Le son préféré d'un autre artiste, chanté à ta façon (15 s de reprise)","« Je poste un son par semaine jusqu'à ce que l'un d'eux marche » : épisode 1","Le moment où le refrain arrive enfin, filmé pour de vrai dans ta chambre"],
+   POST:["Le même couplet sur deux instrus différentes : une douce, une dure"],
+   DROP:["Le passage le plus fort de ton prochain son, sans dire quand il sort"],
+   LIVE:["Les gens qui chantent ton son (en concert, en story, en message) : tu leur montres","Ton son sorti, monté comme une vidéo qui marche en ce moment"]},
+  L:{tous:["Une journée de studio, filmée vite fait au téléphone","Ta galère de la semaine, racontée en 30 secondes","L'artiste ou le film qui t'a donné envie de faire ce son","Ton coin de création chez toi : là où tout se passe","Pourquoi tu fais de la musique, sans filtre","Tu réponds aux commentaires de ta dernière vidéo","Ton tout premier son : tu le fais réécouter et tu racontes","L'histoire vraie derrière un de tes textes"],
+   DROP:["Pourquoi c'est ce son-là que tu sors, et pas un autre"],
+   LIVE:["Merci à ceux qui ont écouté : tu repostes leurs stories","Ce que ce son a changé pour toi depuis sa sortie"]},
+  E:{tous:["Filme ta session pendant que tu enregistres ton refrain, et poste-la en accéléré, du premier essai à la version finale","Comment t'écris un refrain : ta méthode en 3 étapes","Toi qui t'entraînes (voix, flow, piano) : brut, sans montage","Comment tu choisis une prod : ce que t'écoutes en premier","Une prise ratée, puis la bonne : ce que t'as changé","La leçon de ce mois-ci qui t'a fait progresser","Tes réglages sur ta voix (ta « chaîne vocale ») : les 3 effets que tu mets toujours","Tes voix de fond (backs) et tes petites interjections (ad-libs) : comment tu les enregistres","Ton échauffement de voix avant une session"],
+   DROP:["Comment ce son est né : de la première note au mix final"],
+   LIVE:["Ce que t'as appris en sortant ce son, et ce que tu changeras au prochain"]},
+  C:{tous:["« Envoie ça à quelqu'un qui vit exactement ça en ce moment »","« Donne-moi ton avis sur cette démo, je lis tout »"],
+   POST:["« Lequel je sors ? A ou B » : deux démos, tu fais voter","« Donne-moi ton avis sur cette démo, je lis tout »","« Écris un mot en commentaire et je t'envoie la démo complète en message »","« Envoie ça à quelqu'un qui vit exactement ça en ce moment »"],
+   DROP:["Tu annonces : « mon prochain son sort le [date] », avec un extrait","Pré-save (on enregistre le son avant sa sortie) : « ajoute-le maintenant, il sera dans ta bibliothèque le jour J, lien en bio »","Le jour J : « il est sorti, écoute-le en entier, lien en bio »","« Si t'as aimé, ajoute-le à ta playlist du moment »","Tu repostes ceux qui l'ont partagé, et tu dis merci","« Envoie-le à quelqu'un qui doit l'entendre »","Tu montres la pochette (la cover) : « il sort dans 2 semaines, t'en penses quoi ? »","Compte à rebours : « dans 7 jours », avec un nouvel extrait","La veille : « demain à minuit », le dernier extrait","« Envoie ça à quelqu'un qui vit exactement ça en ce moment », avec l'extrait","« Écris un mot en commentaire et je t'envoie le lien du pré-save en message »","« Ta phrase préférée du son en commentaire, je réponds à tout », lien en bio"],
+   LIVE:["Un extrait avec les paroles à l'écran : « écoute-le en entier, lien en bio »","« Si t'as aimé, ajoute-le à ta playlist du moment »","Ton son en version a cappella ou acoustique : « la vraie version est en ligne, lien en bio »","Tu annonces ton prochain concert ou ton prochain live, avec la date","« Envoie-le à quelqu'un qui doit l'entendre aujourd'hui »","« Lequel tu préfères ? » : tes sons sortis côte à côte, lien en bio","« Abonne-toi sur Spotify, tu seras prévenu à la prochaine sortie »","« Ta phrase préférée du son en commentaire, je réponds à tout »"]}
+ },
+ beatmaker:{
+  A:{tous:["Filme-toi en train de faire une prod du début à la fin, et poste-la en accéléré sur 30 secondes","Classement : les 3 erreurs que je faisais quand j'ai commencé les prods","« POV : l'artiste t'envoie un vocal à 2 h du mat' pour ta prod »","Un sample trouvé dans un truc inattendu (une porte, un verre, un vieux vinyle), transformé en prod","Ta boucle seule, puis la prod complète : avant / après en 7 secondes","« Une prod dans le style de [artiste connu] en 10 minutes » (un « type beat »), filmée du début à la fin","Un défi : une prod avec seulement 3 sons","Réponds en vidéo à la question qu'on te pose le plus sur tes prods","Ta prod sur des images de ta ville","Un rappeur ou une chanteuse qui pose en freestyle sur ta prod (avec son accord)","Ta première prod, puis ta prod d'aujourd'hui","Une vidéo de beatmaker que t'as vue marcher cette semaine, refaite à ta façon"],
+   REC:["Une boucle pas finie : « il manque quoi, d'après toi ? »","Une prod connue refaite de mémoire, en 60 secondes","« Une prod par jour pendant 30 jours » : jour 1","La même boucle en 3 styles : trap, afro, drill"],
+   DROP:["Le passage le plus fort de ta sortie, sans dire quand elle sort"],
+   LIVE:["Le son d'un artiste sur ta prod, et la boucle de départ juste avant"]},
+  L:{tous:["Ta journée de beatmaker, filmée vite fait au téléphone","Ton matériel et ton coin pour faire des prods (clavier, casque, ordi), sans chichis","Pourquoi t'as commencé les prods, sans filtre","Le producteur qui t'a donné envie de faire ça","Ta galère de la semaine : une prod qui veut pas sortir, un fichier perdu","Tu réponds aux commentaires de ta dernière vidéo","Ta toute première prod : tu la fais réécouter et tu racontes","Une session avec un artiste : les coulisses qu'on voit jamais"],
+   DROP:["L'histoire de cette sortie : la collab, la rencontre, le déclic"],
+   LIVE:["Les artistes qui ont posé sur tes prods : tu les remercies et tu les montres","Un artiste avec qui t'as bossé raconte la session, de son côté"]},
+  E:{tous:["Ta batterie (trap, drill, afro…) en 3 étapes","Comment tu découpes un sample","Tes 3 réglages pour que ta basse (la 808) s'entende aussi sur un téléphone","Comment tu fais une boucle qui laisse de la place à la voix","Les 3 plugins gratuits que tu utilises le plus","Comment tu titres tes prods sur YouTube (« type beat ») pour qu'on les trouve","Une prod ratée, puis la bonne : ce que t'as changé","Comment tu prépares tes pistes séparées pour un artiste","La leçon de ce mois-ci qui t'a fait progresser"],
+   DROP:["Comment cette prod est née : de la boucle au mix final"],
+   LIVE:["Ce que t'as appris en bossant avec l'artiste sur ce son"]},
+  C:{tous:["« Envoie ça à un rappeur qui doit entendre ça »","« Tu poserais quoi là-dessus ? Écris-moi en message »"],
+   POST:["« Laquelle je garde ? A ou B » : deux boucles, tu fais voter","« Artistes : écrivez un mot en commentaire, je vous envoie la prod en message »","« Envoie ça à un rappeur qui doit entendre ça »","Ta prod complète est sur YouTube : « lien en bio »"],
+   DROP:["Tu annonces ta sortie (beat tape, pack ou son d'un artiste sur ta prod), avec la date et un extrait","Pré-save (on l'enregistre avant la sortie) ou liste d'attente : « lien en bio, tu seras prévenu le jour J »","Le jour J : « c'est sorti, lien en bio »","« T'es artiste et tu veux poser dessus ? Écris-moi en message »","Tu repostes ceux qui l'ont partagé ou utilisé, et tu dis merci","Un artiste qui pose sur une prod de ta sortie : « toi aussi, lien en bio »","Tu dévoiles le visuel : « ça sort dans 2 semaines »","« Écris un mot en commentaire et je t'envoie le lien en message le jour de la sortie »","Compte à rebours : « dans 7 jours », avec une boucle inédite","La veille : « demain », le meilleur extrait","« Tague un artiste qui doit poser là-dessus »","« Laquelle tu préfères ? » : les 3 meilleures prods de ta sortie, lien en bio"],
+   LIVE:["« Mes prods sont dispo, lien en bio », avec ta meilleure boucle","« Je cherche un artiste pour cette prod, écris-moi en message »","Le son d'un artiste sur ta prod : « écoute-le en entier, lien en bio »","« Une nouvelle prod chaque semaine : abonne-toi pour pas la rater »","« Envoie ça à un rappeur qui doit entendre ça »","L'avis d'un artiste qui a bossé avec toi, puis : « écris-moi en message pour ta prod »","« Tu veux les sons que j'utilise ? Lien en bio »","Ta prod la plus écoutée : « elle est encore dispo, lien en bio »"]}
+ },
+ inge:{
+  A:{tous:["Avant / après d'un mix : 7 secondes brut, 7 secondes mixé","Classement : les 3 erreurs que je faisais quand j'ai commencé à mixer","« POV : l'artiste te demande pour la 12e fois de monter sa voix »","Une voix enregistrée au téléphone, rendue propre : avant / après","« Tu fais encore ça sur ta voix ? » : l'erreur de mix que tu vois tout le temps","« Laquelle est mixée ? A ou B » : réponse en commentaire","Réponds en vidéo à la question qu'on te pose le plus sur le mix","Un seul réglage qui change tout, montré en 10 secondes","Ce que t'entends dans le mix d'un son connu, et pourquoi ça marche","Le mythe du mix que t'entends partout, et la vérité","Filme ta session de mix et poste-la en accéléré : de la voix brute au son fini","Une vidéo d'ingé son que t'as vue marcher cette semaine, refaite à ta façon"],
+   REC:["Ton premier mix, puis ton mix d'aujourd'hui","Une voix libre de droits que tu mixes : avant / après","« Une voix mixée par jour pendant 30 jours » : jour 1","La même voix avec 3 réverbs différentes : « laquelle tu préfères ? »"],
+   DROP:["Avant / après du son que t'as mixé et qui sort bientôt"],
+   LIVE:["Avant / après d'un son sorti que t'as mixé (avec l'accord de l'artiste)"]},
+  L:{tous:["Une journée au studio, filmée vite fait au téléphone","Ton studio ou ton coin : ce que t'as vraiment, sans chichis","Pourquoi t'es devenu ingé son, sans filtre","Le son qui t'a donné envie de mixer","Ta galère de la semaine : une session qui déraille, un fichier qui s'ouvre plus","Tu réponds aux commentaires de ta dernière vidéo","Un artiste avec qui t'as bossé : votre rencontre, ce qu'il t'a appris","Ce que tu dis toujours à un artiste qui vient en studio pour la première fois"],
+   DROP:["La session où ce son a été mixé : les coulisses"],
+   LIVE:["Merci à tes clients : tu montres leur son sorti et tu racontes la session","Un artiste raconte votre session, de son côté"]},
+  E:{tous:["Tes réglages sur ta voix (ta « chaîne vocale ») : les 3 effets que tu mets toujours","Comment tu enlèves les « s » qui sifflent, en 30 secondes","Ta compression sur une voix rap : avant / après, réglage par réglage","Comment tu fais ressortir une voix sans monter son volume","Ton test final avant d'envoyer un mix : téléphone, voiture, écouteurs","Comment tu ranges une session pour aller deux fois plus vite","Les 3 plugins gratuits que tu conseilles à un débutant","Un mix raté, puis le bon : ce que t'as changé","Comment tu prépares une session avec un artiste : pistes, tempo, sons de référence"],
+   DROP:["Le mix de ce son, étape par étape"],
+   LIVE:["Ce que t'as appris en mixant ce projet"]},
+  C:{tous:["« Envoie ça à un artiste qui galère avec sa voix »","« T'as un son à mixer ? Écris MIX en commentaire »"],
+   POST:["« Envoie-moi 30 secondes de ta voix en message, je te dis ce que je changerais »","« A ou B : laquelle tu préfères ? » : deux mix du même son","« T'as un son à mixer ? Écris MIX en commentaire »","« Envoie ça à un artiste qui galère avec sa voix »"],
+   DROP:["Tu annonces ce qui arrive (un son que t'as mixé, ou ton offre de mix), avec la date","Ce que comprend ton offre, en 3 points, avec un prix clair, lien en bio","Le jour J : « c'est sorti, écoute le mix en entier, lien en bio »","L'avis de l'artiste sur ton mix, en vidéo ou en capture","Tu repostes l'artiste et ceux qui l'ont partagé, et tu dis merci","« Ton son pourrait sonner comme ça : écris-moi en message »","Avant / après du son qui arrive : « la version finale sort le [date] »","« Écris MIX en commentaire, je t'explique en message comment je bosse »","Compte à rebours : « dans 7 jours », avec un extrait","La veille : « demain », le meilleur passage","« Tague un artiste qui a besoin d'entendre ça »","Tes dispos du mois pour mixer, lien en bio"],
+   LIVE:["« Envoie-moi ton son en message, je te dis ce que je changerais »","L'avis d'un client sur ton travail, puis le lien pour réserver","Avant / après d'un client, puis : « lien en bio pour ton mix »","« T'as un son à mixer ? Écris MIX en commentaire »","Tes dispos du mois pour mixer, lien en bio","« Envoie ça à un artiste qui galère avec sa voix »","« Quelle partie de ton son te bloque ? Écris-moi, je te dis comment je ferais »","Ton offre en 3 points, avec un prix clair, lien en bio"]}
+ }
+};
+
+/* État : en mémoire seulement (version gratuite : rien n'est gardé) */
+const S={q:0,profil:null,sorti:null,poste:null,prepare:null,rythme:null,step:null,done:{},alt:{},date:'',nom:''};
+const today=()=>{const t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());return t.toISOString().slice(0,10)};
+
+/* Rythme : jours de post dans la semaine (0 = premier jour), nombre de cycles de 7 montrés, durée d'un cycle */
+const RYTHMES={
+ 1:{l:'1 par semaine',jours:[0],cycles:1,duree:'environ 7 semaines'},
+ 2:{l:'2 ou 3 par semaine',jours:[0,3],cycles:2,duree:'environ 3 à 4 semaines'},
+ 4:{l:'4 ou 5 par semaine',jours:[0,1,3,5],cycles:2,duree:'environ 2 semaines'},
+ 7:{l:'Tous les jours',jours:[0,1,2,3,4,5,6],cycles:2,duree:'1 semaine'}
+};
+
+function etape(){ // les réponses donnent l'étape
+ if(S.prepare)return'DROP';
+ if(!S.sorti)return S.poste?'POST':'REC';
+ return S.poste?'LIVE':'POST';
 }
-$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;S.step=b.dataset.s;save();render()});
-$('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S.done[k]=e.target.checked;save();render()});
-$('d').value=S.date||'';$('n').value=S.nom||'';
-$('d').addEventListener('change',()=>{S.date=$('d').value;save();render()});
-$('n').addEventListener('input',()=>{S.nom=$('n').value;save()});
-let armed=false;$('raz').onclick=()=>{if(!armed){armed=true;$('raz').textContent='Sûr ? Clique encore';setTimeout(()=>{armed=false;$('raz').textContent='Tout décocher'},3000);return}plan().flat().forEach(x=>delete S.done[x.k]);save();armed=false;$('raz').textContent='Tout décocher';render()};
-$('pdf').onclick=()=>{const st=STEPS[S.step];$('print').innerHTML=`<h2 style="font:700 18pt Arial;margin:0 0 3mm">Calendrier de posts · étape ${S.step}${S.nom?' · '+esc(S.nom):''}</h2><p>${esc(st.why)}</p>`+plan().map((wk,w)=>`<h3>Semaine ${w+1}</h3><ul>${wk.map((x,d)=>{const day=dayOf(w,d);return `<li>${S.done[x.k]?'☑':'☐'} ${day?day.toLocaleDateString('fr-BE',{weekday:'short',day:'numeric',month:'short'})+' · ':''}<b>${TYPES[x.ty]}</b> : ${esc(x.idee)}</li>`}).join('')}</ul>`).join('')+`<p style="font-size:9pt;color:#555">Outil gratuit DONDA⁺ Skool.</p>`;window.print()};
-render();
+function questions(){
+ const P=PROFILS[S.profil]||PROFILS.artiste;
+ return[
+  {k:'profil',t:'Tu fais quoi dans la musique ?',h:'Les idées de posts changent selon ce que tu fais.',r:Object.keys(PROFILS).map(k=>({v:k,l:PROFILS[k].nom,s:PROFILS[k].sous}))},
+  {k:'sorti',t:P.q2[0],h:P.q2[1],r:[{v:true,l:'Oui, au moins un'},{v:false,l:'Pas encore'}]},
+  {k:'poste',t:P.q3[0],h:P.q3[1],r:[{v:true,l:'Oui, chaque semaine'},{v:false,l:'Pas encore, ou pas souvent'}]},
+  {k:'prepare',t:P.q4[0],h:P.q4[1],r:[{v:true,l:'Oui'},{v:false,l:'Non, pas pour l\'instant'}]},
+  {k:'rythme',t:'Combien de posts tu peux faire par semaine ?',h:'Sois honnête : mieux vaut 2 posts tenus chaque semaine que 7 posts lâchés au bout de 10 jours.',r:Object.keys(RYTHMES).map(k=>({v:+k,l:RYTHMES[k].l}))}
+ ];
+}
+function showQ(focus){
+ const Q=questions(),q=Q[S.q];
+ $('qn').textContent=`QUESTION ${S.q+1} / ${Q.length}`;
+ $('dots').innerHTML=Q.map((_,i)=>`<i class="${i<=S.q?'on':''}"></i>`).join('');
+ $('qt').textContent=q.t;$('qh').textContent=q.h;
+ $('reps').innerHTML=q.r.map((r,i)=>`<button type="button" class="rep" data-i="${i}">${esc(r.l)}${r.s?`<small>${esc(r.s)}</small>`:''}</button>`).join('');
+ $('back').hidden=S.q===0;
+ if(focus)$('qt').focus();
+}
+$('reps').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const Q=questions(),q=Q[S.q];S[q.k]=q.r[+b.dataset.i].v;
+ if(S.q<Q.length-1){S.q++;showQ(true)}else finish()});
+$('back').onclick=()=>{if(S.q>0){S.q--;showQ(true)}};
+$('redo').onclick=()=>{Object.assign(S,{q:0,profil:null,sorti:null,poste:null,prepare:null,rythme:null,step:null,done:{},alt:{}});$('res').hidden=true;$('quiz').hidden=false;showQ(true);$('quiz').scrollIntoView({block:'start'})};
+
+function finish(){
+ S.step=etape();S.done={};S.alt={};if(!S.date)S.date=today();
+ $('quiz').hidden=true;$('res').hidden=false;render();$('rt').focus();$('res').scrollIntoView({block:'start'});
+}
+
+function schema(m){ // « Tes 7 prochains posts suivent ce schéma : 4 d'attraction, 1 de fidélisation, 2 d'expertise. »
+ const parts=['A','L','E','C'].filter(t=>m[t]>0).map(t=>`<em class="t-${t}">${m[t]} ${PHRASE[t]}</em>`);
+ return`Tes 7 prochains posts suivent ce schéma : ${parts.slice(0,-1).join(', ')} et ${parts[parts.length-1]}.`;
+}
+/* Version gratuite : seulement les idées écrites (les inspis sont dans le tableau de bord Premium) */
+function pool(t){const b=IDEES[S.profil][t];return(b[S.step]||[]).concat(b.tous.filter(x=>!(b[S.step]||[]).includes(x)))}
+function plan(){const st=MIX[S.step],R=RYTHMES[S.rythme],cnt={A:0,L:0,E:0,C:0},used={A:0,L:0,E:0,C:0},out=[];
+ for(const c of st.ordre)used[c]+=R.cycles;
+ for(let c=0;c<R.cycles;c++){const cy=[];for(let d=0;d<7;d++){const ty=st.ordre[d],p=pool(ty),i=cnt[ty]++,k=S.step+'-'+c+'-'+d,n=S.alt[k]||0;
+  const step=p.length>used[ty]?used[ty]:1;cy.push({k,ty,n:c*7+d,idee:p[(i+n*step)%p.length]})}
+  out.push(cy)}return out}
+function dayOf(n){if(!S.date)return null;const J=RYTHMES[S.rythme].jours,x=new Date(S.date+'T12:00:00');x.setDate(x.getDate()+Math.floor(n/J.length)*7+J[n%J.length]);return x}
+const fmt=d=>d.toLocaleDateString('fr-BE',{weekday:'short',day:'numeric',month:'short'});
+function rythmeTxt(){const R=RYTHMES[S.rythme];return`À ton rythme (${R.l.toLowerCase()}), un cycle de 7 posts dure ${R.duree}. ${R.cycles>1?'Voici tes 2 premiers cycles.':'Voici ton premier cycle.'}`}
+
+function render(){
+ const P=PROFILS[S.profil],st=MIX[S.step],info=P.steps[S.step];
+ $('rsys').textContent=`Ton résultat · ${P.nom}`;
+ $('rstep').textContent=`Ton étape : ${S.step}`;
+ $('clair').textContent=`Tu es à l'étape ${S.step} : ${info[1]}.`;
+ $('steps').innerHTML=Object.keys(MIX).map(k=>`<div class="step${k===S.step?' now':''}"><b>${k}</b>${esc(P.steps[k][0])}</div>`).join('');
+ $('big').innerHTML=schema(st.mix);
+ $('mix').innerHTML=['A','L','E','C'].map(t=>`<div class="mx t-${t}"><b>${st.mix[t]}</b><span>${TYPES[t]}</span><small>${esc(DEF[t])}</small></div>`).join('');
+ $('why').textContent='Pourquoi 7 ? C\'est assez court pour le tenir, et assez long pour que chaque type de post revienne. Le mélange, lui, dépend de ton étape. '+info[2];
+ $('rythme').textContent=rythmeTxt();
+ const C=plan();
+ $('list').innerHTML=C.map((cy,c)=>`<div class="sec"><div class="head"><h2>Cycle ${c+1} · posts ${c*7+1} à ${c*7+7}</h2><span class="sys">${cy.filter(x=>S.done[x.k]).length}/${cy.length}</span></div>${cy.map(x=>{const day=dayOf(x.n);return`<div class="it t-${x.ty}${S.done[x.k]?' done':''}"><input type="checkbox" data-k="${x.k}" ${S.done[x.k]?'checked':''} aria-label="${x.conseil?'Fait':'Posté'} : ${esc(x.idee)}"><div><span class="tag">${TYPES[x.ty]}</span><b>${esc(x.idee)}</b><span class="liens"><button type="button" class="alt" data-a="${x.k}">↻ Autre idée</button></span></div><span class="due">${x.conseil?'pendant ce cycle':day?fmt(day):'Post '+(x.n+1)}</span></div>`}).join('')}</div>`).join('');
+ const all=C.flat(),n=all.filter(x=>S.done[x.k]).length,p=Math.round(n/all.length*100);
+ $('pt').textContent=`${n} / ${all.length} faits`;$('pp').textContent=p+' %';$('pb').style.width=p+'%';
+ $('d').value=S.date||'';$('n').value=S.nom||'';
+}
+$('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S.done[k]=e.target.checked;render()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.a;S.alt[k]=(S.alt[k]||0)+1;render();const nf=document.querySelector(`[data-a="${k}"]`);if(nf)nf.focus()});
+$('d').addEventListener('change',()=>{S.date=$('d').value;if(S.step)render()});
+$('n').addEventListener('input',()=>{S.nom=$('n').value});
+let armed=false;$('raz').onclick=()=>{if(!armed){armed=true;$('raz').textContent='Sûr ? Clique encore';setTimeout(()=>{armed=false;$('raz').textContent='Tout décocher'},3000);return}S.done={};armed=false;$('raz').textContent='Tout décocher';render()};
+$('pdf').onclick=()=>{const P=PROFILS[S.profil],st=MIX[S.step];$('print').innerHTML=`<h2 style="font:700 18pt Arial;margin:0 0 3mm">Planning de posts · ${esc(P.nom)} · étape ${S.step}${S.nom?' · '+esc(S.nom):''}</h2><p>Tu es à l'étape ${S.step} : ${esc(P.steps[S.step][1])}.</p><p>${schema(st.mix).replace(/<[^>]+>/g,'')} Peu importe que tu les postes en une semaine ou en un mois. Ensuite, tu recommences.</p><p>${esc(P.steps[S.step][2])} ${esc(rythmeTxt())}</p>`+plan().map((cy,c)=>`<h3>Cycle ${c+1} · posts ${c*7+1} à ${c*7+7}</h3><ul>${cy.map(x=>{const day=x.conseil?null:dayOf(x.n);return`<li>${S.done[x.k]?'☑':'☐'} ${x.conseil?'Pendant ce cycle · ':day?fmt(day)+' · ':''}<b>${TYPES[x.ty]}</b> : ${esc(x.idee)}</li>`}).join('')}</ul>`).join('')+`<p style="font-size:9pt;color:#555">Outil gratuit DONDA⁺ Skool. Rien n'est gardé en ligne : garde ce PDF.</p>`;window.print()};
+
+showQ(false);
 }
 </script>
-<style id="theme-clair">
-/* généré par outils/theme-clair.py (thème clair par défaut, html.sombre = foncé) */
-html:root:not(.sombre){--bg:#fcf8f5;--pan:#faf5f1;--win:#f8f3ed;--os:#45301c;--gris:#907155;--ambre:#b87511;--dore:#c26300;--filet:rgba(174,111,45,.22);--vert:#59af3d;--rouge:#ac3618}
-:where(html:not(.sombre)) body{background:radial-gradient(70% 40% at 50% 0%,#faf2eb,var(--bg) 70%)}
-:where(html:not(.sombre)) .it input:checked::after{color:#fcf6f2}
-:where(html:not(.sombre)) .btn{color:#fcf6f2}
+<!-- verre:debut · Verre liquide, DA de la liste d’attente (Donda, 18/12). Fichiers publiés à côté : verre.css, verre.js, fonds/*.jpg -->
+<style id="verre-page">
+.w.verre{margin:20px auto 40px;padding:26px 22px 30px}
+@media(max-width:640px){.w.verre{margin:10px 8px 30px;padding:18px 14px 24px;border-radius:22px}}
+.w.verre .tdb{margin:-6px -4px 18px}
+.premium{border-style:solid}
+@media print{html.verre-on,html.verre-on body{background:#fff!important}
+  .verre{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+  .verre::before,.verre::after{display:none!important}}
 </style>
+<link rel="stylesheet" href="verre.css">
+<script>window.VERRE={"verre": ".w", "cartes": ".win,.it,.rep", "boutons": ".btn:not(.ghost)", "boutons2": ".btn.ghost,.alt,.back", "vivant": ".rep,.btn,.alt,.back", "da": true};if(!window.IN_TDB){var s=document.createElement('script');s.src='verre.js';document.body.appendChild(s)}</script>
+<!-- verre:fin -->
 </body></html>

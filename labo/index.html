@@ -253,6 +253,7 @@ button{font:inherit}
 footer{font-family:var(--mono);font-size:11px;color:var(--dim);border-top:1px solid var(--line);padding-top:8px;letter-spacing:.04em}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
+
 <style id="da-v4">
 /* STUDIO OS · DA V4 (validée par Donda le 21/11/2026)
    Couche commune posée par-dessus chaque page (outils/appliquer-da-v4.py).
@@ -1391,4 +1392,15 @@ P={...mod.params}; renderMods(); goStep(0,true); route(); loop();
 :where(html:not(.sombre)) .rack.warn .scope .good{background:rgba(223,34,0,.12)}
 :where(html:not(.sombre)) .knob.focus,:where(html:not(.sombre)) .sw.focus,:where(html:not(.sombre)) .sel.focus{background:linear-gradient(180deg,rgba(194,107,0,.16),rgba(194,107,0,.04))}
 </style>
+<!-- verre:debut · Verre liquide, DA de la liste d’attente (Donda, 18/12). Fichiers publiés à côté : verre.css, verre.js, fonds/*.jpg -->
+<style id="verre-page">
+.wrap.verre{margin:20px auto 40px;padding:26px 24px 30px}
+@media(max-width:640px){.wrap.verre{margin:10px 8px 30px;padding:18px 12px 24px;border-radius:22px}}
+@media print{html.verre-on,html.verre-on body{background:#fff!important}
+  .verre{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+  .verre::before,.verre::after{display:none!important}}
+</style>
+<link rel="stylesheet" href="verre.css">
+<script>window.VERRE={"verre": ".wrap", "cartes": ".mod,.rail,.rack,.labcta,.join,.homehelp", "boutons": ".btn.amb", "boutons2": ".btn:not(.amb),.linkb", "vivant": ".mod,.btn", "da": true};if(!window.IN_TDB){var s=document.createElement('script');s.src='verre.js';document.body.appendChild(s)}</script>
+<!-- verre:fin -->
 </body></html>

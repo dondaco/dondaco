@@ -25,8 +25,8 @@ window.ETAPES=[
    {k:'drops',t:'J\'ai configuré mes plateformes de streaming pour ma sortie',do:'Configurer tes plateformes de streaming',cours:'Plateformes de streaming'},
    {k:'drop1',t:'Mon single est prêt',do:'Finir ton single',cours:'Sortir un single'},
    {k:'dropm',t:'Mon moodboard est prêt',do:'Faire ton moodboard',hint:'L\'univers visuel de ta sortie : couleurs, photos, ambiance.',cours:'Moodboard'},
-   {k:'dropc',t:'J\'ai envoyé ma candidature au Challenge 30 jours',do:'Envoyer ta candidature au Challenge 30 jours',hint:'30 jours pour défendre ton single en petit groupe avec Donda : un plan de campagne, du contenu chaque jour, les appels du lundi.',cle:true},
-   {k:'drop4',t:'J\'ai réussi mon Challenge 30 jours',do:'Réussir ton Challenge 30 jours'}]},
+   {k:'dropc',t:'Mon single est livré et ma date est fixée',do:'Livrer ton single et fixer ta date',hint:'Tu envoies ton single à ta plateforme de distribution et tu choisis ta date de sortie. Vérifie le délai demandé chez la tienne.',cle:true},
+   {k:'drop4',t:'J\'ai sorti mon single',do:'Sortir ton single'}]},
  {id:'era',name:'LIVE',goal:'4 jours en studio, puis 6 mois pour défendre tes titres',items:[
    {k:'era1',t:'J\'ai envoyé ma candidature',do:'Envoyer ta candidature pour la résidence'},
    {k:'era2',t:'J\'ai vécu la résidence',do:'Vivre ta résidence'},
