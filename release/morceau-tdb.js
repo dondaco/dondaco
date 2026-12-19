@@ -8,7 +8,8 @@
        haut:   '.w',              // le bandeau se place au début de cet élément (sinon au début de <body>)
        bas:    '.w',              // le bloc du bas se place à la fin de cet élément…
        avant:  '#labcta',         // …ou juste AVANT cet élément (pages qui ont déjà l'aperçu des 4 étapes)
-       apercu: true               // aperçu des 4 étapes (lu dans etapes.js) + bouton ; false si la page l'a déjà
+       apercu: true,              // aperçu des 4 étapes (lu dans etapes.js) + bouton ; false si la page l'a déjà
+       plus:   '#mtdb-plus'       // ce que cet outil ajoute (bloc de la page déplacé ici, après la phrase Premium) : un seul cadre en bas (Donda 19/12)
      };
    Publié à côté de la page avec morceau-tdb.css et etapes.js. Ne s'affiche pas dans le tableau de bord (window.IN_TDB). */
 (function(){
@@ -39,6 +40,7 @@
     '<p class="mtdb-hint">Le parcours en 4 étapes, dans la DONDA<sup>+</sup> Skool : touche une étape pour voir ce qu’on y fait.</p>'+
     '<div class="mtdb-trk" role="tablist" aria-label="Les 4 étapes"></div><div class="mtdb-stg" role="tabpanel"></div>'+
     '<a class="mtdb-cta" href="'+esc(window.SKOOL_JOIN||'https://www.skool.com/studio-virtuel-8936/about')+'" target="_blank" rel="noopener"><span>Rejoindre la DONDA<sup>+</sup> Skool</span></a>');
+  var pl=q(C.plus);if(pl){pl.classList.remove('win');pl.classList.add('mtdb-pl');var ps=bas.querySelectorAll('p')[2];ps.parentNode.insertBefore(pl,ps.nextSibling)}
   var av=q(C.avant),b=q(C.bas);
   if(av)av.parentNode.insertBefore(bas,av);else if(b)b.appendChild(bas);else D.body.appendChild(bas);
 
