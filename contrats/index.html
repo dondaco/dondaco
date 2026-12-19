@@ -18,7 +18,8 @@ h2[tabindex]:focus{outline:none}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
   background-image:radial-gradient(70vw 50vh at 0% 0%,rgba(255,140,30,.13),transparent 70%);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
-.wrap{max-width:720px;margin:0 auto;display:grid;gap:18px}
+.wrap{max-width:720px;margin:0 auto;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.wrap>*{min-width:0}
 .wrap>header{display:grid;gap:6px}
 .tag{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(38px,8vw,56px);line-height:.95;color:var(--accent);text-wrap:balance}
@@ -163,7 +164,7 @@ html:root:not(.sombre) input,html:root:not(.sombre) select,html:root:not(.sombre
     <section data-step="1">
       <div class="grid">
         <h2>Qui es-tu ?</h2>
-        <p class="help">Rempli une seule fois : on le garde pour tes prochains devis.</p>
+        <p class="help">Ton nom et tes coordonnées, pour l'en-tête du devis.</p>
         <div class="two">
           <label>Ton nom ou nom d'artiste<input id="p_nom" autocomplete="name"></label>
           <label>Ton statut<select id="p_statut"><option value="">Choisir…</option><option>Micro-entreprise</option><option>Artiste-auteur</option><option>Indépendant·e (Belgique)</option><option>Société</option></select></label>
