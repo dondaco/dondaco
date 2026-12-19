@@ -259,3 +259,10 @@ html.verre-da .vd-plateau::before,html.verre-da .vd-plateau::after{display:none!
 html.verre-da .vd-go.vd-go,html.verre-da .vd-go.vd-go:hover{transform:none!important}
 html.verre-da .vd-go.vd-go::before,html.verre-da .vd-go.vd-go::after{display:none!important}
 html.verre-da .vd-go.vd-go{transition:background .2s!important}
+/* Donda 19/12 (guide 500 €, « les cases que je coche sont moches ») : étape faite = la même case orange cochée que partout (pas une pilule blanche), étapes à venir = case creusée vide et pâle (pas un petit rond). */
+html.verre-da:not(#_) .ssteps .undo,html.verre-da:not(#_) .ssteps .undo.vd-pill.vd-pill{width:22px!important;height:22px!important;min-width:22px!important;margin:2px 0 0!important;padding:0!important;border:0!important;border-radius:7px!important;font-size:0!important;color:transparent!important;flex:none;transform:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat,linear-gradient(180deg,#ff8a2a,#d9560f)!important;
+  box-shadow:0 6px 14px -6px rgba(200,80,10,.8),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html.verre-da:not(#_) .ssteps .undo::before,html.verre-da:not(#_) .ssteps .undo::after{display:none!important}
+html.verre-da .ssteps .dot{width:22px;height:22px;min-width:22px;margin:2px 0 0;border:0;border-radius:7px;flex:none;opacity:.55;
+  background:linear-gradient(180deg,rgba(110,40,0,.30),rgba(110,40,0,.12));box-shadow:inset 0 2px 3px rgba(90,30,0,.38),inset 0 8px 12px -8px rgba(70,20,0,.6),0 1px 0 rgba(255,255,255,.7)}
