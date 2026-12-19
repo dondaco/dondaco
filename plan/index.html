@@ -88,7 +88,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .tdb-tabs span.on{background:var(--ambre);color:var(--encre);box-shadow:0 6px 16px -8px var(--ambre)}
 .tdb-tabs span.lock{opacity:.55}.tdb-tabs span.lock::after{content:" · Premium";font-weight:500;font-size:11px}
 .tdb-msg{margin:8px 2px 0;font-size:13.5px;color:var(--os)}
-.premium{margin-top:22px;border-style:dashed}
+.premium{margin-top:14px}
 @media(max-width:640px){.tdb{position:relative;top:0}}
 .premium ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .premium li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--win);border:1px solid var(--filet);color:var(--os)}
@@ -138,10 +138,8 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
  <div class="acts"><button class="btn" id="pdf" type="button">IMPRIMER / PDF</button><button class="btn ghost" id="raz" type="button">Tout décocher</button></div>
  <p class="note">Les idées sont des pistes : garde le type de post, et si une idée ne te parle pas, clique sur « Autre idée ».</p>
 
- <div class="win premium">
-  <p class="sys">&gt; DANS LE PREMIUM</p>
-  <h2>Garde ton planning, et le reste.</h2>
-  <p class="pm-maj">Mis à jour chaque semaine</p>
+ <div id="mtdb-plus" class="premium">
+  <p class="pm-maj">Dans le Premium · mis à jour chaque semaine</p>
   <ul>
    <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg><span><b>Ton planning gardé</b> d'une semaine à l'autre, sur ton téléphone et ton ordi.</span></li>
    <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg><span><b>De nouvelles idées de posts</b> chaque semaine, pour ton profil et ton étape.</span></li>
@@ -151,7 +149,6 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   </ul>
   <!-- PARRAINAGE : au lancement (abonnement Skool Pro), ajouter ici « ou invite des amis : chaque abonnement payant paie une part du tien » -->
   <p class="pm-libre"><b>Ici, rien n'est gardé :</b> si tu fermes ou recharges la page, tout repart de zéro. Imprime ton planning ou fais-en un PDF. Dans le Premium, il t'attend d'une semaine à l'autre.</p>
-  <p style="margin:0"><a class="btn" href="https://www.skool.com/studio-virtuel-8936/about">Rejoindre la DONDA⁺ Skool</a></p>
  </div>
 
  
@@ -363,6 +360,6 @@ html.verre-da.sombre :is(.btn:not(.ghost)){background:#f6ecdf!important;color:#1
 <link rel="stylesheet" href="verre.css">
 <script>window.VERRE={"cartes": ".win,.it,.rep", "boutons": ".btn:not(.ghost)", "boutons2": ".btn.ghost,.alt,.back", "vivant": ".rep,.btn,.alt,.back", "da": true};if(!window.IN_TDB){var s=document.createElement('script');s.src='verre.js';document.body.appendChild(s)}</script>
 <link rel="stylesheet" href="morceau-tdb.css">
-<script>window.MORCEAU={"onglet": "Planning de posts", "haut": ".w", "bas": ".w"};if(!window.IN_TDB){var m=document.createElement('script');m.src='morceau-tdb.js';document.body.appendChild(m)}</script>
+<script>window.MORCEAU={"onglet": "Planning de posts", "haut": ".w", "bas": ".w", "plus": "#mtdb-plus"};if(!window.IN_TDB){var m=document.createElement('script');m.src='morceau-tdb.js';document.body.appendChild(m)}</script>
 <!-- verre:fin -->
 </body></html>
