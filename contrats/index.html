@@ -443,7 +443,6 @@ $("f").addEventListener("submit",e=>e.preventDefault());
 $("resetP").onclick=()=>fillP(true); $("resetU").onclick=()=>fillU(true);
 $("pdf").onclick=()=>{try{save(`devis-${numero()}.pdf`,makePDF())}catch(e){$("st").className="status err";$("st").textContent="Le PDF n'a pas pu être créé. Recharge la page et réessaie."}};
 $("word").onclick=()=>save(`devis-${numero()}.doc`,new Blob(["﻿"+wordDoc()],{type:"application/msword"}));
-  catch(e){$("mvSt").className="status err";$("mvSt").textContent="Ce code n'a pas marché. Recopie-le en entier."}};
 
 if(window.IN_TDB){$("promo").hidden=true;$("moveCard").querySelector("summary").textContent="Importer mes données"}
 buildRows(); show(); loadAll();
