@@ -95,6 +95,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .premium li svg{flex:0 0 16px;margin-top:3px;stroke:var(--ambre);fill:none;stroke-width:1.6;stroke-linecap:round}
 .pm-maj{display:inline-block;margin:2px 0 4px;font:700 11px 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ambre-t);border:1px solid var(--filet);border-radius:999px;padding:4px 11px}
 .premium li b{color:var(--os);font-weight:600}
+.premium .pm-libre{margin:14px 0 12px;font-size:14px;line-height:1.5;color:var(--os)}
 #print{display:none}
 @media print{body{background:#fff;color:#000}.w>*:not(#print){display:none!important}#print{display:block;font:11pt/1.45 Arial,sans-serif;color:#000}#print h3{margin:5mm 0 2mm;font-size:12pt}#print li{margin:1mm 0}@page{size:A4;margin:14mm}}
 </style></head><body><div class="w">
@@ -139,25 +140,21 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 
  <div class="win premium">
   <p class="sys">&gt; DANS LE PREMIUM</p>
-  <h2>Le reste de ton tableau de bord.</h2>
+  <h2>Garde ton planning, et le reste.</h2>
   <p class="pm-maj">Mis à jour chaque semaine</p>
   <ul>
    <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg><span><b>Ton planning gardé</b> d'une semaine à l'autre, sur ton téléphone et ton ordi.</span></li>
    <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg><span><b>De nouvelles idées de posts</b> chaque semaine, pour ton profil et ton étape.</span></li>
+   <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg><span><b>Un vrai post en exemple</b> pour chaque idée : le lien vers le réel ou le carrousel d'un artiste qui l'a inspirée, pour voir la référence en vrai.</span></li>
    <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg><span><b>Les quêtes de ton étape</b> : la prochaine chose à faire, une à la fois.</span></li>
    <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg><span><b>Le défi 30 jours</b> du mois, avec tes progrès.</span></li>
   </ul>
- </div>
-
- <div class="win pro">
-  <p class="sys">&gt; VERSION GRATUITE</p>
-  <h2>Ici, rien n'est gardé.</h2>
-  <p>Dans cette version gratuite, rien n'est enregistré. Si tu fermes ou recharges la page, tout repart de zéro : tu refais le questionnaire et tu recoches tes posts. Pour garder ton planning sous la main, imprime-le ou fais-en un PDF.</p>
-  <p>Dans la <b>DONDA⁺ Skool</b>, ta progression est sauvegardée d'une semaine à l'autre, et tu reçois automatiquement de nouvelles idées de posts, mises à jour pour ton profil et ton étape.</p>
-  <!-- PARRAINAGE : vérifier qu'il existe dans la Skool avant la mise en ligne publique -->
-  <p><b>Garde tes progrès :</b> passe au Premium, ou invite 3 amis et c'est gratuit.</p>
+  <!-- PARRAINAGE : au lancement (abonnement Skool Pro), ajouter ici « ou invite des amis : chaque abonnement payant paie une part du tien » -->
+  <p class="pm-libre"><b>Ici, rien n'est gardé :</b> si tu fermes ou recharges la page, tout repart de zéro. Imprime ton planning ou fais-en un PDF. Dans le Premium, il t'attend d'une semaine à l'autre.</p>
   <p style="margin:0"><a class="btn" href="https://www.skool.com/studio-virtuel-8936/about">Rejoindre la DONDA⁺ Skool</a></p>
  </div>
+
+ 
 </section>
 <div id="print"></div>
 </div>
