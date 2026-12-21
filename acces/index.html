@@ -666,7 +666,7 @@ au.onplaying=function(){talking=true;$("#voice").classList.add("talk")};
 au.onended=au.onpause=au.onerror=function(){talking=false;$("#voice").classList.remove("talk")};
 /* voix/ = les vraies prises de Donda (21/12). Jamais de voix IA ici. */
 var VOIX=true;
-function sayStep(n){if(!VOIX||!sound)return;try{au.pause();au.src="voix/voix-"+n+".mp3";au.currentTime=0;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
+function sayStep(n){if(!VOIX||!sound)return;try{au.pause();au.src="voix/voix-"+n+".mp3?v=2112b";au.currentTime=0;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
 function say(){sayStep(step<=6?step:7)}
 var started=false;
 function kick(){if(started)return;started=true;say()}
