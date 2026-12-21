@@ -564,7 +564,7 @@ header .chip{white-space:nowrap}
         <div class="pbar"><i></i><i></i><i></i></div>
         <div id="friends"></div>
         <p class="invmsg" id="invmsg" role="status" hidden></p>
-        <div class="link" id="lnk">dondaco.github.io/acces/?ami=DONDA38</div>
+        <div class="link" id="lnk">dondaco.github.io/dondaco/acces/?ami=DONDA38</div>
       </div>
       <div class="panel lg outils">
         <h3>En attendant le 2 février.</h3>
@@ -726,7 +726,7 @@ function finish(){outils();
  var name=(first+" "+last).trim()||"Toi";$("#pname").textContent=name;$("#pplace").textContent="#"+N;
  var d=new Date();$("#psince").textContent="Sur la liste depuis le "+d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
  var big=N>=SEUIL;$("#placebox").style.display=big?"":"none";$("#finh").innerHTML="Bienvenue, "+esc(first||"")+"."+(big?"<br><span>#"+N+" sur la liste.</span>":"<br><span>Ta place est réservée.</span>");setTimeout(function(){tick(880,.15,.05);setTimeout(function(){tick(1320,.25,.04)},120)},600);
- $("#lnk").textContent="dondaco.github.io/acces/?ami="+(first||"AMI").toUpperCase().replace(/[^A-Z]/g,"").slice(0,6)+N;
+ $("#lnk").textContent="dondaco.github.io/dondaco/acces/?ami="+(first||"AMI").toUpperCase().replace(/[^A-Z]/g,"").slice(0,6)+N;
  var ix=ORDRE.indexOf(etape);document.querySelectorAll("#depart i").forEach(function(x,k){x.className=k===ix?"on":k<ix?"done":""});$("#dlead").innerHTML=(ETAPES[etape]||ETAPES.REC).lead;setTimeout(function(){var bf=document.querySelector(".back-f");if(bf){var h=0;[].forEach.call(bf.children,function(c){if(getComputedStyle(c).position!=="absolute")h=Math.max(h,c.offsetTop+c.offsetHeight)});$("#pass").style.height=Math.max(270,h+26)+"px"}},50);
  var fr=$("#friends");fr.innerHTML="";for(var k=1;k<=3;k++){var r=document.createElement("div");r.className="friend";r.innerHTML='<span class="plus">+</span><div>Invitation '+k+'<em>Disponible</em></div><button class="inv">OFFRIR</button>';fr.appendChild(r)}
  fr.querySelectorAll(".inv").forEach(function(b,i){b.onclick=function(){b.classList.add("sent");b.textContent="RECOPIER";b.previousElementSibling.querySelector("em").textContent="Offerte · en attente";inviter(i+1)}});
