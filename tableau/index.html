@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<script src="compte.js?v=aab440f4"></script>
+<script src="compte.js?v=1c02e0b5"></script>
 <title>Le tableau de bord · DONDA⁺ Skool</title>
 <meta name="claude:search" content="Le tableau de bord des membres de la DONDA⁺ Skool, en verre sur un fond au choix : le parcours en 4 étapes (REC, POST, DROP, LIVE) en haut avec ses cases et le déblocage par code, le challenge en 4 semaines (REC, MIX, POST, DROP : un grand objectif par semaine, 4 sous-étapes liées aux leçons de la Skool et aux outils) avec le calendrier des jours actifs, les outils qui s'ouvrent en grand depuis un dock en bas (Labo, guide EQ, calendrier de posts, plan release, split sheet, guide 500 €, contrats), les points, niveaux et badges, le classement de la semaine et les wins avec bravos, l'argent en deux paliers, et une vue admin pour Donda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -771,6 +771,14 @@ html .verre-choix{display:none!important}
     <div class="setrow wrapr"><button class="btn2" id="cptOut" type="button">Me déconnecter</button><button class="btn2" id="cptAll" type="button">Me déconnecter partout</button><button class="btn2" id="cptDel" type="button">Effacer ma progression</button></div>
    </section>
 
+   <section class="glass set" id="s-claude" hidden>
+    <h2 class="ttl">Ton Claude</h2>
+    <p class="small cpt" style="margin:0 0 10px">Tu utilises Claude, même en gratuit ? Relie-le : il lit ton étape, ton calendrier de posts et ton plan release. Il ne peut rien modifier.</p>
+    <ol class="small" style="margin:0 0 12px;padding-left:20px;line-height:1.6"><li>Copie l'adresse.</li><li>Dans Claude : Paramètres, Connecteurs, « Ajouter un connecteur personnalisé ». Colle-la.</li><li>Clique « Connecter », puis entre ton e-mail et ton code.</li></ol>
+    <div class="setrow wrapr"><code id="clUrl" style="overflow-wrap:anywhere;user-select:all;font-size:13px">https://donda-liste.dacruzr2011.workers.dev/mcp</code><button class="btn2" id="clCop" type="button">Copier l'adresse</button></div>
+    <p class="small" style="margin:10px 0 0">Ensuite, demande-lui : « Où j'en suis dans mon tableau DONDA+ ? » Pour couper le lien : « Me déconnecter partout ».</p>
+   </section>
+
    <section class="glass set" id="s-aide">
     <h2 class="ttl">Aide</h2>
     <div class="setrow wrapr"><button class="btn2" id="tutoBtn2" type="button">Revoir « Comment lire ton tableau »</button><a class="cours" id="aideSk" href="#" target="_blank" rel="noopener">Poser une question dans la DONDA⁺ Skool <em>↗</em></a></div>
@@ -805,7 +813,7 @@ html .verre-choix{display:none!important}
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
 <script src="etapes.js?v=a3ffcad0"></script>
-<script src="defis4.js?v=1ebb87dd"></script>
+<script src="defis4.js?v=5bd398eb"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1581,13 +1589,14 @@ if(CPT.actif){
    garde();if($('#mB [data-gate]'))closeModal();tout();confetti(60);toast('Donda a validé : '+neuf[neuf.length-1][0]+' est ouvert · +100 pts');
   },
   statut(t){$('#saveState').textContent=t},
-  ouvert(moi){$('#s-compte').hidden=false;$('#cptMail').textContent=moi.email||'';acctName=moi.prenom||'';chStep=null;d4DepVu=false;if(moi.depart)d4Depart=String(moi.depart).toLowerCase();else if(tutoQui!=='moi'&&tutoQui!==moi.id)d4Depart=null;premiereVisite(moi.id);savePts();tout()}
+  ouvert(moi){$('#s-compte').hidden=$('#s-claude').hidden=false;$('#cptMail').textContent=moi.email||'';acctName=moi.prenom||'';chStep=null;d4DepVu=false;if(moi.depart)d4Depart=String(moi.depart).toLowerCase();else if(tutoQui!=='moi'&&tutoQui!==moi.id)d4Depart=null;premiereVisite(moi.id);savePts();tout()}
  });
  addEventListener('storage',e=>{if(CPT.ETAT.includes(e.key)&&e.newValue!==null){garde();tout()}});
  const demande=(titre,texte,bouton,f)=>{openModal('Ton compte',titre,'<p class="envie" style="margin-top:0">'+texte+'</p><p style="margin:18px 0 0"><button class="btn" type="button" id="cptOk">'+bouton+'</button></p>',1);
   $('#cptOk').addEventListener('click',async()=>{const b=$('#cptOk');b.disabled=true;b.textContent='Un instant…';const m=await f();if(m!==null){closeModal();if(m)toast(m)}})};
+ $('#clCop').addEventListener('click',async()=>{const u=$('#clUrl');try{await navigator.clipboard.writeText(u.textContent);toast('Adresse copiée')}catch(e){getSelection().selectAllChildren(u);toast('Adresse sélectionnée, copie-la')}});
  $('#cptOut').addEventListener('click',()=>demande('Te déconnecter ?','Ta progression est gardée sur ton compte. Tu la retrouves avec ton e-mail.','Me déconnecter',()=>CPT.sortir(false)));
- $('#cptAll').addEventListener('click',()=>demande('Te déconnecter partout ?','Tous tes appareils devront redemander un code. Ta progression est gardée.','Me déconnecter partout',()=>CPT.sortir(true)));
+ $('#cptAll').addEventListener('click',()=>demande('Te déconnecter partout ?','Tous tes appareils devront redemander un code, et ton Claude aussi. Ta progression est gardée.','Me déconnecter partout',()=>CPT.sortir(true)));
  $('#cptDel').addEventListener('click',()=>demande('Effacer ta progression ?','Tes cases, tes points, ton profil et ce que tu as noté dans les outils sont effacés de ton compte et de cet appareil. Tes devis aussi, sur cet appareil. On ne peut pas revenir en arrière.','Tout effacer',()=>CPT.effacer()));
 }
 (async()=>{

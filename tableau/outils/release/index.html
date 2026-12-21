@@ -117,7 +117,8 @@ const SECS=[
 const ALL=SECS.flatMap(s=>s.items);
 // état : réglages à part, cases dans S.c (jamais le même nom qu'un réglage)
 let S={c:{}};try{S=Object.assign({c:{}},JSON.parse(localStorage.getItem('checklist-release')||'{}'));if(!S.c||typeof S.c!=='object')S.c={}}catch(e){}
-const save=()=>{try{localStorage.setItem('checklist-release',JSON.stringify(S))}catch(e){}};
+/* « resume » = la checklist en clair (texte), pour que Claude puisse la lire quand le membre l'a connecté */
+const save=()=>{S.resume=JSON.stringify(SECS.flatMap(s=>s.items.map(i=>{const d=dueOf(i);return{phase:s.court,quoi:i.t,date:d?d.toLocaleDateString('en-CA'):null,fait:!!S.c[i.k]}})));try{localStorage.setItem('checklist-release',JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=d=>d.toLocaleDateString('fr-BE',{weekday:'short',day:'numeric',month:'short'});
 const lab=j=>j===0?'Jour J':j<0?`J${j}`:`J+${j}`;

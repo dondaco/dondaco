@@ -10,7 +10,7 @@
    les identifiants des leçons restent les mêmes tant que la leçon n'est pas supprimée. */
 (function(){
 var SKOOL='https://www.skool.com/studio-virtuel-8936/classroom/';
-var CRS={rec:'500a3b65',mix:'51c06346',stream:'a5081379',reels:'ffd23a9a',master:'12af4dba',accueil:'8229ce50'};
+var CRS={rec:'500a3b65',mix:'51c06346',stream:'a5081379',reels:'ffd23a9a'};
 function L(c,id,nom){return {t:'cours',nom:nom,url:SKOOL+CRS[c]+'?md='+id.replace(/ /g,'')}}
 function O(id,m){return {t:'outil',id:id,m:m}}
 function A(n){return {t:'action',n:n}}
@@ -21,7 +21,7 @@ rec:{nom:'Challenge REC',pour:'Tu ne t\'es jamais enregistré',but:'Ta première
  {titre:'Ton home studio est prêt',pourquoi:'Pas besoin de matériel cher : le minimum, bien installé.',etapes:[
   ['Choisis ton matériel (micro, carte son, casque)',L('rec','ae5d dc21 a661 4a29 861c 2abf e451 4bcc','Matériel')],
   ['Installe ton logiciel de musique',L('rec','6dc5 38a2 acf9 4af4 b6c7 05d9 82c1 ccad','Logiciel')],
-  ['Règle ta pièce avec ce que tu as',L('rec','7067 724c f2e7 49d3 a554 0eda 392e 9e24','Acoustique')],
+  ['Règle ta pièce avec ce que tu as',A('Rideaux, tapis, vêtements autour du micro')],
   ['Branche tout et enregistre 10 secondes',L('rec','3882 c633 10ae 4f52 9ae7 fc38 99d3 d4e6','Installe-toi')]]},
  {titre:'Ta première prise',pourquoi:'On ne cherche pas la perfection : on lance la démo.',etapes:[
   ['Configure ton logiciel',L('rec','4f9d 93b7 e807 4a28 b10f 20bd beb2 749f','Configuration')],
@@ -41,7 +41,7 @@ rec:{nom:'Challenge REC',pour:'Tu ne t\'es jamais enregistré',but:'Ta première
 ]},
 mix:{nom:'Challenge MIX',pour:'Tu t\'enregistres, mais ça ne sonne pas propre',but:'Une démo qui sonne propre, avant / après à l\'appui',semaines:[
  {titre:'Une prise de voix propre',pourquoi:'Un bon mix commence à l\'enregistrement.',etapes:[
-  ['Règle le niveau d\'entrée de ton micro',L('master','cdb7 e713 146d 43b2 abda 475d dc19 aa3e','Gainstage')],
+  ['Règle le niveau d\'entrée de ton micro',A('Dans ton logiciel : ta voix ne touche jamais le rouge')],
   ['Enregistre 3 prises et garde la plus vivante',A('Dans ta session')],
   ['Écoute ta démo comme un ingé son',L('mix','9e61 d7a8 69c9 48af 9587 c545 9513 905c','Intro et analyse')],
   ['Choisis un son de référence dans ton style',A('Un titre que tu aimes')]]},
@@ -53,7 +53,7 @@ mix:{nom:'Challenge MIX',pour:'Tu t\'enregistres, mais ça ne sonne pas propre',
  {titre:'Ta voix trouve sa place',pourquoi:'Assez d\'espace pour l\'ambiance, assez près pour qu\'on comprenne les mots.',etapes:[
   ['Reverb et délai',L('mix','ec69 94da f749 4dab b764 cbc7 176c 7394','Reverb et délai')],
   ['Les derniers réglages',L('mix','89ba 66ea af07 4914 bfc0 cc51 4a5f f035','Derniers conseils')],
-  ['Les 10 cheatcodes du mix',L('master','dd36 7235 eba6 4cb2 ba52 12df 5249 8e11','10 cheatcodes du mix')],
+  ['Ajoute une touche créative',L('mix','c1ad 2eee 4d7d 4aba 84df 630f 518b abe0','Créativité')],
   ['Compare à ta référence, à bas volume',A('Ta référence de la semaine 1')]]},
  {titre:'Ta démo sonne propre',pourquoi:'On finit, on compare, on montre le chemin parcouru.',etapes:[
   ['Passe la checklist de mix',L('mix','a0e4 78d9 4008 4d78 bbed 94f7 67cb c482','Checklist de mix')],
@@ -70,7 +70,7 @@ post:{nom:'Challenge POST',pour:'Tu as des sons finis, mais tu postes peu',but:'
  {titre:'Tes 3 premiers posts',pourquoi:'Le premier est le plus dur. Après, ça roule.',etapes:[
   ['Passe la checklist avant de tourner',L('reels','7698 d5f4 16f2 499e 8f90 bd7d bec1 ba02','Checklist des réels')],
   ['Tourne 3 vidéos',L('reels','24e0 4c05 2705 4569 8b3d 2873 4a6d dff5','C\'est le moment de créer')],
-  ['Monte-les simplement',L('reels','a65d 4395 ae54 4c64 8cb8 a964 b257 d37f','Montage')],
+  ['Monte-les simplement',A('Dans ton application de montage')],
   ['Poste-les',L('reels','b62f 6123 857d 4e78 ba93 f799 ac57 5123','Poster')]]},
  {titre:'Les gens réagissent',pourquoi:'Ceux qui commentent ta musique sont tes premiers fans.',etapes:[
   ['Crée de l\'engagement',L('reels','d22c a4ef 2c66 4c6c 92c3 b34b f752 b244','Crée de l\'engagement')],
@@ -79,7 +79,7 @@ post:{nom:'Challenge POST',pour:'Tu as des sons finis, mais tu postes peu',but:'
   ['Poste 3 nouvelles vidéos',O('plan')]]},
  {titre:'Ton rythme tient',pourquoi:'On regarde ce qui a parlé, et on garde le rythme.',etapes:[
   ['Note le post qui a le plus parlé, et pourquoi',A('Une phrase')],
-  ['Pense aux collaborations',L('reels','b0be d206 f2d4 4ee5 8cf6 3fbf 0080 4af6','Partenariats')],
+  ['Pense aux collaborations',A('Une personne à contacter ce mois-ci')],
   ['Prépare le mois prochain',L('reels','bfe9 caa2 9013 4166 8d96 20a8 04e5 1fb9','Passe à l\'action')],
   ['Partage ton bilan dans la DONDA⁺ Skool',S('Tes victoires')]]}
 ]},
@@ -93,7 +93,7 @@ drop:{nom:'Challenge DROP',pour:'Tu postes, tu veux sortir tes sons',but:'Ton so
   ['Pose ta date et ton pré-save',L('stream','7623 1691 96b4 4ff5 a85b 30df bbee fc5e','Calendrier et pré-save')],
   ['Ouvre ton plan release',O('release')],
   ['Remplis tes métadonnées',L('stream','44bd 42a8 e193 4cc1 9d31 36a7 3d65 de2b','Métadonnées')],
-  ['Envoie ton titre',L('stream','f8a8 eb04 64df 4f2a 9211 51aa a133 ab03','Tutoriel DistroKid')]]},
+  ['Envoie ton titre',A('Sur le site de ton distributeur')]]},
  {titre:'Tes droits sont en ordre',pourquoi:'Ce que ton son rapporte doit arriver chez toi.',etapes:[
   ['Comprends tes droits d\'auteur',L('stream','2b2b 41cc a5ac 4faa a444 e31f eb4b 63ed','Droits d\'auteur')],
   ['Inscris-toi là où il faut',L('stream','0e9d 74be c753 454a b81e 632a ebd4 2626','Où s\'inscrire')],

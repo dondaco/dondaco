@@ -72,7 +72,7 @@ C.actif=true;
 
 const CLE='sos_compte'; /* {jeton, moi, v, base, maj, geste} ; geste = le membre a changé quelque chose depuis le dernier enregistrement */
 const ETAT=['sos_checks','sos_defis4','sos_followers','sos_pf','sos_points'];
-const OUTILS=['guide500-v2','planposts','prerelease','checklist-release'];
+const OUTILS=['guide500-v2','planposts','prerelease','checklist-release','split-sheets'];
 const LOCAUX=['sos_profil','sos_devis','sos_money']; /* contrats et devis (coordonnées de clients) : jamais envoyés, rangés à part à la déconnexion */
 C.ETAT=ETAT;C.OUTILS=OUTILS;
 const lit=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
