@@ -424,6 +424,22 @@ header button{flex-shrink:0}
 .logo span.p{font-weight:600;font-size:.8em;margin:-3px 0 0 1px;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fffaf0;text-shadow:0 0 6px rgba(255,140,40,.95),0 1px 1px rgba(120,40,0,.6)}
 #voice[hidden]{display:none!important}
 .panel .invnote{font-size:13px;line-height:1.45;color:var(--dim);text-align:center;margin:12px 0 0}
+/* TON ÉTAPE (Donda 21/12 : « c'est ÇA le truc important, ça ressemble trop aux autres ») : seul bloc plein et sombre de la page */
+.okl{font-size:14px;font-weight:500;text-align:center;margin:6px 0 14px;color:var(--fg)}
+.etape{position:relative;overflow:hidden;border-radius:30px;padding:30px 24px 26px;color:#fff3df;background:radial-gradient(120% 70% at 50% 0,#6b2a0c 0,#2b1409 55%,#1b0d06 100%);box-shadow:0 0 0 1px rgba(255,190,110,.4),0 26px 60px -18px rgba(60,15,0,.75),0 0 70px -10px rgba(255,140,30,.55)}
+.et-k{margin:0;text-align:center;font-size:18px;color:rgba(255,243,223,.85)}
+.et-nom{margin:2px 0 0;text-align:center;font-weight:600;font-size:clamp(88px,27vw,150px);line-height:.98;letter-spacing:-.045em;background:linear-gradient(180deg,#ffe2a6 8%,#ffa62b 52%,#f0641a 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.et-sens{margin:4px 0 22px;text-align:center;font-size:21px;font-weight:500;color:#fff3df}
+.et-ch{position:relative;display:flex;margin:0 0 24px}.et-ch::before{content:"";position:absolute;left:10%;right:10%;top:7px;height:2px;background:rgba(255,220,170,.22)}
+.et-ch i{position:relative;flex:1;text-align:center;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:rgba(255,243,223,.62);padding-top:26px}
+.et-ch i::before{content:"";position:absolute;left:50%;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#4a2412;box-shadow:inset 0 0 0 2px rgba(255,220,170,.4)}
+.et-ch i.done::before{background:#c9762a;box-shadow:none}
+.et-ch i.on{color:#ffc766;font-weight:600}.et-ch i.on::before{top:-3px;width:22px;height:22px;margin-left:-11px;background:#ffa62b;box-shadow:0 0 0 5px rgba(255,166,43,.25),0 0 22px rgba(255,166,43,.9)}
+.et-txt{margin:0 0 18px;font-size:16px;line-height:1.5;color:rgba(255,243,223,.88)}.et-txt b{color:#ffc766;font-weight:600}
+.et-l{margin:0}.et-l div{padding:12px 0;border-top:1px solid rgba(255,220,170,.18)}.et-l dt{font-size:13px;color:rgba(255,243,223,.66)}.et-l dd{margin:3px 0 0;font-size:18px;line-height:1.3;font-weight:500;color:#fff3df}
+.et-l small{display:block;margin-top:3px;font-size:14px;font-weight:400;line-height:1.4;color:rgba(255,243,223,.75)}.et-fin b{color:#ffc766;font-weight:600}
+.et-fin{margin:14px 0 0;padding-top:16px;border-top:1px solid rgba(255,220,170,.18);font-size:14px;line-height:1.45;color:rgba(255,243,223,.75)}
+.panel .scene{margin:0 0 22px}
 </style>
 
 <div class="bgimg"></div><div class="blob"></div><div class="grain"></div>
@@ -533,8 +549,27 @@ header button{flex-shrink:0}
         </div>
       </div></div></div>
     <div class="fin" id="fin">
-      <div class="seg lg" id="seg" role="tablist"><button data-f="1" aria-pressed="true">Ton étape</button><button data-f="0" aria-pressed="false">Ton invitation</button></div>
-      <div class="scene"><div class="tilt" id="tilt"><div class="pass" id="pass">
+      <p class="okl" id="finh"></p>
+      <section class="etape" id="etapeb" aria-labelledby="et-nom">
+        <p class="et-k"><span id="et-pre"></span>tu es à l'étape</p>
+        <h2 class="et-nom" id="et-nom"></h2>
+        <p class="et-sens" id="et-sens"></p>
+        <div class="et-ch" id="depart"><i>REC</i><i>MIX</i><i>POST</i><i>DROP</i><i>LIVE</i></div>
+        <p class="et-txt">D'après tes réponses, c'est ici qu'on peut le plus t'aider. <b>Tout ton parcours est construit autour de cette étape</b> : ton tableau de bord, tes leçons, tes outils.</p>
+        <dl class="et-l" id="et-l"></dl>
+        <p class="et-fin"><b>Ce parcours est personnalisé.</b> Un autre artiste n'aura pas les mêmes tâches que toi.</p>
+      </section>
+      <div class="proof lg" style="margin:18px 0"><span class="dot"></span><span>Tu rejoins <b>129 artistes</b> déjà membres</span></div>
+
+      <div class="panel lg appel" id="appel">
+        <p class="lab" style="margin:0 0 10px">Mardi 2 février · 20 h · en direct, en groupe</p>
+        <h3>La présentation en direct.</h3>
+        <p>Une présentation gratuite en ligne, avec tous les inscrits : je présente tout ce qui arrive dans la Skool, ton tableau de bord, et comment on avance ensemble. Environ 1 h 30, avec un temps pour vos questions. Ajoute-la à ton agenda pour ne pas la rater. Ton lien d'accès arrive par mail.</p>
+        <div class="cal"><a class="go" id="calg" href="#" target="_blank" rel="noopener">Google Agenda</a><button class="go sec" id="cali">iPhone / Apple</button></div>
+        <p class="invmsg" id="calmsg" role="status" hidden></p>
+      </div>
+      <div class="panel lg beam">
+        <div class="scene"><div class="tilt" id="tilt"><div class="pass" id="pass">
         <div class="face">
           <div class="ph"><b>DONDA<sup>+</sup></b><span>Accès anticipé</span></div>
           <div class="ph" style="margin-top:2px"><span>Invitation pour</span></div>
@@ -547,26 +582,7 @@ header button{flex-shrink:0}
           </div>
           <div class="bars"><span></span></div><div class="holo"></div><div class="shine"></div>
         </div>
-        <div class="face back-f">
-          <div class="ph"><b>DONDA<sup>+</sup></b><span>Ton point de départ</span></div>
-          <div class="depart" id="depart"><i>REC</i><i>MIX</i><i>POST</i><i>DROP</i><i>LIVE</i></div>
-          <p class="lead" id="dlead"></p>
-          <p class="why"><b>Pourquoi ces questions ?</b> La DONDA<sup>+</sup> Skool a tout, pour tout le monde. Tes réponses disent à ton tableau de bord quoi t'ouvrir en premier, et vers quelles leçons t'envoyer.</p>
         </div></div></div>
-
-      <p class="lab" style="margin-top:28px">Invitation confirmée</p>
-      <h2 class="big-h" id="finh">Bienvenue.</h2>
-      <p class="sub" style="margin-top:0">Ouverture le 2 février, en direct avec Donda. Ton lien d'accès arrive par mail.</p>
-      <div class="proof lg" style="margin:4px 0 18px"><span class="dot"></span><span>Tu rejoins <b>129 artistes</b> déjà membres</span></div>
-
-      <div class="panel lg appel" id="appel">
-        <p class="lab" style="margin:0 0 10px">Mardi 2 février · 20 h · en direct, en groupe</p>
-        <h3>La présentation en direct.</h3>
-        <p>Une présentation gratuite en ligne, avec tous les inscrits : je présente tout ce qui arrive dans la Skool, ton tableau de bord, et comment on avance ensemble. Environ 1 h 30, avec un temps pour vos questions. Ajoute-la à ton agenda pour ne pas la rater.</p>
-        <div class="cal"><a class="go" id="calg" href="#" target="_blank" rel="noopener">Google Agenda</a><button class="go sec" id="cali">iPhone / Apple</button></div>
-        <p class="invmsg" id="calmsg" role="status" hidden></p>
-      </div>
-      <div class="panel lg beam">
         <h3>Tu as 3 invitations à offrir.</h3>
         <p>Choisis bien. Si les trois prennent un abonnement (Premium ou VIP), ce sont eux qui paient ton Premium de la DONDA<sup>+</sup> Skool.</p>
         <div class="prog"><b id="nfr">0</b><span>inscrit sur 3</span></div>
@@ -665,7 +681,17 @@ var ETAPES={
  POST:{proof:"Le lien d'un de tes sons finis",opt:1,note:"SoundCloud, Drive, YouTube… Donda l’écoute pour s’assurer que l’enregistrement et le mix sont déjà derrière toi.",task:"Prépare ton premier réel",outil:"Calendrier",lead:"<b>Ton étape : POST</b> (poster). Tes sons sont finis, mais trop peu de gens les entendent. On t'aide à les faire écouter sur les réseaux : quoi poster, quand et comment, avec ton calendrier de posts."},
  DROP:{proof:"Le lien de ton Instagram ou d'un réel",note:"Instagram, TikTok… Donda y jette un œil avant ton arrivée, pour voir ce qu’on peut porter plus loin.",task:"Choisis la date de sortie de ton son",outil:"Plan release",lead:"<b>Ton étape : DROP</b> (sortir ton son). Tu postes déjà. On prépare une vraie sortie sur les plateformes : la date, la cover, les contrats, et le plan du jour J et d'après."},
  LIVE:{proof:"Le lien d'un son déjà sorti",note:"Spotify, Apple Music, YouTube… Donda l’écoute avant ton arrivée : c’est de là que part ton étape LIVE.",task:"Prépare ta candidature à la Résidence",outil:"Résidence",lead:"<b>Ton étape : LIVE</b> (faire vivre ta musique). Tu sors déjà des sons. On travaille ce qui fait passer un cap : ton public, ta campagne, ce que ta musique peut te rapporter, et la Résidence avec Donda."}};
-var ORDRE=["REC","MIX","POST","DROP","LIVE"],etape="";
+var ORDRE=["REC","MIX","POST","DROP","LIVE"],etape="",FREIN="";
+var PLUS={ /* sens · outil principal · ce qu'il fait · objectif */
+ REC:["T'enregistrer chez toi","Les leçons d'enregistrement","Ton logiciel, ton micro, ta première prise.","Enregistrer ta première démo"],
+ MIX:["Faire sonner ta voix","Le Labo de la DONDA⁺ Skool","Tu règles une vraie voix et tu entends la différence.","Une démo que tu as envie de faire écouter"],
+ POST:["Faire entendre tes sons","Le calendrier de posts de la DONDA⁺ Skool","Il te dit quoi poster, et quel jour.","Poster chaque semaine, sans chercher quoi dire"],
+ DROP:["Sortir ton son pour de vrai","Le plan de sortie de la DONDA⁺ Skool","Chaque chose à faire, avant, pendant et après le jour J.","Une sortie préparée, que les gens attendent"],
+ LIVE:["Faire vivre ta musique","Ta candidature à la Résidence","Ton projet, ton public, ta campagne.","Un public qui te suit et une vraie campagne"]};
+/* sa réponse, reformulée pour lui */
+var TOI={"Je ne sais pas par où commencer":"Savoir par où commencer","Le matériel":"Choisir le bon matériel","Oser enregistrer ma voix":"Oser enregistrer ta voix","Le temps":"Avancer même avec peu de temps","Ma voix et le mix":"Ta voix et ton mix","Finir mes sons":"Finir tes sons","Savoir si c'est assez bon":"Savoir quand ton son est prêt","Oser poster":"Oser poster","Savoir quoi poster":"Savoir quoi poster","Mes réels ne décollent pas":"Faire décoller tes réels","Poster régulièrement":"Poster régulièrement","Savoir quel son sortir":"Choisir le bon son à sortir","Préparer une vraie sortie":"Préparer une vraie sortie","Me faire connaître":"Te faire connaître","Le budget":"Avancer avec ton budget","Gagner de l'argent avec ma musique":"Gagner de l'argent avec ta musique","Monter une vraie campagne":"Monter une vraie campagne","Trouver mon public":"Trouver ton public"};
+function heros(){var k=PLUS[etape]?etape:"REC",e=ETAPES[k],x=PLUS[k];$("#et-pre").textContent=first?first+", ":"";$("#et-nom").textContent=k;$("#et-sens").textContent=x[0];
+ var f=FREIN.replace(/^Autre : /,""),L=[["Ta première tâche",e.task],["Ton outil principal",x[1],x[2]],["Ton objectif",x[3]]];if(f)L.unshift(["Ce qu'on va t'aider à débloquer",TOI[f]||f]);var d=$("#et-l");d.textContent="";L.forEach(function(l){var r=document.createElement("div"),a=document.createElement("dt"),b=document.createElement("dd");a.textContent=l[0];b.textContent=l[1];if(l[2]){var c=document.createElement("small");c.textContent=l[2];b.appendChild(c)}r.appendChild(a);r.appendChild(b);d.appendChild(r)})}
 function apercu(){var e=ETAPES[etape];if(!e)return;var sp=document.querySelectorAll(".apath span");var idx={REC:0,MIX:0,POST:1,DROP:2,LIVE:3}[etape];sp.forEach(function(x,k){x.classList.toggle("on",k===idx)});if(sp[0])sp[0].textContent=etape==="MIX"?"MIX":"REC";var nx=document.querySelector(".acard .anext"),suiv={REC:"MIX",MIX:"POST",POST:"DROP",DROP:"LIVE",LIVE:"LIVE"}[etape];if(nx)nx.textContent=suiv;var ab=document.querySelector(".abar i");if(ab)ab.style.width=(idx*25+18)+"%";var tx=$("#atxt");if(tx){tx.dataset.t=e.task;tx.textContent=e.task}var ch=document.querySelector(".achips i");if(ch)ch.textContent=e.outil;}
 var FREINS={REC:["Je ne sais pas par où commencer","Le matériel","Oser enregistrer ma voix","Le temps"],MIX:["Ma voix et le mix","Finir mes sons","Savoir si c'est assez bon","Le temps"],POST:["Oser poster","Savoir quoi poster","Mes réels ne décollent pas","Poster régulièrement","Le temps"],DROP:["Savoir quel son sortir","Préparer une vraie sortie","Me faire connaître","Le budget"],LIVE:["Gagner de l'argent avec ma musique","Monter une vraie campagne","Le budget","Trouver mon public"]};
 function freins(e){var g=$("#block");if(!g||g.dataset.e===e)return;g.dataset.e=e;g.innerHTML="";(FREINS[e]||[]).concat(["Autre chose…"]).forEach(function(t,i,a){var b=document.createElement("button");b.className="pick lg";b.setAttribute("aria-pressed","false");b.textContent=t;if(i===a.length-1)b.dataset.autre="1";b.onclick=function(){g.querySelectorAll(".pick").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");$("#autrebox").hidden=!b.dataset.autre;if(b.dataset.autre)setTimeout(function(){$("#autre").focus()},50);check();if(!b.dataset.autre&&step===4)setTimeout(function(){if(step===4&&b.getAttribute("aria-pressed")==="true")go()},450)};g.appendChild(b)});$("#autrebox").hidden=true;}
@@ -723,7 +749,7 @@ var MSG={email:"Cette adresse ne semble pas valide.",trop:"Trop d'essais. Réess
 function go(){if(!ok()||busy)return;err("");if(step===1){first=$("#first").value.trim();last=$("#last").value.trim()}
  if(LIVE&&step===5){busy=1;$("#next").disabled=true;call("/send",{email:$("#mail").value.trim(),first:first}).then(function(j){busy=0;if(j.ok){step++;show()}else{err(MSG[j.error]||MSG.serveur);check()}}).catch(function(){busy=0;err(MSG.serveur);check()});return}
  if(LIVE&&step===6){busy=1;$("#next").disabled=true;var roles=[].map.call(document.querySelectorAll("#roles [aria-pressed=true]"),function(b){return b.textContent});
-  call("/verify",{ami:AMI,email:$("#mail").value.trim(),code:cins.map(function(x){return x.value}).join(""),first:first,last:last,roles:roles,etape:etape,preuve:$("#preuve").value.trim(),insta:$("#insta").value.trim(),frein:(function(p){if(!p)return"";return p.dataset.autre?"Autre : "+$("#autre").value.trim():p.textContent})(document.querySelector("#block [aria-pressed=true]"))}).then(function(j){busy=0;if(j.ok){if(j.place)N=j.place-1;TOK=j.t||"";CODE=j.code||"";AMIS=j.amis||0;if(TOK)mem("donda_moi",TOK);finish()}else{err((MSG[j.error]||MSG.serveur)+(j.reste?" Encore "+j.reste+" essai"+(j.reste>1?"s":"")+".":""));cins.forEach(function(x){x.value=""});cins[0].focus();check()}}).catch(function(){busy=0;err(MSG.serveur);check()});return}
+  call("/verify",{ami:AMI,email:$("#mail").value.trim(),code:cins.map(function(x){return x.value}).join(""),first:first,last:last,roles:roles,etape:etape,preuve:$("#preuve").value.trim(),insta:$("#insta").value.trim(),frein:(function(p){if(!p)return"";return p.dataset.autre?"Autre : "+$("#autre").value.trim():p.textContent})(document.querySelector("#block [aria-pressed=true]"))}).then(function(j){busy=0;if(j.ok){if(j.place)N=j.place-1;TOK=j.t||"";CODE=j.code||"";AMIS=j.amis||0;FREIN=lefrein();if(FREIN)mem("donda_frein",FREIN);if(TOK)mem("donda_moi",TOK);finish()}else{err((MSG[j.error]||MSG.serveur)+(j.reste?" Encore "+j.reste+" essai"+(j.reste>1?"s":"")+".":""));cins.forEach(function(x){x.value=""});cins[0].focus();check()}}).catch(function(){busy=0;err(MSG.serveur);check()});return}
  if(step<6){step++;show()}else finish()}
 $("#next").onclick=go;$("#next2").onclick=go;$("#prev").onclick=function(){if(step>1){step--;show()}};
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="first"){e.preventDefault();$("#last").focus();return}if(e.key==="Enter"&&step<=5&&!$("#fin").classList.contains("on")){e.preventDefault();go()}});
@@ -737,14 +763,15 @@ var OUTILS=[["Le Labo","7 outils de mix sur une vraie voix","https://dondaco.git
 ["Split sheet","Qui a fait quoi sur ton son","https://dondaco.github.io/dondaco/split/",["DROP","LIVE"]],
 ["Tes 500 premiers euros","Le guide pour gagner tes premiers euros","https://dondaco.github.io/dondaco/guide-500/",["POST","DROP","LIVE"]]];
 function outils(){var l=$("#olist");if(!l)return;l.textContent="";OUTILS.slice().sort(function(a,b){return (b[3].indexOf(etape)>-1)-(a[3].indexOf(etape)>-1)}).forEach(function(o){var a=document.createElement("a");a.href=o[2];a.target="_blank";a.rel="noopener";var mine=o[3].indexOf(etape)>-1;if(mine)a.className="top";var d=document.createElement("div");var b=document.createElement("b");b.textContent=o[0];var em=document.createElement("em");em.textContent=o[1];d.appendChild(b);d.appendChild(em);a.appendChild(d);var t=document.createElement("span");t.className="tg";t.textContent=mine?"POUR TOI":"GRATUIT";a.appendChild(t);l.appendChild(a)})}
-function finish(){outils();
+function lefrein(){var p=document.querySelector("#block [aria-pressed=true]");if(!p)return"";return p.dataset.autre?$("#autre").value.trim():p.textContent}
+function finish(){if(!FREIN)FREIN=lefrein();outils();
  N+=1;$("#form").style.display="none";var aw=document.querySelector(".appwrap");if(aw)aw.style.display="none";$("#dock .bar").style.display="none";$("#fin").classList.add("on");setTimeout(function(){window.scrollTo({top:0,behavior:"smooth"})},60);
  var name=(first+" "+last).trim()||"Toi";$("#pname").textContent=name;$("#pplace").textContent="#"+N;
  var d=LE?new Date(LE+"T12:00:00"):new Date();$("#psince").textContent="Sur la liste depuis le "+d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
- var big=N>=SEUIL;$("#placebox").style.display=big?"":"none";$("#finh").innerHTML="Bienvenue, "+esc(first||"")+"."+(big?"<br><span>#"+N+" sur la liste.</span>":"<br><span>Ta place est réservée.</span>");setTimeout(function(){tick(880,.15,.05);setTimeout(function(){tick(1320,.25,.04)},120)},600);
+ var big=N>=SEUIL;$("#placebox").style.display=big?"":"none";$("#finh").textContent="✓ Ta place est réservée"+(big?" · #"+N:"");heros();setTimeout(function(){tick(880,.15,.05);setTimeout(function(){tick(1320,.25,.04)},120)},600);
  $("#lnk").textContent="dondaco.github.io/dondaco/acces/?ami="+(CODE||(first||"AMI").toUpperCase().replace(/[^A-Z]/g,"").slice(0,6)+N);
- $("#nfr").textContent=AMIS;$("#nfr").nextElementSibling.textContent=(AMIS>1?"inscrits":"inscrit")+" sur 3";document.querySelectorAll(".pbar i").forEach(function(x,k){x.className=k<AMIS?"on":""});$("#again").hidden=!LIVE;
- var ix=ORDRE.indexOf(etape);document.querySelectorAll("#depart i").forEach(function(x,k){x.className=k===ix?"on":k<ix?"done":""});$("#dlead").innerHTML=(ETAPES[etape]||ETAPES.REC).lead;setTimeout(function(){var bf=document.querySelector(".back-f");if(bf){var h=0;[].forEach.call(bf.children,function(c){if(getComputedStyle(c).position!=="absolute")h=Math.max(h,c.offsetTop+c.offsetHeight)});$("#pass").style.height=Math.max(270,h+26)+"px"}},50);
+ $("#nfr").textContent=AMIS;$("#pfr").textContent=AMIS+" sur 3";$("#nfr").nextElementSibling.textContent=(AMIS>1?"inscrits":"inscrit")+" sur 3";document.querySelectorAll(".pbar i").forEach(function(x,k){x.className=k<AMIS?"on":""});$("#again").hidden=!LIVE;
+ var ix=ORDRE.indexOf(etape);document.querySelectorAll("#depart i").forEach(function(x,k){x.className=k===ix?"on":k<ix?"done":""});
  var fr=$("#friends");fr.innerHTML="";for(var k=1;k<=3;k++){var r=document.createElement("div");r.className="friend";r.innerHTML=k<=AMIS?'<span class="plus">✓</span><div>Invitation '+k+'<em>Ton ami est inscrit</em></div>':'<span class="plus">+</span><div>Invitation '+k+'<em>Disponible</em></div><button class="inv">OFFRIR</button>';fr.appendChild(r)}
  fr.querySelectorAll(".inv").forEach(function(b,i){b.onclick=function(){b.classList.add("sent");b.textContent="RECOPIER";b.previousElementSibling.querySelector("em").textContent="Offerte · en attente";inviter(AMIS+i+1)}});
  window.scrollTo({top:0,behavior:"smooth"});step=7;if(!RETOUR)sayStep(7);
@@ -758,10 +785,6 @@ function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"
  $("#cali").onclick=function(){var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DONDA+//Appel//FR","BEGIN:VEVENT","UID:appel-20270202@donda","DTSTAMP:20261220T000000Z","DTSTART:"+A,"DTEND:"+B,"SUMMARY:"+T,"DESCRIPTION:"+D.replace(/,/g,"\\,"),"BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:"+T,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="appel-donda-2-fevrier.ics";document.body.appendChild(a);a.click();a.remove();noter(this)};
 })();
-function setF(on){$("#pass").classList.toggle("flip",on);document.querySelectorAll("#seg button").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.f==="1")===on)})}
-setF(true);
-$("#pass").onclick=function(){setF(!$("#pass").classList.contains("flip"))};
-document.querySelectorAll("#seg button").forEach(function(b){b.onclick=function(){setF(b.dataset.f==="1")}});
 function toast(t){var x=$("#toast");x.textContent=t;x.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){x.classList.remove("on")},1800)}
 function copy(msg){var t="https://"+$("#lnk").textContent;try{navigator.clipboard.writeText(t).then(function(){toast(msg||"Lien copié")},function(){toast("Lien : "+t)})}catch(e){toast("Lien : "+t)}}
 function inviter(n){var l="https://"+$("#lnk").textContent,t="Je t'invite au live DONDA⁺ du 2 février, avec Donda. Ton invitation : "+l,m=$("#invmsg");
@@ -773,7 +796,7 @@ $("#again").onclick=function(){mem("donda_moi",null);location.href=location.path
 function revenir(){var m=location.hash.match(/moi=([0-9a-f]{32})/),t=m?m[1]:mem("donda_moi");if(!LIVE||!t)return;
  if(m)try{history.replaceState(null,"",location.pathname)}catch(e){}
  call("/moi",{t:t}).then(function(j){if(!j.ok){if(j._s===404)mem("donda_moi",null);return}if(step>1||$("#fin").classList.contains("on"))return;
-  TOK=t;mem("donda_moi",t);first=j.first||"";last=j.last||"";etape=j.etape||etape;CODE=j.code;AMIS=j.amis||0;LE=j.le||"";N=(j.place||1)-1;RETOUR=true;started=true;finish()}).catch(function(){})}
+  TOK=t;mem("donda_moi",t);first=j.first||"";last=j.last||"";etape=j.etape||etape;CODE=j.code;AMIS=j.amis||0;LE=j.le||"";N=(j.place||1)-1;FREIN=j.frein||mem("donda_frein");RETOUR=true;started=true;finish()}).catch(function(){})}
 
 document.addEventListener("pointermove",function(e){var t=e.target.closest&&e.target.closest(".lg");if(t){var r=t.getBoundingClientRect();t.style.setProperty("--mx",(e.clientX-r.left)+"px");t.style.setProperty("--my",(e.clientY-r.top)+"px")}});
 var tilt=$("#tilt");
