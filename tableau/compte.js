@@ -122,6 +122,7 @@ async function tour(){
    if(r._s===401)return 'session';if(!r.ok)throw new Error('serveur');
    if(r.v!==meta().v||!r.v){if(!h.libre())return 'attente';if(!integrer(r))return 'place'} /* même version : rien de neuf à réunir */
    frais=true;
+   if(r.moi){metaPlus({moi:{...meta().moi,...r.moi}});h.valide(r.moi.valide)} /* une étape ouverte par Donda arrive même si la progression n'a pas bougé */
   }
   const e=h.lire(),m=meta();if(egal(e,m.base))return 'ok';
   statut('va');const r=await api('PUT','/progres',{v:m.v||0,data:e,...(!nCases(e)&&m.geste?{vide:true}:{})});if(ferme)return 'session';
@@ -190,6 +191,7 @@ function installer(r){ /* après un code juste ; rend false si l'appareil est pl
  h.recharger();
  frais=integrer(r);
  if(!vide(sans))h.poser(fusion({},sans,h.lire(),'r'));
+ h.valide(r.moi.valide);
  return true;
 }
 const PLACE='Il n\'y a plus de place sur cet appareil. Rien n\'a été effacé. Libère de la place et réessaie.';
