@@ -11,7 +11,7 @@
 (function(){
   if(window.__verre)return;window.__verre=1;
   var C=window.VERRE||{},H=document.documentElement,D=document;
-  var FONDS=[["fond_halo","Halo"],["fond_grille","Grille dorée"],["lave_floue","Lave floue"],["halo_bas","Halo bas"],["aura_verticale","Aura"],["prisme_effiloche","Prisme"],["lueur_grille","Grille"],["marbre_ondule","Marbre"],["halo_haut_creme","Halo crème"],["creme_orange_grain","Crème grain"]];
+  var FONDS=[["fond_halo","Halo"],["fond_grille","Grille"],["lave_floue","Lave floue"],["halo_bas","Halo bas"],["aura_verticale","Aura"],["prisme_effiloche","Prisme"],["marbre_ondule","Marbre"],["halo_haut_creme","Halo crème"],["creme_orange_grain","Crème grain"]];
   var KEY='verre_fond_v5';
   /* dossier des fonds : réglage, sinon à côté de ce script */
   var base=C.fonds;
@@ -22,7 +22,7 @@
   var MQ=window.matchMedia?matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)'):null;
   var urlFond=function(n){return base+n+(MQ&&MQ.matches?'-l':'')+'.jpg'};
   var sombre=function(){return H.classList.contains('sombre')||H.classList.contains('verre-sombre')};
-  var lire=function(){try{return localStorage.getItem(KEY)}catch(e){return null}};
+  var lire=function(){try{var v=localStorage.getItem(KEY);return v==='lueur_grille'?'fond_grille':v}catch(e){return null}};
   var ecrire=function(v){try{localStorage.setItem(KEY,v)}catch(e){}};
   var connu=function(n){return FONDS.some(function(f){return f[0]===n})};
 

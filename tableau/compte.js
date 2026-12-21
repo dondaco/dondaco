@@ -109,7 +109,7 @@ function integrer(r){
  const garde=egal(out,ici)||h.poser(out);
  /* appareil plein : on n'avance ni « v » ni « base », sinon ce qui n'a pas pu s'écrire ici passerait pour effacé */
  if(!garde)return false;
- metaPlus({v:r.v,base:net(loin),...(r._s===422||efface?{geste:false}:{}),...(r.moi?{moi:r.moi}:{})});
+ metaPlus({v:r.v,base:net(loin),...(r._s===422||efface?{geste:false}:{}),...(r.moi?{moi:{...m.moi,...r.moi}}:{})});
  return true;
 }
 const nCases=e=>Object.keys(e.checks||{}).length+Object.keys((e.d4||{}).s||{}).length;
@@ -206,7 +206,7 @@ C.sortir=async partout=>{
 C.effacer=async()=>{
  if(encours)await encours;ferme=true;let r;try{r=await api('POST','/effacer',{oui:true})}catch(e){r={}}
  if(!r.ok){ferme=false;bientot();return 'Pas de connexion, réessaie. Rien n\'a été effacé.'}
- const id=(meta().moi||{}).id;ecrit(CLE,null);vider();ecrit(cleGarde(id),null);location.reload();return null;
+ const id=(meta().moi||{}).id;ecrit(CLE,null);vider();ecrit(cleGarde(id),null);ecrit('sos_v4_ui',null);location.reload();return null;
 };
 
 /* ===== écran de connexion ===== */

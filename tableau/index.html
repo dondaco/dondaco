@@ -186,9 +186,11 @@ header{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;bord
 /* formule */
 .fl{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
 .fl li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line2);background:var(--cell)}
+.fl li.vip{padding:0}.fl li.vip a{display:flex;align-items:center;gap:10px;flex:1;min-height:44px;padding:8px 10px;color:inherit;text-decoration:none;border-radius:inherit}
+.fl li.vip a:hover{color:var(--ink)}
 .fl li .dot{color:var(--ok)}
 .fl li.v .dot{background:var(--ok);border-color:var(--ok);color:var(--okt)}
-.fl li.vip{color:var(--lockc);border-style:dashed;cursor:help;background:repeating-linear-gradient(135deg,transparent 0 7px,color-mix(in oklch,var(--line2) 60%,transparent) 7px 8px),var(--cell)}
+.fl li.vip{color:var(--lockc);border-style:dashed;background:repeating-linear-gradient(135deg,transparent 0 7px,color-mix(in oklch,var(--line2) 60%,transparent) 7px 8px),var(--cell)}
 .fl li.vip .dot{color:var(--lockc)}
 .fl .vt{margin-left:auto;font-size:11px;font-weight:700;border:1px solid currentColor;border-radius:6px;padding:1px 6px;white-space:nowrap}
 .fl-h{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
@@ -570,13 +572,11 @@ html .verre-choix{display:none!important}
 <path d="M52 4 L30 96" stroke="url(#mS)" stroke-width="2.2"/>
 <path d="M77 2 h7 v7 h7 v7 h-7 v7 h-7 v-7 h-7 v-7 h7Z" fill="url(#mA)" stroke="url(#mE)" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span>DONDA<sup>+</sup> Skool</span></div>
   <a href="#accueil" data-go="accueil"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13 L6 8 L9 10 L14 3"/></svg>Accueil</a>
-  <button type="button" id="coteCh"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10.5" rx="2"/><path d="M2.5 6.5h11M6 1.5v3M10 1.5v3"/></svg>Challenge</button>
-  <div class="cgrp" id="coteHaut"></div>
   <a href="#progres" data-go="progres"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 13.5V8M8 13.5v-10M12.500 13.500v-7.500"/></svg>Progrès</a>
-  <a href="#reglages" data-go="reglages"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h6.500M12 5h2M2 11h2M7.500 11H14"/><circle cx="10.200" cy="5" r="1.700"/><circle cx="5.700" cy="11" r="1.700"/></svg>Réglages</a>
   <small id="coteO">Outils</small>
   <div class="cgrp" id="coteOutils" role="group" aria-labelledby="coteO"></div>
   <a href="#outils" data-go="outils"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.500" y="2.500" width="4.500" height="4.500" rx="1.300"/><rect x="9" y="2.500" width="4.500" height="4.500" rx="1.300"/><rect x="2.500" y="9" width="4.500" height="4.500" rx="1.300"/><rect x="9" y="9" width="4.500" height="4.500" rx="1.300"/></svg>Tous les outils</a>
+  <a class="creg" href="#reglages" data-go="reglages"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h6.500M12 5h2M2 11h2M7.500 11H14"/><circle cx="10.200" cy="5" r="1.700"/><circle cx="5.700" cy="11" r="1.700"/></svg>Réglages</a>
   <button type="button" class="ame" id="ame" aria-label="Voir tes points (page Progrès)"><b id="ameI" aria-hidden="true"></b><span><span id="ameN">Niveau 1</span><em id="ameP">0 pts</em></span></button>
  </nav>
  <div class="amain">
@@ -596,7 +596,6 @@ html .verre-choix{display:none!important}
   <div class="sp"></div>
   <button class="mbar art" id="mbar" type="button" data-tip="Ouvrir « Gagner de l'argent »"><span id="mbT">0 €</span><span class="mg" aria-hidden="true"><i id="mbF"></i></span><span class="mbc" id="mbC">palier 1 : 500 €</span></button>
   <button class="pill art" id="pill" type="button" aria-label="Voir tes points (page Progrès)"><span id="pillTxt">Niv. 1</span><span class="mini"><i id="pillBar"></i></span></button>
-  <button class="ib q art" id="tutoBtn" aria-label="Comment lire ton tableau">?</button>
  </header>
 
  <section class="owner glass" id="owner" hidden>
@@ -611,14 +610,15 @@ html .verre-choix{display:none!important}
  <!-- ===== PAGE 1 · ACCUEIL : où tu en es, ce que tu fais aujourd'hui ===== -->
  <div class="page art" id="p-accueil" data-page="accueil">
  <section class="tuto glass" id="tuto" aria-labelledby="tutoT" hidden>
-  <div class="tuto-h"><span class="sys small">Première visite</span><h2 class="ttl" id="tutoT" style="margin:0">Comment lire ton tableau</h2><span class="sp"></span><button class="btn2" id="tutoOk">J'ai compris</button></div>
+  <div class="tuto-h"><span class="sys small" id="tutoK">Première visite</span><h2 class="ttl" id="tutoT" style="margin:0" tabindex="-1">Comment lire ton tableau</h2></div>
   <ol>
-   <li><b><span class="nb">1</span>Ton accueil</b>En haut, ton challenge et l'objectif de ta semaine. Juste dessous, ton parcours : tu es à <span id="tutoSt">REC</span>.</li>
+   <li><b><span class="nb">1</span>Ton accueil</b>En haut, la prochaine étape à faire. Juste dessous, ton challenge et l'objectif de ta semaine, puis ton parcours.</li>
    <li><b><span class="nb">2</span>Une grande chose par semaine</b>Un objectif, 4 sous-étapes : tu les coches quand tu veux, dans l'ordre que tu veux. Chaque jour où tu avances, ton calendrier s'allume.</li>
    <li><b><span class="nb">3</span>4 pages, <span class="tel">en bas</span><span class="ordi">à gauche</span></b>Accueil, Progrès (tes points), Outils (ils s'ouvrent en grand) et Réglages.</li>
    <li><b><span class="nb">4</span>Ce qui est grisé</b>N'est pas encore ouvert. Passe la souris dessus ou touche-le : on te dit pourquoi.</li>
   </ol>
   <div class="keys"><span><i class="k-on"></i>À faire maintenant</span><span><i class="k-ok"></i>Fait</span><span><i class="k-lock"></i>Pas encore ouvert (touche pour savoir pourquoi)</span></div>
+  <button class="btn" id="tutoOk" type="button">J'ai compris</button>
  </section>
 
  <!-- haut de l'accueil sur ordinateur, copié de l'aperçu (.amain) ; sur téléphone c'est « .hero » juste après -->
@@ -634,9 +634,10 @@ html .verre-choix{display:none!important}
  <div class="hero">
   <h1 class="ttl salut" id="salut">Salut.</h1>
   <p class="etnow" id="etNow"></p>
+  <div id="hTask2"></div>
  </div>
 
- <section class="blk glass today-blk" id="b-defi">
+ <section class="blk glass today-blk" id="b-defi" tabindex="-1">
   <h2 class="hd0"><span class="ttl" id="defiT">Ton challenge</span><span class="sp"></span><button class="chl hdchg" id="chgBtn" type="button" hidden>Changer de challenge</button></h2>
   <div class="bd" id="defiBd">
    <div id="choice" hidden></div>
@@ -867,7 +868,7 @@ const D4_STAGE={rec:'rec',mix:'rec',post:'loop',drop:'drop'}; /* l'étape du par
 const D4_TOOL={guide500:'g500',checklist:'release'}; /* checklist pré-release : fusionnée avec le plan release (18/12) */ /* ids d'outils de defis4.js → ids de TOOLS (les autres sont les mêmes) */
 let d4={ch:null,s:{},days:{},auto:{}};
 try{const v=JSON.parse(localStorage.getItem('sos_defis4')||'null');if(v&&typeof v==='object')d4={ch:v.ch||null,s:{...(v.s||{})},days:{...(v.days||{})},auto:{...(v.auto||{})}}}catch(e){}
-const d4Depart=(()=>{const m=/depart=(rec|mix|post|drop)/i.exec(location.hash+'&'+location.search);return m?m[1].toLowerCase():null})(); /* envoyé par la page d'inscription : #depart=MIX */
+let d4Depart=(()=>{const m=/depart=(rec|mix|post|drop|live)/i.exec(location.hash+'&'+location.search);return m?m[1].toLowerCase():null})(); /* envoyé par la page d'inscription : #depart=MIX */
 const d4Open=c=>!!D4[c]&&stageOpen(D4_STAGE[c]);
 const stK=(c,w,i)=>c+'.'+w+'.'+i;
 const stp=(c,w,i)=>!!d4.s[stK(c,w,i)];
@@ -950,7 +951,7 @@ const litPf=()=>{const v=litJ('sos_pf')||litJ('sos_profil')||{},o={};PF_K.forEac
 profil=litPf();
 try{const f=JSON.parse(localStorage.getItem('sos_followers')||'null');if(f&&typeof f.n==='number')fol=f}catch(e){}
 try{const v=JSON.parse(localStorage.getItem('sos_points')||'null');if(v)pst={...pst,...v}}catch(e){}
-let UI={open:{},tuto:1};
+let UI={open:{},vu:{}}; /* vu : qui a déjà lu « Comment lire ton tableau » sur cet appareil */
 try{const u=JSON.parse(localStorage.getItem('sos_v4_ui')||'null');if(u)UI={...UI,...u}}catch(e){}
 const saveUI=()=>{try{localStorage.setItem('sos_v4_ui',JSON.stringify(UI))}catch(e){}};
 
@@ -1020,11 +1021,16 @@ document.querySelectorAll('.blk').forEach(b=>{
  h.setAttribute('aria-expanded',!b.classList.contains('ferme'));
  h.addEventListener('click',()=>{const f=b.classList.toggle('ferme');h.setAttribute('aria-expanded',!f);UI.open[b.id]=!f;saveUI()});
 });
-const tutoShow=v=>{$('#tuto').hidden=!v;UI.tuto=v?1:0;saveUI()};
-$('#tuto').hidden=!UI.tuto;
-$('#tutoOk').addEventListener('click',()=>tutoShow(false));
-const tutoAgain=()=>{goPage('accueil');tutoShow(true);setTimeout(()=>$('#tuto').scrollIntoView({behavior:'smooth',block:'start'}),30)};
-$('#tutoBtn').addEventListener('click',tutoAgain);$('#tutoBtn2').addEventListener('click',tutoAgain);
+/* première visite (Donda, 21/12) : « Comment lire ton tableau » seul à l'écran ; « J'ai compris » ouvre le reste.
+   Déjà lu, ou déjà une progression (autre appareil) : on ne le montre pas. Réglages le remontre, seul aussi (plus de « ? » en haut : Donda, 21/12). */
+let tutoQui='moi',tutoP=false; /* tutoP : c'est la première visite, pas une relecture */
+const aProgres=()=>!!(d4.ch||Object.keys(d4.s).length||Object.keys(d4.days).length||Object.keys(checks).length);
+function tutoOuvre(premiere){tutoP=premiere;goPage('accueil');$('#tutoK').hidden=!premiere;$('#tuto').hidden=false;document.body.classList.add('visite');window.scrollTo(0,0)}
+function tutoFerme(){tutoP=false;$('#tuto').hidden=true;document.body.classList.remove('visite')}
+function premiereVisite(qui){tutoQui=qui||'moi';if(!UI.vu||typeof UI.vu!=='object')UI.vu={};if(UI.vu[tutoQui]||aProgres())tutoFerme();else tutoOuvre(true)}
+$('#tutoOk').addEventListener('click',()=>{UI.vu[tutoQui]=1;saveUI();tutoFerme();renderAll();window.scrollTo(0,0);const f=$('#b-defi');f.focus({preventScroll:true})});
+const tutoAgain=()=>{tutoOuvre(false);$('#tutoT').focus({preventScroll:true})};
+$('#tutoBtn2').addEventListener('click',tutoAgain);
 
 let toastT;
 /* en-tête sur téléphone : si le nom, l'argent et les points ne tiennent pas sur la ligne, seul le logo reste (jamais rien sous le « ? ») */
@@ -1132,7 +1138,7 @@ function chHTML(){
   +card('mix','Oui, mais ça ne sonne pas propre','Challenge MIX : une démo qui sonne propre, avant / après à l\'appui.')
   +card('all','Oui, et mes sons sont propres','Tu choisis parmi les 4 challenges : POST pour poster régulièrement, DROP pour sortir ton son.')+'</div>'
   +(has?'<button class="chl" type="button" data-ch="cancel">Garder mon challenge actuel</button>':'');
- return '<div class="kick">Ton challenge · 4 semaines</div><div class="ttl chq">Choisis ton challenge</div><p class="why">4 semaines, un grand objectif par semaine. '+(has?'Ce que tu as déjà coché reste gardé, même si tu changes.':'Tu pourras en changer quand tu veux.')+'</p><div class="chcards c4">'
+ return '<div class="kick">Ton challenge · 4 semaines</div><div class="ttl chq">Choisis ton challenge</div><p class="why">'+(!has&&d4Depart&&!d4Open(d4Depart)?'À ton inscription, tu as choisi '+D4N(d4Depart)+'. '+esc(d4Lock('post'))+' En attendant, commence par un challenge ouvert. ':'4 semaines, un grand objectif par semaine. ')+(has?'Ce que tu as déjà coché reste gardé, même si tu changes.':'Tu pourras en changer quand tu veux.')+'</p><div class="chcards c4">'
   +D4O.map(c=>card(c,esc(D4[c].nom)+(c===d4.ch?' · en cours':''),esc(D4[c].pour)+'.<br><b>'+esc(D4[c].but)+'</b>',!d4Open(c))).join('')+'</div>'
   +(has?'<button class="chl" type="button" data-ch="cancel">Garder mon challenge actuel</button>':'<button class="chl" type="button" data-ch="back">← Revenir à la question</button>');
 }
@@ -1143,7 +1149,7 @@ $('#choice').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');
  if(!D4[k]||!d4Open(k))return; /* fermé : la bulle dit pourquoi */
  const was=d4.ch;d4.ch=k;chStep=null;selW=null;saveD4();renderAll();
  toast(was&&was!==k?'Challenge changé : '+D4[k].nom:'C\'est parti : '+D4[k].nom);
- $('#b-defi').scrollIntoView({behavior:'smooth',block:'start'});
+ if(was)$('#b-defi').scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo(0,0); /* premier choix : on arrive sur la prochaine étape, en haut */
 });
 $('#chgBtn').addEventListener('click',()=>{chStep='all';renderDefi()});
 /* le lien de chaque sous-étape : la bonne leçon de la Skool, un outil du tableau, un post dans la Skool, ou une action de son côté */
@@ -1159,9 +1165,10 @@ function linkHTML(r){
 function canUn(c,w){const cur=wCur(c),L=D4[c].semaines.length;if(w===cur)return true;if(w===cur-1)return cur>=L||wN(c,cur)===0;return false}
 const viewW=c=>{const cur=wCur(c),L=D4[c].semaines.length;return selW!=null&&selW<=cur&&selW<L?selW:Math.min(cur,L-1)};
 function renderDefi(){
- if(d4Depart&&!d4DepVu){d4DepVu=true;
-  if(!d4.ch&&D4[d4Depart]){if(d4Open(d4Depart)){d4.ch=d4Depart;garde();setTimeout(()=>toast('Ton challenge '+D4N(d4Depart)+', choisi à ton inscription. Tu peux en changer quand tu veux.'),600)}else chStep='all'}}
+ if(d4Depart&&!d4DepVu&&!tutoP){d4DepVu=true;
+  if(!d4.ch){if(d4Open(d4Depart)){d4.ch=d4Depart;garde();CPT.change(false);setTimeout(()=>toast('Ton challenge '+D4N(d4Depart)+', choisi à ton inscription. Tu peux en changer quand tu veux.'),600)}else chStep='all'}}
  const ch=d4.ch&&D4[d4.ch]?d4.ch:null,pick=!ch||!!chStep;
+ document.body.classList.toggle('choix',!ch);
  $('#choice').hidden=!pick;$('#defiMain').hidden=pick;$('#chgBtn').hidden=pick;
  if(pick){$('#defiT').textContent='Ton challenge';$('#choice').innerHTML=chHTML();return}
  const C=D4[ch],W=C.semaines,L=W.length,cur=wCur(ch),fini=cur>=L,w=viewW(ch),S=W[w],n=wN(ch,w);
@@ -1241,10 +1248,10 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 /* ===== formule et badges ===== */
 const FORMULE=[['Tous les cours et la communauté',0],['Le tableau de bord, le challenge et tous les outils',0],['Tes contrats, ta split sheet et tes devis',0],['Un appel de groupe avec Donda chaque semaine',1],['Ta feuille de route, mise à jour chaque semaine',1],['Ta campagne de sortie, jusqu\'au jour J',1]];
-const VIP_TIP='Pour avoir accès à ça, passe à la version complète (VIP).';
+const VIP_TIP='Compris dans la formule VIP. Clique pour voir les formules dans la DONDA⁺ Skool.',VIP_URL='https://www.skool.com/studio-virtuel-8936/plans';
 function renderFormule(){
  $('#fl').innerHTML=FORMULE.map(f=>f[1]
-  ?'<li class="vip" tabindex="0" data-tip-click data-tip-t="Option VIP" data-tip="'+VIP_TIP+'"><span class="dot">'+ICO_LOCK_S.replace('<svg','<svg style="width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.4"')+'</span><span>'+f[0]+'</span><span class="vt">VIP</span></li>'
+  ?'<li class="vip"><a href="'+VIP_URL+'" target="_blank" rel="noopener" data-tip-t="Option VIP" data-tip="'+VIP_TIP+'"><span class="dot">'+ICO_LOCK_S.replace('<svg','<svg style="width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.4"')+'</span><span>'+f[0]+'</span><span class="vt">VIP ↗</span></a></li>'
   :'<li class="v"><span class="dot">'+ICO_OK+'</span><span>'+f[0]+'</span></li>').join('');
 }
 function renderBadges(){
@@ -1360,26 +1367,26 @@ function renderHome(){
 
 /* ===== ordinateur : la colonne de gauche et le haut de l'accueil. Seulement de vraies données ; ce qui manque ne s'affiche pas. ===== */
 const COTE_NOM={labo:'Le Labo',eq:'Guide EQ',plan:'Calendrier',release:'Plan release',g500:'500 premiers euros',split:'Split sheet',contrats:'Contrats'};
+const poseT=h=>{poseH('#hTask',h);poseH('#hTask2',h)}; /* ordinateur et téléphone */
 const poseH=(q,h)=>{const e=$(q);if(e._h!==h){e._h=h;e.innerHTML=h}}; /* ne redessine que si ça change : le focus reste en place */
 const coteT=id=>{const T=TOOLS.find(x=>x.id===id),ok=stageOpen(T.g);
  return '<button type="button" data-tool="'+id+'"'+(ok?'':' class="lock" aria-disabled="true" data-tip-click data-tip-t="'+esc(T.name)+' · étape '+NAME[T.g]+'" data-tip="S\'ouvre à l\'étape '+NAME[T.g]+' : termine d\'abord '+before(T.g)+'."')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+T.ico+'</svg><span>'+esc(COTE_NOM[id]||T.name)+'</span>'+(ok?'':'<span class="vh">(fermé)</span>'+ICO_LOCK_S.replace('<svg','<svg class="cad" aria-hidden="true"'))+'</button>'};
 function voirDefi(){goPage('accueil');requestAnimationFrame(()=>$('#b-defi').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}))}
 function renderHaut(){
  const now=new Date(),h=now.getHours(),nom=pfClean().nom||acctName,P=points(),L=level(P),c=currentStage(),S=c>=0?STAGES[c]:null;
- const enHaut=['plan','contrats'];
- poseH('#coteHaut',enHaut.map(coteT).join(''));poseH('#coteOutils',TOOLS.filter(T=>!enHaut.includes(T.id)).map(T=>coteT(T.id)).join(''));
+ poseH('#coteOutils',TOOLS.map(T=>coteT(T.id)).join('')); /* tous les outils ensemble, Réglages en bas près du nom (Donda, 21/12) */
  $('#ameI').hidden=!nom;$('#ameI').textContent=(Array.from(nom)[0]||'').toUpperCase();$('#ameN').textContent='Niveau '+L.n;$('#ameP').textContent=pfmt(P)+' pts';
  $('#hDate').textContent=now.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});
  poseH('#hSalut',(h>=18||h<5?'Bonsoir':'Bonjour')+(nom?' <span class="nmg">'+esc(nom)+'</span>':'')+'.');
  /* la tâche du moment : la première sous-étape pas cochée de la semaine en cours */
  const ch=d4.ch&&D4[d4.ch]?d4.ch:null,cur=ch?wCur(ch):0,W=ch?D4[ch].semaines:[],go='<span class="ago" aria-hidden="true">→</span>';
- const rang=(at,t,k)=>'<'+(at.startsWith('href')?'a':'button type="button"')+' class="atask" '+at+'><span class="atxt">'+(k?'<span class="vh">'+k+' </span>':'')+esc(t)+'</span>'+go+'</'+(at.startsWith('href')?'a':'button')+'>';
- if(!ch){$('#hSub').textContent='Ton challenge t\'attend : 4 semaines, une grande chose par semaine.';poseH('#hTask',rang('data-h="defi"','Choisis ton challenge'))}
- else if(cur>=W.length){$('#hSub').textContent='Ton challenge '+D4N(ch)+' est fini. Bravo.';poseH('#hTask',rang('data-h="suite"','Choisis ton prochain challenge'))}
+ const rang=(at,t,k)=>'<'+(at.startsWith('href')?'a':'button type="button"')+' class="atask" '+at+'><span class="atxt">'+(k?'<small>'+k+'</small>':'')+esc(t)+'</span>'+go+'</'+(at.startsWith('href')?'a':'button')+'>';
+ if(!ch){$('#hSub').textContent='Choisis ton challenge, et ton parcours est prêt.';poseT(rang('data-h="defi"','Choisis ton challenge'))}
+ else if(cur>=W.length){$('#hSub').textContent='Ton challenge '+D4N(ch)+' est fini. Bravo.';poseT(rang('data-h="suite"','Choisis ton prochain challenge'))}
  else{
   $('#hSub').textContent='Semaine '+(cur+1)+' de ton challenge. Une grande chose cette semaine.';
   const i=W[cur].etapes.findIndex((_,j)=>!stp(ch,cur,j)),e=W[cur].etapes[i],r=e[1]||{};
-  poseH('#hTask',rang(r.t==='outil'?'data-h="outil" data-id="'+esc(r.id)+'" data-mod="'+esc(r.m||'')+'"':r.url?'href="'+esc(r.url)+'" target="_blank" rel="noopener" data-act="1"':'data-h="etape" data-i="'+i+'"',e[0],'À faire maintenant :'));
+  poseT(rang(r.t==='outil'?'data-h="outil" data-id="'+esc(r.id)+'" data-mod="'+esc(r.m||'')+'"':r.url?'href="'+esc(r.url)+'" target="_blank" rel="noopener" data-act="1"':'data-h="etape" data-i="'+i+'"',e[0],'La prochaine étape à faire'));
  }
  /* REC · POST · DROP · LIVE : la barre avance avec les cases du parcours */
  const n=S?S.items.filter(x=>isDone(x.k)).length:0;$('#hBar').style.width=(S?(c+n/S.items.length)/STAGES.length*100:100)+'%';
@@ -1395,15 +1402,15 @@ function renderHaut(){
  k+='<div class="acard"><small>Tes points</small><b class="anext">'+pfmt(P)+'</b>'+(wp?'<em>+'+pfmt(wp)+' cette semaine</em>':'')+'</div>';
  poseH('#hCards',k);
 }
-$('#haut').addEventListener('click',e=>{
+const clicHaut=e=>{
  const s=e.target.closest('[data-step]');if(s){if(stageOpen(s.dataset.step)){selW=null;renderDefi();voirDefi()}else lockedStep(s.dataset.step);return}
  const b=e.target.closest('[data-h]');if(!b)return;const q=b.dataset.h;
  if(q==='outil'){openTool(b.dataset.id,b.dataset.mod);return}
  if(q==='suite')chStep='all';selW=null;renderDefi();voirDefi();
  if(q==='etape'){const x=document.querySelector('.wck[data-i="'+b.dataset.i+'"]');if(x)x.focus({preventScroll:true})}
-});
+};
+$('#haut').addEventListener('click',clicHaut);$('#hTask2').addEventListener('click',clicHaut);
 $('#cote').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b&&!b.classList.contains('lock'))openTool(b.dataset.tool)});
-$('#coteCh').addEventListener('click',()=>{selW=null;renderDefi();voirDefi()});
 $('#ame').addEventListener('click',()=>$('#pill').click());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&hautPret)renderHaut()});
 
@@ -1503,9 +1510,10 @@ function moment(type){
 /* ===== tout redessiner ===== */
 function renderAll(){
  try{renderPath();renderDefi();renderPoints();renderBadges();renderDock();renderComm();renderMoney();renderHome();renderHaut();hautPret=true;
-  const c=currentStage();$('#tutoSt').textContent=c<0?'LIVE':STAGES[c].name}catch(e){console.error(e)}
+  if(tutoP&&aProgres())tutoFerme(); /* la progression vient d'arriver : ce n'est pas une première visite */}catch(e){console.error(e)}
 }
 renderFol();renderFormule();savePts();renderAll();
+if(!CPT.actif){premiereVisite('moi');renderAll()}
 
 /* ===== vue admin (Donda seulement) ===== */
 function setView(adm){document.body.classList.toggle('adm',adm);if(!adm)goPage(location.hash.slice(1),0);$('#vAdm').setAttribute('aria-pressed',String(adm));$('#vArt').setAttribute('aria-pressed',String(!adm));$('#roleT').textContent=adm?'VUE ADMIN':'VUE ARTISTE (aperçu)';window.scrollTo(0,0)}
@@ -1546,7 +1554,7 @@ if(CPT.actif){
   libre:()=>$('#tv').hidden||!$('#tv').classList.contains('on'), /* un outil ouvert garde ses données en mémoire : on ne les change pas sous lui */
   fermerOutil(){closeTool();closeModal()},
   statut(t){$('#saveState').textContent=t},
-  ouvert(moi){$('#s-compte').hidden=false;$('#cptMail').textContent=moi.email||'';acctName=moi.prenom||'';savePts();tout()}
+  ouvert(moi){$('#s-compte').hidden=false;$('#cptMail').textContent=moi.email||'';acctName=moi.prenom||'';chStep=null;d4DepVu=false;if(moi.depart)d4Depart=String(moi.depart).toLowerCase();else if(tutoQui!=='moi'&&tutoQui!==moi.id)d4Depart=null;premiereVisite(moi.id);savePts();tout()}
  });
  addEventListener('storage',e=>{if(CPT.ETAT.includes(e.key)&&e.newValue!==null){garde();tout()}});
  const demande=(titre,texte,bouton,f)=>{openModal('Ton compte',titre,'<p class="envie" style="margin-top:0">'+texte+'</p><p style="margin:18px 0 0"><button class="btn" type="button" id="cptOk">'+bouton+'</button></p>',1);
@@ -1939,6 +1947,24 @@ html.sombre .chc.lock{background:repeating-linear-gradient(135deg,transparent 0 
 }
 /* ==== ORDINATEUR, à partir de 1000 px (Donda, 21/12) : le grand cadre de l'aperçu de la page d'accueil, colonne à gauche, contenu à droite.
    CSS copié de livrables/liste-attente/index.html (.app .aside .amain .atask .apath .acard), tailles agrandies. En dessous : rien ne change. ==== */
+.atask{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:18px;padding:20px 20px 20px 28px;border-radius:24px;cursor:pointer;transition:background .2s;
+ background:linear-gradient(180deg,rgba(110,40,0,.12),rgba(110,40,0,.04));box-shadow:inset 0 2px 4px rgba(90,30,0,.16)}
+.atxt{flex:1;min-width:0;font-size:clamp(21px,1.9vw,27px);line-height:1.25;font-weight:500;letter-spacing:-.012em;color:var(--ink)}
+.ago{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:23px;color:#fff;background:linear-gradient(135deg,#fea712,#e76219);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 10px rgba(231,98,25,.4);transition:transform .2s}
+.atask:hover .ago{transform:translateX(4px)}
+html.sombre .atask{background:linear-gradient(180deg,rgba(0,0,0,.36),rgba(0,0,0,.18));box-shadow:inset 0 2px 4px rgba(0,0,0,.5)}
+.atxt small{display:block;margin:0 0 6px;font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amb)}
+#hTask2:not(:empty){margin:16px 0 4px}
+#hTask2 .atask{padding:16px 16px 16px 20px;background:var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px var(--line),0 10px 26px rgba(120,50,10,.14)}
+/* première visite : seulement « Comment lire ton tableau » */
+body.visite:not(.adm) :is(.cote,.dock,.savest,.mbar,.pill,.ib.q),body.visite:not(.adm) .page:not(#p-accueil),body.visite:not(.adm) #p-accueil>:not(#tuto){display:none!important}
+#tutoOk{display:block;margin:20px 0 0 auto;min-height:52px;padding-inline:28px}
+body.visite .tuto-h{display:block}body.visite #tutoT{font-size:30px;margin-top:6px!important}body.visite .tuto li{font-size:15.5px}
+#tutoT:focus,#b-defi:focus{outline:none}
+/* pas encore de challenge : la question d'abord, rien entre elle et le bonjour */
+body.choix :is(#hTask,#hTask2,#haut .apath,#hCards,.qs,.etnow){display:none!important}
+@media (max-width:600px){#tutoOk{width:100%}}
+@media (min-width:1000px){body.visite:not(.adm) .wrap{grid-template-columns:minmax(0,1fr);max-width:1180px}body.visite:not(.adm) .amain{display:grid;align-content:center}}
 .cote,.haut,.ordi{display:none}
 .amain{display:contents}
 @media (min-width:1000px){
@@ -1969,7 +1995,8 @@ html.sombre .chc.lock{background:repeating-linear-gradient(135deg,transparent 0 
  .cote .lock>svg:first-child{opacity:.6}
  .cote .cad{margin-left:auto;width:15px;height:15px}
  .cote>small{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:18px 12px 6px}
- .cote .ame{margin-top:auto;padding:12px 10px 6px;border-top:1px solid var(--trait);border-radius:0}
+ .cote .creg{margin-top:auto}
+ .cote .ame{margin-top:8px;padding:12px 10px 6px;border-top:1px solid var(--trait);border-radius:0}
  .ame b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:600;font-size:17px;color:#fff;background:linear-gradient(135deg,#e88a0c,#d4530f)}
  .ame b[hidden]{display:none}
  .ame>span{display:flex;flex-direction:column;font-weight:500;color:var(--ink);line-height:1.25}
@@ -1991,11 +2018,6 @@ html.sombre .chc.lock{background:repeating-linear-gradient(135deg,transparent 0 
  .hsalut{font:300 clamp(56px,5.6vw,84px)/1.05 var(--sans);letter-spacing:-.035em;margin:14px 0 8px;overflow-wrap:anywhere}
  .hsalut .nmg{font-weight:300;background:linear-gradient(135deg,#d97706,#c23c0b);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
  .asub{font-size:19px;line-height:1.4;color:var(--dim);margin:0 0 24px}
- .atask{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:18px;padding:20px 20px 20px 28px;border-radius:24px;cursor:pointer;transition:background .2s;
-  background:linear-gradient(180deg,rgba(110,40,0,.12),rgba(110,40,0,.04));box-shadow:inset 0 2px 4px rgba(90,30,0,.16)}
- .atxt{flex:1;min-width:0;font-size:clamp(21px,1.9vw,27px);line-height:1.25;font-weight:500;letter-spacing:-.012em;color:var(--ink)}
- .ago{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:23px;color:#fff;background:linear-gradient(135deg,#fea712,#e76219);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 10px rgba(231,98,25,.4);transition:transform .2s}
- .atask:hover .ago{transform:translateX(4px)}
  .apath{position:relative;margin:30px 0 24px;padding-top:12px}
  .abar{position:absolute;left:0;right:0;top:0;height:6px;border-radius:6px;background:rgba(120,60,10,.14)}
  .abar i{display:block;height:100%;min-width:6px;border-radius:6px;background:linear-gradient(90deg,#fea712,#e76219);box-shadow:0 0 8px rgba(254,167,18,.8)}
@@ -2032,7 +2054,6 @@ html.sombre .chc.lock{background:repeating-linear-gradient(135deg,transparent 0 
  html.sombre .amain>header.glass{background:none;box-shadow:none}
  html.sombre .wck[aria-pressed=true]{background:var(--ok)}
  html.sombre .hsalut .nmg{background:linear-gradient(135deg,#ffd27a,#fea712 55%,#ff8a3a);-webkit-background-clip:text;background-clip:text}
- html.sombre .atask{background:linear-gradient(180deg,rgba(0,0,0,.36),rgba(0,0,0,.18));box-shadow:inset 0 2px 4px rgba(0,0,0,.5)}
  html.sombre .abar{background:rgba(255,226,196,.14)}
  html.sombre .aweek i{background:rgba(255,236,214,.07);box-shadow:inset 0 0 0 1px rgba(255,226,196,.12)}
  html.sombre .aweek .jfait i{background:linear-gradient(160deg,#fea712,#e76219)}
