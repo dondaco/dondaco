@@ -1,0 +1,530 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>window.IN_TDB=true</script><style id="in-tdb">.wrap>header{display:none!important}</style></head><body><title>Générateur de contrats · DONDA⁺ Skool</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+/* Layout : une carte centrale, une question par écran, barre de progression en haut ; à la fin, l'aperçu du devis sur « papier » puis le PDF. Terminal ambre réservé aux titres et étiquettes, texte en Plex Sans. Thème sombre unique STUDIO OS (le devis lui-même est sur fond clair, comme le PDF). */
+:root{
+  --bg:#120a05; --panel:#1d120a; --panel2:#26180d; --line:rgba(255,190,120,.18); --line2:rgba(255,190,120,.32);
+  --fg:#ffecd6; --dim:#d1a983; --accent:#ff9a1f; --accent2:#ffbe5c; --ok:#a6e07e; --warn:#ff7a5c;
+  --paper:#fffaf3; --ink:#1c140d; --inkdim:#6b5a49; --rule:#e6d6c2;
+  --display:"VT323","IBM Plex Mono",ui-monospace,monospace; --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+h2[tabindex]:focus{outline:none}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  background-image:radial-gradient(70vw 50vh at 0% 0%,rgba(255,140,30,.13),transparent 70%);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:720px;margin:0 auto;display:grid;gap:18px}
+.wrap>header{display:grid;gap:6px}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(38px,8vw,56px);line-height:.95;color:var(--accent);text-wrap:balance}
+.intro{margin:0;color:var(--dim);max-width:60ch}
+.bar{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.08em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:16px;min-width:0}
+.card h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,6vw,36px);line-height:1;color:var(--fg);text-wrap:balance}
+.card h2::before{content:"> ";color:var(--accent)}
+.help{margin:-6px 0 0;color:var(--dim);font-size:14px}
+.grid{display:grid;gap:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:5px;font-size:14px;color:var(--dim);min-width:0}
+input,select,textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:11px 12px;width:100%;min-width:0}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.choice{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--fg);font-size:15px}
+.choice input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.choice small{display:block;color:var(--dim);font-size:13px}
+.choice:has(input:checked){border-color:var(--accent);background:rgba(255,154,31,.1)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;align-items:center}
+.row .l{font-size:15px}
+.row .l small{display:block;color:var(--dim);font-size:13px}
+.row .l .why{display:block;color:var(--accent2);font-size:12.5px;margin-top:2px}
+.eur{position:relative}
+.eur input{padding-right:30px;text-align:right;font-variant-numeric:tabular-nums}
+.eur::after{content:"€";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.eur input.sugg{color:var(--accent2)}
+.tool{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--dim)}
+.nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+button{font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:12px 18px;cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--fg)}
+button.small{font-size:13px;padding:7px 12px;font-weight:500}
+button.primary{background:var(--accent);border-color:var(--accent);color:#1a0d03}
+button.primary:hover{background:var(--accent2)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.status{font-size:14px;color:var(--dim);min-height:1.5em;margin:0}
+.status.ok{color:var(--ok)} .status.err{color:var(--warn)}
+.note{font-size:13px;color:var(--dim);margin:0}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--dim)}
+.pill.on{color:var(--ok);border-color:rgba(166,224,126,.5)}
+.hist{display:grid;gap:8px}
+.hist button{text-align:left;font-weight:400;display:flex;justify-content:space-between;gap:10px;width:100%}
+.hist button span{color:var(--dim);font-size:13px}
+/* Aperçu du devis : du papier, comme le PDF */
+.paper{background:var(--paper);color:var(--ink);border-radius:10px;padding:22px 20px;font-size:13px;line-height:1.45;display:grid;gap:12px;box-shadow:0 12px 30px rgba(0,0,0,.35);min-width:0}
+.paper .ph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--accent);padding-bottom:10px}
+.paper .ph b{font-size:20px;letter-spacing:.02em}
+.paper .ph span{color:var(--inkdim)}
+.paper .parties{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:520px){.paper .parties{grid-template-columns:minmax(0,1fr)}}
+.paper .parties div{background:#f6ecdf;border-radius:6px;padding:10px;white-space:pre-line;min-width:0;overflow-wrap:anywhere}
+.paper .k{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inkdim);margin-bottom:2px;white-space:normal}
+.paper h4{margin:4px 0 0;font-size:13.5px}
+.paper table{width:100%;border-collapse:collapse;color:inherit;font-size:inherit}
+.paper td{border-bottom:1px solid var(--rule);padding:6px 4px;vertical-align:top}
+.paper td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.paper td small{display:block;color:var(--inkdim)}
+.paper tr.sub td{font-weight:600;border-bottom:0}
+.paper .tot{margin-left:auto;min-width:230px;display:grid;gap:3px}
+.paper .tot div{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+.paper .tot .big{font-size:16px;font-weight:700;border-top:2px solid var(--ink);padding-top:4px}
+.paper ul{margin:0;padding-left:18px}
+.paper .muted{color:var(--inkdim);font-size:11.5px}
+.ovx{overflow-x:auto}
+/* « Emporter mes données » : une petite option repliée, cachée quand le profil est gardé dans le compte Claude */
+.move{justify-self:center;width:100%;max-width:520px;font-size:14px;color:var(--dim)}
+.move summary{cursor:pointer;text-align:center;font-size:13px;color:var(--dim);text-decoration:underline;text-underline-offset:3px;list-style:none}
+.move summary::-webkit-details-marker{display:none}
+.move[open]{display:grid;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.move[open] summary{text-align:left;text-decoration:none;color:var(--fg)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<style id="da-v4">
+/* STUDIO OS · DA V4 (validée par Donda le 21/11/2026)
+   Couche commune posée par-dessus chaque page (outils/appliquer-da-v4.py).
+   Palette = CHARTE_MONTAGE (écran des réels). Anton = titres, Inter = texte,
+   Courier gras = le « système » (étiquettes, menus, chiffres d'écran).
+   Pour revenir à l'ancienne DA : git checkout da-actuelle-2026-11-19 -- <fichier>. */
+:root,:root[data-theme],:root:not([data-theme="light"]),:root[data-theme="light"],html[data-theme="dark"]{
+  --ambre:#E89A2C; --encre:#150B03; --dore:#D9B84A; --rouille:#C4472E; --os:#E6DFCC; --gris:#8C8676; --trait:#4C4C42;
+  --display:"Anton",Impact,"Arial Narrow",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Courier New",Courier,monospace;
+  /* noms des pages existantes */
+  --bg:#0b0603; --panel:#16120d; --card:#16120d; --screen:#100c08; --soft:#1d150b;
+  --line:rgba(207,158,83,.2); /* = #3b2e1b sur le panneau, mais se fond sur tous les fonds (astuce design 26/11) */ --fg:#E6DFCC; --dim:#B4AA94; --muted:#B4AA94; --grey:#8C8676;
+  --amber:#E89A2C; --amber-soft:#F0B45A; --accent:#E89A2C; --accent2:#D9B84A; --accent-ink:#150B03; --ink:#150B03;
+  --cut:#C4472E; --hot:#C4472E; --ok:#D9B84A; --okbg:#2a220c; --okbg2:#1d1709; --gauge-bg:#241a0e;
+  --r:14px;
+}
+html,body{background:radial-gradient(120% 70% at 50% 0%,#2a1707 0%,#120903 45%,#060301 100%) fixed,#060301!important;color:var(--fg)}
+body{font-family:var(--body)}
+/* Courier gras pour tout ce qui utilisait la mono */
+[style*="--mono"],code,kbd{font-weight:700}
+/* Titres : Anton, un cran plus petit que le VT323 (Anton est bien plus large) */
+h1,h2,h3{font-family:var(--display)!important;font-weight:400!important;letter-spacing:.01em;line-height:.95;text-transform:uppercase}
+h1{font-size:clamp(34px,8.5vw,56px)!important}
+h2{font-size:clamp(24px,6vw,34px)!important}
+h3{font-size:clamp(18px,4.6vw,24px)!important}
+/* Un mot doré dans un titre : <span class="or">mot</span> */
+.or{color:var(--dore)!important}
+/* Plus d'effets d'écran sur les pages */
+.scan,.scanlines,.crt::after,.crt::before{display:none!important}
+/* Boutons pleins : ambre, texte encre, coins arrondis */
+button,.btn,a.btn{border-radius:12px}
+/* Grands titres en crème (l'ambre reste pour les petites étiquettes « > » et ce qui se clique) */
+h1,h2{color:var(--os)!important;text-shadow:none!important}
+
+
+/* STUDIO OS · DA V4 CLAIRE (décision de Donda, 06/12/2026)
+   Thème clair par défaut pour les pages publiques et le tableau de bord artiste.
+   Le thème foncé revient avec la classe « sombre » sur <html> (bouton du tableau de bord artiste).
+   Le tableau de bord Studio OS de Donda, les réels, les PAI et les couvertures restent foncés. */
+html:root:not(.sombre){
+  color-scheme:light;
+  --ambre:#b8690f; --encre:#ffffff; --dore:#c2700c; --rouille:#c2412a; --os:#2a1c10; --gris:#7a6a58; --trait:#d9cbb4;
+  --bg:#f5efe4; --panel:#fffaf2; --card:#fffaf2; --screen:#fdf6ea; --soft:#f3e8d6;
+  --line:rgba(120,80,30,.18); --fg:#2a1c10; --dim:#6f5f4c; --muted:#6f5f4c; --grey:#8a7a66;
+  --amber:#b8690f; --amber-soft:#c97a12; --accent:#b8690f; --accent2:#c2700c; --accent-ink:#ffffff; --ink:#ffffff;
+  --cut:#c2412a; --hot:#c2412a; --ok:#3f8a2e; --okbg:#e8f1dc; --okbg2:#f1f6ea; --gauge-bg:#eadfcb;
+}
+html:root:not(.sombre),html:root:not(.sombre) body{background:radial-gradient(120% 60% at 50% 0%,#fbe3bf 0%,#f7ecdc 40%,#f5efe4 100%) fixed,#f5efe4!important;color:var(--fg)}
+html:root:not(.sombre) .win,html:root:not(.sombre) .card,html:root:not(.sombre) .panel{box-shadow:0 1px 2px rgba(60,35,10,.06),0 8px 24px rgba(60,35,10,.06)}
+html:root:not(.sombre) input,html:root:not(.sombre) select,html:root:not(.sombre) textarea{background:#fffdf8;color:var(--fg);border-color:rgba(120,80,30,.25)}
+
+</style>
+
+
+<div class="wrap">
+  <header>
+    <span class="tag">DONDA⁺ SKOOL · contrats du créateur</span>
+    <h1>Ton devis en 8 questions</h1>
+    <p class="intro">Pour les photographes, vidéastes et créateurs de réels qui travaillent pour des artistes. Tu réponds, on te propose des prix, tu ajustes, et ton devis sort en PDF, prêt à envoyer.</p>
+  </header>
+
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <div class="meta"><span id="stepLabel">Étape 1 sur 8</span><span id="saveState" class="pill">profil sur cet appareil</span></div>
+
+  <form id="f" class="card" novalidate>
+    <section data-step="1">
+      <div class="grid">
+        <h2>Qui es-tu ?</h2>
+        <p class="help">Rempli une seule fois : on le garde pour tes prochains devis.</p>
+        <div class="two">
+          <label>Ton nom ou nom d'artiste<input id="p_nom" autocomplete="name"></label>
+          <label>Ton statut<select id="p_statut"><option value="">Choisir…</option><option>Micro-entreprise</option><option>Artiste-auteur</option><option>Indépendant·e (Belgique)</option><option>Société</option></select></label>
+          <label>N° SIRET / n° d'entreprise<input id="p_siret" inputmode="numeric"></label>
+          <label>E-mail<input id="p_mail" type="email" autocomplete="email"></label>
+          <label>Téléphone<input id="p_tel" type="tel" autocomplete="tel"></label>
+          <label>TVA<select id="p_tva"><option value="franchise">Pas de TVA (franchise)</option><option value="20">TVA 20 %</option><option value="10">TVA 10 %</option><option value="21">TVA 21 % (Belgique)</option></select></label>
+          <label>Ton niveau<select id="p_niv"><option value="0">Je débute (moins de 2 ans, peu de clients)</option><option value="1" selected>Confirmé·e (portfolio solide, clients réguliers)</option><option value="2">Pro reconnu·e (références connues)</option></select></label>
+        </div>
+        <label>Adresse<textarea id="p_adr" autocomplete="street-address"></textarea></label>
+      </div>
+    </section>
+
+    <section data-step="2" hidden>
+      <div class="grid">
+        <h2>Pour qui tu travailles ?</h2>
+        <div class="two">
+          <label>Nom de l'artiste ou du groupe<input id="c_nom"></label>
+          <label>Type de client<select id="c_type"><option value="indep">Artiste indépendant</option><option value="label">Label, marque ou agence</option></select></label>
+          <label>Société ou label (si besoin)<input id="c_soc"></label>
+          <label>E-mail du client<input id="c_mail" type="email"></label>
+        </div>
+        <label>Adresse du client<input id="c_adr"></label>
+        <label>En une phrase, c'est pour quoi ?<input id="objet" placeholder="Ex. : 8 pochettes de singles et 3 photos officielles pour la sortie de l'EP"></label>
+      </div>
+    </section>
+
+    <section data-step="3" hidden>
+      <div class="grid">
+        <h2>Tu livres quoi ?</h2>
+        <p class="help">Mets 0 pour ce que tu ne fais pas.</p>
+        <div class="two">
+          <label>Pochettes (format carré)<input id="q_poch" type="number" min="0" value="0"></label>
+          <label>Photos officielles (presse, profils)<input id="q_photo" type="number" min="0" value="0"></label>
+          <label>Réels ou vidéos courtes<input id="q_reel" type="number" min="0" value="0"></label>
+          <label>Clips ou vidéos longues<input id="q_clip" type="number" min="0" value="0"></label>
+          <label>Durée du shooting ou du tournage<select id="q_duree"><option value="0">Aucun (images existantes)</option><option value="1">Demi-journée (≈ 4 h)</option><option value="2" selected>Une journée (≈ 8 h)</option><option value="3">Deux jours</option></select></label>
+          <label>Lieu<input id="lieu" placeholder="Ex. : studio à Lille"></label>
+        </div>
+        <label class="choice"><input type="checkbox" id="da_fournie"> <span>Le client fournit déjà la direction artistique<small>Pas de moodboard à créer : la préparation coûte moins cher.</small></span></label>
+      </div>
+    </section>
+
+    <section data-step="4" hidden>
+      <div class="grid">
+        <h2>Ton travail, ton prix</h2>
+        <p class="help">On te propose un prix pour chaque ligne, calculé avec tes réponses. Change ce que tu veux : c'est toi qui décides.</p>
+        <div class="grid" id="presta"></div>
+        <div class="tool"><button type="button" class="small" id="resetP">Remettre les prix conseillés</button><span>Frais : déplacement, location, stylisme. Mets 0 s'il n'y en a pas.</span></div>
+      </div>
+    </section>
+
+    <section data-step="5" hidden>
+      <div class="grid">
+        <h2>Le client peut en faire quoi ?</h2>
+        <p class="help">Coche ce que tu autorises. Le prix conseillé est un pourcentage de ton travail, comme beaucoup de photographes le font. Tout ce qui n'est pas coché reste interdit sans ton accord écrit.</p>
+        <div class="grid" id="usages"></div>
+        <div class="tool"><button type="button" class="small" id="resetU">Remettre les prix conseillés</button></div>
+      </div>
+    </section>
+
+    <section data-step="6" hidden>
+      <div class="grid">
+        <h2>Pour combien de temps, et où ?</h2>
+        <div class="two">
+          <label>Durée<select id="duree"><option value="3">3 ans</option><option value="5" selected>5 ans</option><option value="10">10 ans</option><option value="99">Toute la durée d'exploitation des titres</option></select></label>
+          <label>Territoire<select id="terr"><option>monde entier</option><option>Europe</option><option>France et Belgique</option></select></label>
+        </div>
+        <label class="choice"><input type="checkbox" id="exclu"> <span>Exclusif pour les pochettes<small>Tu ne vends pas ces images à quelqu'un d'autre. Tu gardes toujours le droit de les montrer dans ton portfolio. Ajoute environ 20 % au prix des droits.</small></span></label>
+        <label class="choice"><input type="checkbox" id="credit" checked> <span>Crédit obligatoire « Photo : ton nom »<small>Ton droit de signer ton œuvre ne se cède pas.</small></span></label>
+        <p class="note">La durée, l'exclusivité et le type de client changent les prix conseillés des droits : retourne à l'étape précédente pour les voir.</p>
+      </div>
+    </section>
+
+    <section data-step="7" hidden>
+      <div class="grid">
+        <h2>Comment tu te fais payer ?</h2>
+        <div class="two">
+          <label>Acompte à la signature<select id="acompte"><option value="30">30 %</option><option value="40">40 %</option><option value="50" selected>50 %</option></select></label>
+          <label>Solde à payer sous<select id="delai"><option>15 jours</option><option>30 jours</option><option>7 jours</option></select></label>
+          <label>Livraison des images sous<select id="livr"><option>14 jours</option><option>7 jours</option><option>21 jours</option><option>30 jours</option></select></label>
+          <label>Corrections incluses par image<select id="corr"><option>2</option><option>1</option><option>3</option></select></label>
+        </div>
+      </div>
+    </section>
+
+    <section data-step="8" hidden>
+      <div class="grid">
+        <h2>Ton devis est prêt</h2>
+        <p class="help">Voilà exactement ce que ton client recevra. Pour changer quelque chose, reviens en arrière.</p>
+        <div class="ovx"><div class="paper" id="paper"></div></div>
+        <div class="nav" style="justify-content:flex-start">
+          <button type="button" class="primary" id="pdf">Télécharger le PDF</button>
+          <button type="button" class="small" id="word">Version Word (à modifier)</button>
+        </div>
+        <p class="status" id="st" role="status"></p>
+        <p class="note">Les prix conseillés sont des repères pour démarrer, pas une règle. Avant ton premier envoi, fais relire ce modèle une fois par un syndicat de photographes (UPP ou SAIF en France) ou un juriste.</p>
+      </div>
+    </section>
+
+    <div class="nav">
+      <button type="button" id="prev">Retour</button>
+      <button type="button" class="primary" id="next">Continuer</button>
+    </div>
+  </form>
+
+  <section class="card" id="promo">
+    <span class="tag">DONDA⁺ SKOOL · le tableau de bord complet</span>
+    <h2 style="font-size:30px">Ce devis, c'est un outil parmi d'autres</h2>
+    <p class="help" style="margin:0">Dans le tableau de bord de la DONDA⁺ Skool, tu retrouves tous tes contrats (partage des droits d'un morceau, accord de feat, licence de beat, contrat de clip), le Labo complet pour mixer, ton parcours REC · POST · DROP · LIVE et, avec le suivi, une feuille de route faite pour toi chaque mois.</p>
+    <div class="nav" style="justify-content:flex-start"><a class="primary" href="https://www.skool.com/studio-virtuel-8936/about" target="_blank" rel="noopener" style="background:var(--accent);color:#1a0d03;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:10px">Découvrir le tableau de bord</a></div>
+  </section>
+
+  <section class="card" id="histCard" hidden>
+    <h2 style="font-size:28px">Mes devis</h2>
+    <p class="help">Rouvre un devis pour le modifier ou en faire un nouveau à partir de lui.</p>
+    <div class="hist" id="hist"></div>
+  </section>
+
+  <details class="move" id="moveCard">
+    <summary>Emporter mes données</summary>
+    <p class="help">Pour retrouver ton profil et tes devis ailleurs (par exemple dans ton tableau de bord) : copie le code ici, puis colle-le de l'autre côté.</p>
+    <div class="nav" style="justify-content:flex-start"><button type="button" class="small" id="exp">Copier mon code</button></div>
+    <label>Coller un code reçu<textarea id="impT" placeholder="Colle ici le code copié dans l'autre outil"></textarea></label>
+    <div class="nav" style="justify-content:flex-start"><button type="button" class="small" id="imp">Importer</button></div>
+    <p class="status" id="mvSt" role="status"></p>
+  </details>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const CL=(()=>{try{if(window.claude)return window.claude;if(window.parent!==window&&window.parent.claude)return window.parent.claude}catch(e){}return null})();
+const N=8; let step=1, db=null, uid=null, devisId=null, history=[], firstShow=true;
+
+/* Repères de prix (HT), par niveau : débutant · confirmé · pro. Des points de départ, à ajuster. */
+const R={
+  prepDA:[50,100,150], prepMood:[150,250,400],
+  jour:[0,[150,300,500],[250,500,800],[450,900,1400]],
+  poch:[25,40,70], photo:[15,25,40], reel:[60,120,200], clip:[400,800,1500]
+};
+const PRESTA=[
+ {k:"prep",l:"Préparation",s:()=>$("da_fournie").checked?"Lecture de la DA fournie, repérage, liste des plans":"Création de la DA et du moodboard, repérage, liste des plans",
+   v:n=>$("da_fournie").checked?R.prepDA[n]:R.prepMood[n], w:()=>$("da_fournie").checked?"DA fournie : préparation légère":"Moodboard à créer"},
+ {k:"shoot",l:"Shooting ou tournage",s:()=>["Pas de shooting","Demi-journée","Une journée","Deux jours"][+$("q_duree").value]+($("lieu").value?" · "+$("lieu").value:""),
+   v:n=>{const d=+$("q_duree").value;return d?R.jour[d][n]:0}, w:()=>"Selon la durée choisie"},
+ {k:"retouche",l:"Retouche des images",s:()=>{const p=+$("q_poch").value||0,o=+$("q_photo").value||0;return [p?p+" pochette(s) 3000 × 3000 px":"",o?o+" photo(s) officielle(s)":""].filter(Boolean).join(" · ")||"Aucune image à retoucher"},
+   v:n=>(+$("q_poch").value||0)*R.poch[n]+(+$("q_photo").value||0)*R.photo[n], w:n=>{const p=+$("q_poch").value||0,o=+$("q_photo").value||0;return [p?p+" × "+R.poch[n]+" €":"",o?o+" × "+R.photo[n]+" €":""].filter(Boolean).join(" + ")||"—"}},
+ {k:"montage",l:"Montage vidéo",s:()=>{const r=+$("q_reel").value||0,c=+$("q_clip").value||0;return [r?r+" réel(s)":"",c?c+" clip(s)":""].filter(Boolean).join(" · ")||"Pas de vidéo"},
+   v:n=>(+$("q_reel").value||0)*R.reel[n]+(+$("q_clip").value||0)*R.clip[n], w:n=>{const r=+$("q_reel").value||0,c=+$("q_clip").value||0;return [r?r+" × "+R.reel[n]+" €":"",c?c+" × "+R.clip[n]+" €":""].filter(Boolean).join(" + ")||"—"}},
+ {k:"frais",l:"Frais",s:()=>"Déplacement, location de matériel ou de lieu, stylisme",v:()=>0,w:()=>"À toi de chiffrer"}];
+/* Droits : % du travail. Base = pochettes et réseaux de l'artiste. */
+const USAGES=[
+ {k:"base",l:"Pack de base",s:"Pochettes sur les plateformes de streaming, réseaux sociaux et site de l'artiste, presse et promotion",p:.25,def:true},
+ {k:"phys",l:"Supports physiques",s:"Vinyles, CD, cassettes",p:.15},
+ {k:"merch",l:"Merchandising",s:"T-shirts, posters, objets vendus",p:.20},
+ {k:"affich",l:"Affichage",s:"Affiches de concert, panneaux",p:.15},
+ {k:"pub",l:"Publicité payante",s:"Pubs Instagram, YouTube, TikTok…",p:.30},
+ {k:"tiers",l:"Usage par un tiers",s:"Label, distributeur, marque partenaire",p:.40}];
+const PROFIL=["p_nom","p_statut","p_siret","p_mail","p_tel","p_tva","p_niv","p_adr"];
+const FIELDS=["c_nom","c_type","c_soc","c_mail","c_adr","objet","q_poch","q_photo","q_reel","q_clip","q_duree","da_fournie","lieu","duree","terr","exclu","credit","acompte","delai","livr","corr"];
+const touched={};
+
+function niv(){return +$("p_niv").value||0}
+function rightsMult(){const d={3:.8,5:1,10:1.3,99:1.5}[$("duree").value]||1;return d*($("c_type").value==="label"?1.5:1)}
+const round10=x=>Math.round(x/10)*10;
+function suggestP(k){const p=PRESTA.find(x=>x.k===k);return round10(p.v(niv()))}
+function travail(){return PRESTA.reduce((a,p)=>a+(+$("px_"+p.k).value||0),0)}
+function suggestU(k){const u=USAGES.find(x=>x.k===k);let v=travail()*u.p*rightsMult();if(k==="base"&&$("exclu").checked)v*=1.2;return Math.max(round10(v),k==="base"?50:30)}
+function whyU(u){const parts=[Math.round(u.p*100)+" % du travail"];const d=$("duree").value;if(d!=="5")parts.push({3:"3 ans : −20 %",10:"10 ans : +30 %",99:"toute la durée : +50 %"}[d]);if($("c_type").value==="label")parts.push("label ou marque : +50 %");if(u.k==="base"&&$("exclu").checked)parts.push("exclusif : +20 %");return "Conseillé : "+parts.join(" · ")}
+
+function buildRows(){
+  $("presta").innerHTML=PRESTA.map(p=>`<div class="row"><div class="l">${p.l}<small id="s_${p.k}"></small><span class="why" id="w_${p.k}"></span></div><div class="eur"><input id="px_${p.k}" type="number" min="0" step="10" inputmode="decimal" aria-label="Prix ${p.l}"></div></div>`).join("");
+  $("usages").innerHTML=USAGES.map(u=>`<div class="row"><label class="choice"><input type="checkbox" id="u_${u.k}" ${u.def?"checked":""}> <span>${u.l}<small>${u.s}</small><small class="why" id="wu_${u.k}" style="color:var(--accent2)"></small></span></label><div class="eur"><input id="ux_${u.k}" type="number" min="0" step="10" inputmode="decimal" aria-label="Prix ${u.l}"></div></div>`).join("");
+  PRESTA.forEach(p=>$("px_"+p.k).addEventListener("input",e=>{touched["px_"+p.k]=true;e.target.classList.remove("sugg")}));
+  USAGES.forEach(u=>$("ux_"+u.k).addEventListener("input",e=>{touched["ux_"+u.k]=true;e.target.classList.remove("sugg")}));
+}
+function fillP(force){PRESTA.forEach(p=>{const id="px_"+p.k;$("s_"+p.k).textContent=p.s();$("w_"+p.k).textContent="Conseillé : "+suggestP(p.k)+" € ("+p.w(niv())+")";if(force||!touched[id]){$(id).value=suggestP(p.k);$(id).classList.add("sugg");if(force)touched[id]=false}})}
+function fillU(force){USAGES.forEach(u=>{const id="ux_"+u.k;$("wu_"+u.k).textContent=whyU(u)+" = "+suggestU(u.k)+" €";if(force||!touched[id]){$(id).value=suggestU(u.k);$(id).classList.add("sugg");if(force)touched[id]=false}})}
+
+function val(id){const e=$(id);return e.type==="checkbox"?e.checked:e.value}
+function setv(id,v){const e=$(id);if(!e||v===undefined)return;if(e.type==="checkbox")e.checked=!!v;else e.value=v}
+function collect(){const o={};FIELDS.forEach(k=>o[k]=val(k));PRESTA.forEach(p=>o["px_"+p.k]=val("px_"+p.k));USAGES.forEach(u=>{o["u_"+u.k]=val("u_"+u.k);o["ux_"+u.k]=val("ux_"+u.k)});o.touched={...touched};return o}
+function profil(){const o={};PROFIL.forEach(k=>o[k]=val(k));return o}
+const eur=n=>(Math.round(n*100)/100).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/[  ]/g," ")+" €";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dureeTxt=()=>({3:"3 ans",5:"5 ans",10:"10 ans",99:"toute la durée d'exploitation commerciale des titres concernés"}[$("duree").value]);
+
+function totals(){
+  const d=collect();
+  const pr=PRESTA.map(p=>({l:p.l,s:p.s(),v:+d["px_"+p.k]||0})).filter(x=>x.v>0);
+  const us=USAGES.map(u=>({l:u.l,s:u.s,on:!!d["u_"+u.k],v:d["u_"+u.k]?(+d["ux_"+u.k]||0):0}));
+  const sp=pr.reduce((a,x)=>a+x.v,0), su=us.reduce((a,x)=>a+x.v,0), ht=sp+su;
+  const t=$("p_tva").value, rate=t==="franchise"?0:+t/100, tva=ht*rate;
+  return {d,pr,us,sp,su,ht,tva,ttc:ht+tva,t,tvaTxt:t==="franchise"?"TVA non applicable, art. 293 B du CGI":"TVA "+t+" %"};
+}
+function numero(){const y=new Date().getFullYear();const cur=devisId&&history.find(h=>h.id===devisId);if(cur&&cur.num)return cur.num;const n=history.filter(h=>String(h.num||"").startsWith(String(y))).length+1;return `${y}-${String(n).padStart(3,"0")}`}
+function conditions(T){const p=profil(),d=T.d;return [
+ ["Œuvres concernées","Uniquement les images livrées et validées. Les images non retenues restent la propriété du prestataire."],
+ ["Droits cédés","Droit de reproduction et de représentation, pour les seuls usages cédés ci-dessus."],
+ ["Territoire",d.terr],["Durée",dureeTxt()+", à compter de la livraison."],
+ ["Exclusivité",(d.exclu?"Exclusive pour les pochettes. ":"Non exclusive. ")+"Le prestataire garde dans tous les cas le droit de montrer les images dans son portfolio et sur ses réseaux après la sortie du titre."],
+ ["Crédit",d.credit?"Mention « Photo : "+(p.p_nom||"[nom]")+" » partout où c'est possible (sorties, publications, presse).":"Crédit souhaité quand c'est possible."],
+ ["Modifications","Recadrage et ajout de texte (titre, nom de l'artiste) autorisés pour les pochettes. Toute autre modification (filtres, montage, IA) demande l'accord du prestataire."],
+ ["Prise d'effet","La cession prend effet au paiement complet de la facture."]]}
+function paiement(T){const d=T.d;return ["Acompte de "+d.acompte+" % à la signature : "+eur(T.ttc*d.acompte/100)+". Le shooting est réservé à réception de l'acompte.","Solde à la livraison des images, à payer sous "+d.delai+".","Livraison des images finales sous "+d.livr+" après la sélection.","Corrections incluses : "+d.corr+" allers-retours par image.","Annulation par le client moins de 7 jours avant le shooting : l'acompte reste acquis.","Pour un client professionnel, en cas de retard de paiement : pénalités au taux légal et indemnité forfaitaire de 40 € pour frais de recouvrement."]}
+const dates=()=>({today:new Date().toLocaleDateString("fr-FR"),valid:new Date(Date.now()+30*864e5).toLocaleDateString("fr-FR")});
+function partieP(){const p=profil();return [p.p_nom,p.p_statut,p.p_siret?"N° "+p.p_siret:"",p.p_adr,[p.p_mail,p.p_tel].filter(Boolean).join(" · ")].filter(Boolean).join("\n")}
+function partieC(){const d=collect();return [d.c_nom,d.c_soc,d.c_adr,d.c_mail].filter(Boolean).join("\n")}
+
+function renderPaper(){
+  const T=totals(),D=dates(),d=T.d;
+  const rows=(list)=>list.map(x=>`<tr><td><b>${esc(x.l)}</b><small>${esc(x.s)}</small></td><td>${x.on===false?"Non cédé":eur(x.v)}</td></tr>`).join("");
+  $("paper").innerHTML=`
+  <div class="ph"><b>DEVIS N° ${esc(numero())}</b><span>${D.today} · valable jusqu'au ${D.valid}</span></div>
+  <div class="parties"><div><span class="k">Prestataire</span>${esc(partieP())||"—"}</div><div><span class="k">Client</span>${esc(partieC())||"—"}</div></div>
+  ${d.objet?`<div><span class="k">Objet</span>${esc(d.objet)}${d.da_fournie?" (direction artistique fournie par le client)":""}</div>`:""}
+  <h4>1. La prestation</h4><table>${rows(T.pr)||'<tr><td>À compléter</td><td></td></tr>'}<tr class="sub"><td>Sous-total prestation</td><td>${eur(T.sp)}</td></tr></table>
+  <h4>2. La cession des droits</h4><p class="muted" style="margin:0">La prestation paie le travail. La cession paie l'usage. Tout usage non cédé reste interdit sans nouvel accord écrit.</p>
+  <table>${rows(T.us)}<tr class="sub"><td>Sous-total cession</td><td>${eur(T.su)}</td></tr></table>
+  <table>${conditions(T).map(c=>`<tr><td style="width:34%"><b>${esc(c[0])}</b></td><td style="text-align:left;white-space:normal">${esc(c[1])}</td></tr>`).join("")}</table>
+  <div class="tot"><div><span>Total HT</span><span>${eur(T.ht)}</span></div><div><span>${esc(T.tvaTxt)}</span><span>${eur(T.tva)}</span></div><div class="big"><span>Total à payer</span><span>${eur(T.ttc)}</span></div></div>
+  <h4>3. Paiement et calendrier</h4><ul>${paiement(T).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <h4>4. Bon pour accord</h4><p class="muted" style="margin:0">Le client accepte ce devis, la prestation et les usages cédés. Date, mention « Bon pour accord » et signature des deux parties.</p>`;
+}
+
+function makePDF(){
+  const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:"mm",format:"a4"}); const T=totals(),D=dates(),d=T.d;
+  const W=210,M=16; const A=[255,140,20], INK=[28,20,13], DIM=[107,90,73];
+  doc.setFillColor(...A); doc.rect(0,0,W,4,"F");
+  doc.setFont("helvetica","bold"); doc.setFontSize(20); doc.setTextColor(...INK); doc.text("DEVIS N° "+numero(),M,20);
+  doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(...DIM); doc.text("Date : "+D.today+"   ·   Valable jusqu'au : "+D.valid,M,26);
+  let y=33; const colW=(W-2*M-6)/2;
+  [["PRESTATAIRE",partieP()],["CLIENT",partieC()]].forEach((c,i)=>{const x=M+i*(colW+6);doc.setFillColor(246,236,223);const lines=doc.splitTextToSize(c[1]||"—",colW-8);const h=10+lines.length*4.6;doc.roundedRect(x,y,colW,Math.max(h,30),2,2,"F");doc.setFontSize(8);doc.setTextColor(...DIM);doc.text(c[0],x+4,y+6);doc.setFontSize(10);doc.setTextColor(...INK);doc.text(lines,x+4,y+12)});
+  const hMax=Math.max(30,10+doc.splitTextToSize(partieP()||"—",colW-8).length*4.6,10+doc.splitTextToSize(partieC()||"—",colW-8).length*4.6); y+=hMax+6;
+  if(d.objet){doc.setFontSize(10);doc.setTextColor(...INK);const o=doc.splitTextToSize("Objet : "+d.objet+(d.da_fournie?" (direction artistique fournie par le client)":""),W-2*M);doc.text(o,M,y);y+=o.length*5+3}
+  const head=(t)=>{doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(...INK);doc.text(t,M,y);y+=3};
+  const tbl=(body,opts={})=>{doc.autoTable({startY:y,margin:{left:M,right:M},body,theme:"plain",styles:{font:"helvetica",fontSize:9.5,textColor:INK,cellPadding:{top:2,bottom:2,left:2,right:2},lineColor:[230,214,194],lineWidth:{bottom:.3}},columnStyles:{1:{halign:"right",cellWidth:34}},...opts});y=doc.lastAutoTable.finalY+6};
+  head("1. La prestation (le travail)");
+  tbl([...T.pr.map(x=>[{content:x.l+"\n"+x.s},eur(x.v)]),[{content:"Sous-total prestation",styles:{fontStyle:"bold"}},{content:eur(T.sp),styles:{fontStyle:"bold"}}]]);
+  head("2. La cession des droits (l'usage des images)");
+  doc.setFont("helvetica","italic");doc.setFontSize(8.5);doc.setTextColor(...DIM);doc.text("La prestation paie le travail. La cession paie l'usage. Tout usage non cédé reste interdit sans nouvel accord écrit.",M,y+2);y+=5;
+  tbl([...T.us.map(x=>[{content:x.l+"\n"+x.s},x.on?eur(x.v):"Non cédé"]),[{content:"Sous-total cession",styles:{fontStyle:"bold"}},{content:eur(T.su),styles:{fontStyle:"bold"}}]]);
+  tbl(conditions(T).map(c=>[{content:c[0],styles:{fontStyle:"bold",cellWidth:44}},c[1]]),{columnStyles:{0:{cellWidth:44},1:{halign:"left"}}});
+  if(y>240){doc.addPage();y=20}
+  const tx=W-M-80; doc.setFontSize(10); [["Total HT",eur(T.ht)],[T.tvaTxt,eur(T.tva)]].forEach(r=>{doc.setFont("helvetica","normal");doc.setTextColor(...INK);doc.text(doc.splitTextToSize(r[0],52),tx,y);doc.text(r[1],W-M,y,{align:"right"});y+=r[0].length>30?9:6});
+  doc.setDrawColor(...INK);doc.setLineWidth(.5);doc.line(tx,y-3,W-M,y-3);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("TOTAL À PAYER",tx,y+2);doc.text(eur(T.ttc),W-M,y+2,{align:"right"});y+=12;
+  if(y>230){doc.addPage();y=20}
+  head("3. Paiement et calendrier"); doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...INK);
+  paiement(T).forEach(t=>{const l=doc.splitTextToSize("•  "+t,W-2*M);if(y+l.length*4.6>285){doc.addPage();y=20}doc.text(l,M,y+2);y+=l.length*4.6+1});
+  y+=5; if(y>245){doc.addPage();y=20}
+  head("4. Bon pour accord"); doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.text("Le client accepte ce devis, la prestation et les usages cédés décrits ci-dessus.",M,y+3);y+=8;
+  [["Le prestataire","Date :","Signature :"],["Le client","Date :","« Bon pour accord » et signature :"]].forEach((c,i)=>{const x=M+i*(colW+6);doc.setDrawColor(230,214,194);doc.setLineWidth(.4);doc.roundedRect(x,y,colW,32,2,2);doc.setFont("helvetica","bold");doc.text(c[0],x+4,y+6);doc.setFont("helvetica","normal");doc.setTextColor(...DIM);doc.text(c[1],x+4,y+13);doc.text(c[2],x+4,y+20);doc.setTextColor(...INK)});
+  const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);doc.setFontSize(7.5);doc.setTextColor(...DIM);doc.text("Devis "+numero()+" · page "+i+"/"+pages+" · La facture reprendra les mêmes lignes et usages cédés.",M,292)}
+  return doc.output("blob");
+}
+function wordDoc(){const T=totals(),D=dates(),d=T.d;const tr=(a,b)=>`<tr><td>${a}</td><td style="text-align:right">${b}</td></tr>`;
+  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt}td{border-bottom:1px solid #ccc;padding:4pt;vertical-align:top}table{border-collapse:collapse;width:100%}</style>
+</head><body>
+<h1>DEVIS N° ${esc(numero())}</h1><p>${D.today} · valable jusqu'au ${D.valid}</p>
+<table><tr><td><b>PRESTATAIRE</b><br>${esc(partieP()).replace(/\n/g,"<br>")}</td><td><b>CLIENT</b><br>${esc(partieC()).replace(/\n/g,"<br>")}</td></tr></table>
+<p><b>Objet :</b> ${esc(d.objet)}</p><h2>1. La prestation</h2><table>${T.pr.map(x=>tr("<b>"+esc(x.l)+"</b><br>"+esc(x.s),eur(x.v))).join("")}${tr("<b>Sous-total</b>",eur(T.sp))}</table>
+<h2>2. La cession des droits</h2><table>${T.us.map(x=>tr("<b>"+esc(x.l)+"</b><br>"+esc(x.s),x.on?eur(x.v):"Non cédé")).join("")}${tr("<b>Sous-total</b>",eur(T.su))}</table><br><table>${conditions(T).map(c=>tr("<b>"+esc(c[0])+"</b>",esc(c[1]))).join("")}</table>
+<p>Total HT : ${eur(T.ht)} · ${esc(T.tvaTxt)} : ${eur(T.tva)} · <b>Total à payer : ${eur(T.ttc)}</b></p><h2>3. Paiement</h2><ul>${paiement(T).map(x=>"<li>"+esc(x)+"</li>").join("")}</ul><h2>4. Bon pour accord</h2><p>Date et signature du prestataire : ____________ &nbsp; Date, « Bon pour accord » et signature du client : ____________</p>
+</body></html>`}
+
+/* Étapes */
+function show(){
+  document.querySelectorAll("[data-step]").forEach(s=>s.hidden=+s.dataset.step!==step);
+  $("bar").style.width=(step/N*100)+"%"; $("stepLabel").textContent=`Étape ${step} sur ${N}`;
+  $("prev").disabled=step===1; $("next").hidden=step===N;
+  if(step===4)fillP(false);
+  if(step===5)fillU(false);
+  if(step===N)renderPaper();
+  const h=document.querySelector(`[data-step="${step}"] h2`); if(h&&!firstShow){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})} firstShow=false;
+}
+
+/* Stockage : compte Claude (privé) si connecté, sinon cet appareil */
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function applyData(d){Object.keys(d||{}).forEach(k=>{if(k!=="touched")setv(k,d[k])});Object.keys(touched).forEach(k=>delete touched[k]);Object.assign(touched,(d&&d.touched)||{});PRESTA.forEach(p=>{if(!touched["px_"+p.k])$("px_"+p.k).classList.add("sugg")});USAGES.forEach(u=>{if(!touched["ux_"+u.k])$("ux_"+u.k).classList.add("sugg")})}
+async function loadAll(){
+  const p=lsGet("sos_profil"); if(p)PROFIL.forEach(k=>setv(k,p[k]));
+  history=lsGet("sos_devis")||[]; renderHist();
+  try{
+    if(!CL)return; const [d,u]=await Promise.all([CL.use("db"),CL.use("user")]);
+    if(!d||!u)return; const id=await u.id(); if(!id)return; db=d; uid=id;
+    const snap=await db.doc(`data/users/${uid}/profil`).get();
+    if(snap.exists){const pd=snap.data();PROFIL.forEach(k=>setv(k,pd[k]))}
+    const qs=await db.doc(`data/users/${uid}/profil`).collection("devis").orderBy("date","desc").limit(50).get();
+    history=qs.docs.filter(s=>s.exists).map(s=>({id:s.id,...s.data()}));
+    $("saveState").textContent="profil gardé dans ton compte Claude"; $("saveState").classList.add("on"); renderHist(); if(!window.IN_TDB) $("moveCard").hidden=true;
+  }catch(e){}
+}
+async function saveAll(){
+  const p=profil(), T=totals(), num=numero();
+  if(!devisId)devisId="d"+Date.now().toString(36);
+  const rec={num,date:new Date().toISOString(),client:T.d.c_nom||"",total:T.ttc,data:T.d};
+  lsSet("sos_profil",p);
+  const i=history.findIndex(h=>h.id===devisId); if(i>=0)history[i]={id:devisId,...rec};else history.unshift({id:devisId,...rec});
+  if(db&&uid){try{await db.doc(`data/users/${uid}/profil`).set(p);await db.doc(`data/users/${uid}/profil`).collection("devis").doc(devisId).set(rec)}catch(e){}}
+  else lsSet("sos_devis",history.slice(0,30));
+  renderHist();
+}
+function renderHist(){
+  $("histCard").hidden=!history.length; $("hist").innerHTML="";
+  history.slice(0,20).forEach(h=>{const b=document.createElement("button");b.type="button";b.innerHTML="<b></b><span></span>";
+    b.querySelector("b").textContent=`${h.num} · ${h.client||"sans nom"}`;b.querySelector("span").textContent=`${eur(h.total||0)} · ${new Date(h.date).toLocaleDateString("fr-FR")}`;
+    b.onclick=()=>{devisId=h.id;applyData(h.data);step=2;show();window.scrollTo({top:0})};$("hist").appendChild(b)});
+}
+async function save(filename,blob){
+  const st=$("st");st.className="status";st.textContent="Préparation du fichier…";
+  await saveAll();
+  try{const dl=CL?await CL.use("downloads"):null;if(!dl)throw{code:"unavailable"};
+    await dl.save({filename,data:blob});st.className="status ok";st.textContent="C'est enregistré. Ton devis est prêt à envoyer à ton client.";
+  }catch(e){st.className="status err";st.textContent=e&&e.code==="declined"?"Téléchargement annulé.":"Le téléchargement n'est pas possible ici. Ouvre la page connecté·e à ton compte Claude, dans un navigateur."}
+}
+
+$("next").onclick=()=>{if(step===1)lsSet("sos_profil",profil());if(step<N){step++;show();window.scrollTo({top:0})}};
+$("prev").onclick=()=>{if(step>1){step--;show();window.scrollTo({top:0})}};
+$("f").addEventListener("submit",e=>e.preventDefault());
+$("resetP").onclick=()=>fillP(true); $("resetU").onclick=()=>fillU(true);
+$("pdf").onclick=()=>{try{save(`devis-${numero()}.pdf`,makePDF())}catch(e){$("st").className="status err";$("st").textContent="Le PDF n'a pas pu être créé. Recharge la page et réessaie."}};
+$("word").onclick=()=>save(`devis-${numero()}.doc`,new Blob(["﻿"+wordDoc()],{type:"application/msword"}));
+$("exp").onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify({v:1,profil:profil(),devis:history}))));
+  try{await navigator.clipboard.writeText(code);$("mvSt").className="status ok";$("mvSt").textContent="Code copié. Colle-le dans l'autre outil."}
+  catch(e){$("impT").value=code;$("impT").select();$("mvSt").className="status";$("mvSt").textContent="Sélectionne le code ci-dessus et copie-le."}};
+$("imp").onclick=async()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("impT").value.trim()))));
+  if(o.profil)PROFIL.forEach(k=>setv(k,o.profil[k]));
+  (o.devis||[]).forEach(h=>{if(!history.find(x=>x.id===h.id))history.push(h)});
+  history.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  lsSet("sos_profil",profil());
+  if(db&&uid){await db.doc(`data/users/${uid}/profil`).set(profil());for(const h of o.devis||[]){const {id,...rec}=h;if(id)await db.doc(`data/users/${uid}/profil`).collection("devis").doc(id).set(rec)}}
+  else lsSet("sos_devis",history.slice(0,30));
+  renderHist();$("impT").value="";$("mvSt").className="status ok";$("mvSt").textContent="Données importées : ton profil et tes devis sont là."}
+  catch(e){$("mvSt").className="status err";$("mvSt").textContent="Ce code n'a pas marché. Recopie-le en entier."}};
+
+if(window.IN_TDB){$("promo").hidden=true;$("moveCard").querySelector("summary").textContent="Importer mes données"}
+buildRows(); show(); loadAll();
+</script>
+<style id="theme-clair">
+/* généré par outils/theme-clair.py (thème clair par défaut, html.sombre = foncé) */
+html:root:not(.sombre){--panel2:#f9f2eb;--line2:rgba(255,146,28,.32);--warn:#ff2f00;--paper:#362712;--inkdim:#615242;--rule:#614429}
+:where(html:not(.sombre)) body{background-image:radial-gradient(70vw 50vh at 0% 0%,rgba(193,94,0,.13),transparent 70%)}
+:where(html:not(.sombre)) .choice:has(input:checked){background:rgba(194,107,0,.1)}
+:where(html:not(.sombre)) button.primary{color:#fcf5f0}
+:where(html:not(.sombre)) .pill.on{border-color:rgba(114,210,48,.5)}
+:where(html:not(.sombre)) .paper{box-shadow:0 12px 30px rgba(60,35,10,0.100)}
+:where(html:not(.sombre)) .paper .parties div{background:#493419}
+:where(html:not(.sombre)) td{border-bottom:1px solid #584c41}
+</style>
+<!-- verre:debut · Verre liquide, DA de la liste d’attente (Donda, 18/12). Fichiers publiés à côté : verre.css, verre.js, fonds/*.jpg -->
+<style id="verre-page">
+.wrap{padding:22px 16px 60px}
+html.verre-da :is(button.primary){background:#2a1c10!important;color:#fbf6ee!important;border:0!important;border-radius:18px!important;text-shadow:none!important;font-family:Inter,system-ui,sans-serif!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 6px 20px rgba(42,28,16,.25)!important}
+html.verre-da :is(button.primary):not(:disabled):hover{background:#4a2e14!important}
+html.verre-da.sombre :is(button.primary){background:#f6ecdf!important;color:#1a0d06!important}
+@media print{html.verre-on,html.verre-on body{background:#fff!important}
+  .verre{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+  .verre::before,.verre::after{display:none!important}}
+</style>
+<link rel="stylesheet" href="verre.css">
+<script>window.VERRE={"cartes": ".card", "garder": ".paper", "boutons": "button.primary", "boutons2": "button.small", "vivant": "button.primary", "da": true};if(!window.IN_TDB){var s=document.createElement('script');s.src='verre.js';document.body.appendChild(s)}</script>
+<!-- verre:fin -->
+</body></html>

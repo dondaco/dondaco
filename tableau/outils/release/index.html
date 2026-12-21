@@ -1,0 +1,152 @@
+<!doctype html><html lang="fr"><head><script>window.IN_TDB=true;</script><style id="in-tdb">.cta{display:none!important}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist release · DONDA⁺ Skool</title>
+<meta name="description" content="Outil gratuit : ta checklist release. Tu mets ta date de sortie, l'outil te dit quoi faire avant, le jour J et après, avec la date de chaque étape.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fcf8f5;--pan:#faf5f1;--win:#f8f3ed;--os:#45301c;--gris:#907155;--ambre:#b87511;--dore:#c26300;--filet:rgba(174,111,45,.22);--vert:#59af3d;--rouge:#ac3618;--encre:#fcf6f2}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(70% 40% at 50% 0%,#faf2eb,var(--bg) 70%);color:var(--os);font:16px/1.55 Inter,Arial,sans-serif;min-height:100vh;min-height:100dvh;overflow-x:clip}
+.w{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+.sys{font:700 13px 'Courier New',monospace;letter-spacing:.08em;color:var(--ambre);margin:0}
+h1{font:400 clamp(40px,8vw,64px)/1 Anton;margin:10px 0 10px}h1 i{font-style:normal;color:var(--dore)}
+h2{font:400 26px/1.1 Anton;margin:0}
+.lead{opacity:.9;max-width:640px;margin:0 0 8px}
+.win{background:var(--pan);border:1px solid var(--filet);border-radius:14px;padding:18px;margin-top:16px}
+label{display:block;font:700 12px 'Courier New',monospace;letter-spacing:.08em;color:var(--gris);text-transform:uppercase;margin-bottom:6px}
+input[type=date],input[type=text]{width:100%;background:var(--win);color:var(--os);border:1px solid var(--filet);border-radius:8px;padding:12px;font:500 16px Inter;min-height:46px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ambre);outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar{height:10px;border-radius:6px;background:var(--win);border:1px solid var(--filet);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ambre),var(--dore));background:linear-gradient(90deg in oklch,var(--ambre),var(--dore));transition:width .3s}
+.prog{display:flex;justify-content:space-between;gap:10px;font:700 14px 'Courier New',monospace;margin-top:12px}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.ph{display:block;text-decoration:none;color:var(--os);border:1px solid var(--filet);border-radius:10px;padding:10px;background:var(--win)}
+.ph span{display:block;font:400 18px/1.1 Anton}
+.ph small{display:block;font:700 12px 'Courier New',monospace;color:var(--gris)}
+.ph.now{border-color:var(--ambre);box-shadow:inset 0 0 0 1px var(--ambre)}
+.ph.now small{color:var(--ambre)}
+.sec{margin-top:26px;scroll-margin-top:12px}
+.sec .head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+.sec .intro{margin:0 0 6px;font-size:15px;color:var(--gris)}
+.it{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px;border:1px solid var(--filet);border-radius:12px;background:var(--pan);margin-top:8px}
+.it input{appearance:none;width:26px;height:26px;border:2px solid var(--ambre);border-radius:7px;margin:2px 0 0;cursor:pointer;display:grid;place-items:center;background:var(--bg)}
+.it input:checked{background:var(--ambre)}
+.it input:checked::after{content:"✓";color:var(--encre);font-weight:700;font-size:17px}
+.it b{display:block;font-weight:600}
+.it.done b{text-decoration:line-through;opacity:.6}
+.it p{margin:4px 0 0;font-size:14px;color:var(--gris)}
+.it a{color:var(--ambre)}
+.due{font:700 12px 'Courier New',monospace;white-space:nowrap;text-align:right;color:var(--gris)}
+.due.late{color:var(--rouge)}.due.soon{color:var(--dore)}.due.ok{color:var(--vert)}
+.btn{font:400 20px Anton;letter-spacing:.03em;background:var(--ambre);color:var(--encre);border:0;border-radius:10px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:50px}
+.btn:hover{background:var(--dore)}
+.btn.ghost{background:transparent;color:var(--ambre);border:1px solid var(--filet)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.note{font-size:13px;color:var(--gris)}
+.pro{border-color:var(--ambre)}.pro b{color:var(--dore)}
+.pro .acts{margin-top:12px}
+@media(max-width:640px){.g2{grid-template-columns:1fr}.it{grid-template-columns:30px minmax(0,1fr)}.due{grid-column:2;text-align:left}.ph span{font-size:16px}.ph{padding:8px}}
+#print{display:none}
+@media print{body{background:#fff;color:#000}.w>*:not(#print){display:none!important}#print{display:block;font:10.5pt/1.4 Arial,sans-serif;color:#000}#print h3{margin:5mm 0 2mm;font-size:12pt}#print li{margin:1mm 0}@page{size:A4;margin:14mm}}
+</style></head><body><div class="w">
+<p class="sys">&gt; DONDA⁺ SKOOL · OUTIL GRATUIT</p>
+<h1>Ta checklist <i>release.</i></h1>
+<p class="lead">Je vois trop souvent des artistes qui bossent un son pendant des mois, puis le sortent en deux jours, sans rien préparer. Une sortie, ça se joue en trois temps : avant, le jour J, et après.</p>
+<p class="lead">Mets ta date de sortie : chaque étape se date toute seule (J-28, J-7, Jour J, J+7…). Tu coches au fur et à mesure, et tu sais toujours où t'en es.</p>
+
+<div class="win"><div class="g2">
+  <div><label for="t">Titre du morceau</label><input id="t" type="text" placeholder="Ex. Neige en été" autocomplete="off"></div>
+  <div><label for="d">Date de sortie</label><input id="d" type="date"></div>
+</div>
+<p class="note" id="conseil" style="margin:10px 0 0"></p>
+<div class="prog"><span id="pt">0 / 0 fait</span><span id="pp">0 %</span></div>
+<div class="bar"><i id="pb"></i></div>
+<nav class="phases" id="phases" aria-label="Les 3 phases"></nav></div>
+
+<div id="list"></div>
+
+<div class="acts"><button class="btn" id="pdf" type="button">IMPRIMER / PDF</button><button class="btn ghost" id="raz" type="button">Tout décocher</button></div>
+<p class="note">Tes coches restent sur cet appareil (rien n'est envoyé). Pour le PDF : choisis « Enregistrer en PDF » dans la fenêtre d'impression.</p>
+
+<div class="win pro"><p class="sys" style="margin-bottom:8px">&gt; DANS LA DONDA⁺ SKOOL</p>
+<p><b>Ta sortie, on la prépare ensemble.</b> Dans l'étape DROP de ma méthode, on construit ton plan de sortie, ton calendrier de contenus et ton pitch, et on en parle chaque semaine en appel, avec des artistes au même stade que toi. Et la Skool, c'est gratuit.</p>
+<div class="acts"><a class="btn" href="https://www.skool.com/studio-virtuel-8936/about" target="_blank" rel="noopener">REJOINDRE LA SKOOL</a><a class="btn ghost" href="https://dondaco.github.io/dondaco/liens/">MES AUTRES OUTILS GRATUITS</a></div></div>
+<div id="print"></div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+// j = jours par rapport à la sortie (négatif = avant, 0 = jour J, positif = après)
+const SPLIT=['Mon outil Split Sheet gratuit','https://dondaco.github.io/dondaco/split/'];
+const SECS=[
+ {id:'pre',n:'1 · Pré-release',court:'Pré-release',intro:'Le gros du travail. Plus tu le fais tôt, plus le jour J est simple.',items:[
+  {k:'master',j:-42,t:'Le master final',c:'Mix et master validés, écoutés sur plusieurs systèmes (casque, voiture, téléphone). Exporte en WAV 44,1 kHz (16 ou 24 bits), jamais en MP3. Plus de retouche après ça.'},
+  {k:'jour',j:-42,t:'La date de sortie',c:'Un vendredi, c\'est le jour des nouveautés sur les plateformes. Et choisis une date où tu es dispo pour défendre ton son les deux semaines qui suivent.'},
+  {k:'pochette',j:-35,t:'La pochette',c:'3000 × 3000 px, sans logo de réseau social, sans adresse web, sans texte flou. Elle doit se lire en tout petit, sur un téléphone.'},
+  {k:'credits',j:-35,t:'Les crédits et les droits',c:'Qui a écrit, composé, produit, mixé. Mettez-vous d\'accord sur les pourcentages AVANT la sortie, par écrit. Si tu es inscrit à une société d\'auteurs (SACEM, SABAM, SUISA, SOCAN…), déclare l\'œuvre avec les mêmes parts.',lien:SPLIT},
+  {k:'distrib',j:-35,t:'Ton distributeur',c:'C\'est lui qui envoie ton son sur Spotify, Apple Music, Deezer… (DistroKid, TuneCore, CD Baby et d\'autres). Compare : prix par an ou par sortie, pourcentage gardé, options (Content ID, pré-save). Garde le même pour toutes tes sorties.'},
+  {k:'meta',j:-28,t:'Les métadonnées',c:'Titre écrit exactement pareil partout, nom d\'artiste identique à tes autres sorties, feat. dans le bon champ (pas dans le titre), genre, langue, mention explicite. Une faute ici, et ton son peut atterrir sur le profil d\'un homonyme.'},
+  {k:'isrc',j:-28,t:'L\'ISRC',c:'Le code unique de ton enregistrement : c\'est lui qui compte tes écoutes et tes revenus. Ton distributeur te le donne si tu n\'en as pas. Note-le. Une nouvelle version (remix, acoustique) = un nouveau code ; le même enregistrement ressorti = le même code.'},
+  {k:'envoi',j:-28,t:'L\'envoi au distributeur',c:'Au moins 4 semaines avant. La validation peut prendre du temps, et sans ça : pas de pitch Spotify ni de lien pré-save.'},
+  {k:'contentid',j:-21,t:'Content ID : oui ou non',c:'Content ID repère ton son dans les vidéos YouTube. Fais gaffe : si ton instru est une licence non exclusive, ne l\'active jamais, tu bloquerais les autres artistes qui ont la même instru. Et si tu l\'actives, mets ta propre chaîne en liste blanche.'},
+  {k:'pitch',j:-21,t:'Ton pitch Spotify for Artists',c:'Dès que ton son apparaît dans « À venir ». Au moins 7 jours avant la sortie, sinon tu rates la Release Radar de tes abonnés. Décris le genre, l\'ambiance, l\'histoire du morceau et ce que tu prévois pour le défendre. Un pitch ne garantit pas une playlist : c\'est une chance, pas une promesse.'},
+  {k:'presave',j:-21,t:'Le lien pré-save',c:'Tes fans ajoutent le morceau avant la sortie : le jour J, il arrive direct dans leur bibliothèque. Mais un pré-save sans contenu, sans histoire, ça sert à rien.'},
+  {k:'plancontenu',j:-21,t:'Ton plan de contenu',c:'Quoi poster, quel jour : avant, pendant et après la sortie. Tu ne décides pas tout au dernier moment.'},
+  {k:'teasers',j:-14,t:'Les teasers',c:'3 à 5 extraits qui donnent envie : le refrain, une ligne forte, les coulisses de la session. Chaque teaser renvoie au pré-save.'},
+  {k:'visuels',j:-14,t:'Les visuels',c:'Photos, canvas Spotify (une vidéo verticale de quelques secondes en boucle), stories prêtes à poster. Le même univers que la pochette.'},
+  {k:'proches',j:-14,t:'La liste de tes proches et de tes fans',c:'Les gens à prévenir en premier, un par un : ce sont eux qui lancent la machine.'},
+  {k:'medias',j:-10,t:'Les pages, médias et playlists',c:'Les petites pages et playlists indépendantes qui partagent ton style. Un message court et personnel. Et tu ne paies jamais pour des écoutes : ton son peut se faire retirer.'},
+  {k:'pitchok',j:-7,t:'Dernier jour pour le pitch',c:'Vérifie dans Spotify for Artists que ton pitch est bien parti. Après aujourd\'hui, c\'est trop tard pour la Release Radar.'},
+  {k:'storiesprep',j:-3,t:'Tes stories du jour J',c:'Prépare-les maintenant (annonce, coulisses, extrait) et le message à envoyer à tes proches. Le jour J, tu n\'as plus qu\'à poster.'}]},
+ {id:'jourj',n:'2 · Le jour de la release',court:'Jour J',intro:'Ton son est sorti. Aujourd\'hui, ton seul travail, c\'est de le défendre.',items:[
+  {k:'verif',j:0,t:'Vérifie partout',c:'Écoute ton son sur Spotify, Apple Music, Deezer, YouTube Music : bon titre, bonne pochette, bon profil d\'artiste. Un souci ? Écris tout de suite à ton distributeur.'},
+  {k:'bio',j:0,t:'Le lien en bio',c:'Un seul lien qui mène vers toutes les plateformes. Change-le dès le matin.'},
+  {k:'post',j:0,t:'Ton post principal',c:'Le réel ou le post qui annonce la sortie, avec le son dedans. C\'est celui que tu épingles en haut de ton profil.'},
+  {k:'stories',j:0,t:'Les stories toute la journée',c:'Pas une seule story le matin et puis plus rien. Matin, midi, soir : annonce, coulisses, réactions. Repartage chaque story où on t\'identifie.'},
+  {k:'messages',j:0,t:'Les messages à tes proches',c:'Un message perso à chaque personne, pas un message de groupe. « Mon son est sorti, ça me ferait trop plaisir que tu l\'écoutes » marche mieux qu\'un lien tout seul.'},
+  {k:'reponses',j:0,t:'Réponds à tout le monde',c:'Chaque commentaire, chaque message. Les gens qui te soutiennent le jour J, ce sont tes premiers vrais fans.'}]},
+ {id:'post',n:'3 · Post-release',court:'Post-release',intro:'La plupart des artistes s\'arrêtent au jour J. Ceux qui avancent continuent de défendre leur son des semaines après.',items:[
+  {k:'merci',j:1,t:'Remercie',c:'Une story ou un post pour remercier ceux qui ont partagé. Montre que tu as vu.'},
+  {k:'relance',j:3,t:'Relance les pages et les playlists',c:'Celles que tu as contactées avant la sortie, avec le lien du son sorti. Une seule relance, courte et polie.'},
+  {k:'sonreseaux',j:3,t:'Ton son sur Instagram et TikTok',c:'Vérifie qu\'il est dispo dans les musiques d\'Instagram et de TikTok (ça peut prendre quelques jours), puis utilise-le dans tes réels. Partage-le et invite tes fans à l\'utiliser.'},
+  {k:'chiffres7',j:7,t:'Tes chiffres à J+7',c:'Dans Spotify for Artists : écoutes, auditeurs, sauvegardes, ajouts en playlist, et d\'où viennent les écoutes. Note-les quelque part. Regarde aussi quel contenu a le mieux marché.'},
+  {k:'contenus14',j:14,t:'De nouveaux contenus',c:'Refais ce qui a marché : une autre version, les coulisses, une réaction, l\'histoire derrière une phrase. Ton son a encore besoin de toi.'},
+  {k:'chiffres28',j:28,t:'Tes chiffres à J+28',c:'Compare avec J+7 et avec ta sortie d\'avant. Le chiffre qui compte le plus : les sauvegardes, pas seulement les écoutes. Ne te compare pas aux autres, compare-toi à toi.'},
+  {k:'lecons',j:28,t:'3 leçons pour ta prochaine sortie',c:'Ce qui a marché, ce que tu changes, ce que tu prépares plus tôt. Puis cale ta prochaine date de sortie.'}]}
+];
+const ALL=SECS.flatMap(s=>s.items);
+// état : réglages à part, cases dans S.c (jamais le même nom qu'un réglage)
+let S={c:{}};try{S=Object.assign({c:{}},JSON.parse(localStorage.getItem('checklist-release')||'{}'));if(!S.c||typeof S.c!=='object')S.c={}}catch(e){}
+const save=()=>{try{localStorage.setItem('checklist-release',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=d=>d.toLocaleDateString('fr-BE',{weekday:'short',day:'numeric',month:'short'});
+const lab=j=>j===0?'Jour J':j<0?`J${j}`:`J+${j}`;
+const sortie=()=>S.date?new Date(S.date+'T12:00:00'):null;
+function dueOf(it){const s=sortie();if(!s)return null;const d=new Date(s);d.setDate(d.getDate()+it.j);return d}
+function render(){
+ const today=new Date();today.setHours(12,0,0,0);
+ const s=sortie(),days=s?Math.round((s-today)/864e5):null;
+ const cur=days===null?null:days>0?'pre':days===0?'jourj':'post';
+ $('list').innerHTML=SECS.map(sec=>`<section class="sec" id="${sec.id}"><div class="head"><h2>${sec.n}</h2><span class="sys">${sec.items.filter(i=>S.c[i.k]).length}/${sec.items.length}</span></div><p class="intro">${esc(sec.intro)}</p>${sec.items.map(it=>{
+  const d=dueOf(it),ok=!!S.c[it.k];let cls='',txt=lab(it.j);
+  if(d){const diff=Math.round((d-today)/864e5);txt=`${lab(it.j)} · ${fmt(d)}`;cls=ok?'ok':diff<0?'late':diff<=3?'soon':'';if(!ok&&diff<0)txt=`en retard · ${fmt(d)}`}
+  if(ok)txt='✓ fait';
+  return `<div class="it${ok?' done':''}"><input type="checkbox" data-k="${it.k}" ${ok?'checked':''} aria-label="${esc(it.t)}"><div><b>${esc(it.t)}</b><p>${esc(it.c)}${it.lien?` <a href="${it.lien[1]}" target="_blank" rel="noopener">${esc(it.lien[0])} →</a>`:''}</p></div><span class="due ${cls}">${txt}</span></div>`}).join('')}</section>`).join('');
+ $('phases').innerHTML=SECS.map(sec=>`<a class="ph${cur===sec.id?' now':''}" href="#${sec.id}"><span>${sec.court}</span><small>${sec.items.filter(i=>S.c[i.k]).length}/${sec.items.length}</small>${cur===sec.id?'<small>TU ES ICI</small>':''}</a>`).join('');
+ const n=ALL.filter(i=>S.c[i.k]).length,p=Math.round(n/ALL.length*100);
+ $('pt').textContent=`${n} / ${ALL.length} fait`;$('pp').textContent=p+' %';$('pb').style.width=p+'%';
+ let c='Mets ta date de sortie pour voir la date de chaque étape.';
+ if(s){c=days>42?`Sortie dans ${days} jours : parfait, t'as le temps de bien faire les choses.`:days>=28?`Sortie dans ${days} jours : t'es dans les temps.`:days>7?`Sortie dans ${days} jours : c'est court. Priorité à l'envoi au distributeur et au pitch Spotify, le reste suit.`:days>0?`Sortie dans ${days} jour${days>1?'s':''} : si ton pitch n'est pas parti, envoie-le maintenant. Prépare tes stories du jour J.`:days===0?'C\'est le jour J. Ton seul travail aujourd\'hui : défendre ton son.':days>=-28?`Ton son est sorti depuis ${-days} jour${days<-1?'s':''}. Continue de le défendre : c'est là que la plupart des artistes lâchent.`:'Ta sortie date de plus d\'un mois. Note tes leçons, et garde la liste pour ta prochaine sortie.'}
+ if(p===100)c='Tout est fait. Bravo. Note ce que tu as appris, et prépare la suivante.';
+ $('conseil').textContent=c;
+}
+$('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)S.c[k]=true;else delete S.c[k];save();render()});
+$('d').value=S.date||'';$('t').value=S.titre||'';
+$('d').addEventListener('change',()=>{S.date=$('d').value;save();render()});
+$('t').addEventListener('input',()=>{S.titre=$('t').value;save()});
+$('raz').onclick=()=>{if(confirm('Tout décocher ?')){S.c={};save();render()}};
+$('pdf').onclick=()=>{const s=sortie();$('print').innerHTML=`<h2 style="font:700 18pt Arial;margin:0 0 3mm">Checklist release${S.titre?' · '+esc(S.titre):''}</h2><p>${s?'Sortie : '+s.toLocaleDateString('fr-BE'):''}</p>`+SECS.map(sec=>`<h3>${sec.n}</h3><ul>${sec.items.map(it=>{const d=dueOf(it);return `<li>${S.c[it.k]?'☑':'☐'} <b>${esc(it.t)}</b> (${lab(it.j)}${d?', '+d.toLocaleDateString('fr-BE'):''}) : ${esc(it.c)}</li>`}).join('')}</ul>`).join('')+`<p style="font-size:9pt;color:#555">Outil gratuit DONDA⁺ Skool · dondaco.github.io/dondaco/release/</p>`;window.print()};
+render();
+}
+</script>
+</body></html>
