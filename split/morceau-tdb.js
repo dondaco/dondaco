@@ -39,7 +39,9 @@
     (C.apercu===false?'':
     '<p class="mtdb-hint">Le parcours en 4 étapes, dans la DONDA<sup>+</sup> Skool : touche une étape pour voir ce qu’on y fait.</p>'+
     '<div class="mtdb-trk" role="tablist" aria-label="Les 4 étapes"></div><div class="mtdb-stg" role="tabpanel"></div>'+
-    '<a class="mtdb-cta" href="'+esc(window.SKOOL_JOIN||'https://www.skool.com/studio-virtuel-8936/about')+'" target="_blank" rel="noopener"><span>Rejoindre la DONDA<sup>+</sup> Skool</span></a>');
+    '')+
+    /* Donda 21/12 : le bas des outils mène à la page d'accueil (inscription au live), plus à la page À propos */
+    (C.apercu===false&&C.avant!=='#labcta'?'':'<a class="mtdb-cta" href="https://dondaco.github.io/dondaco/acces/" target="_blank" rel="noopener"><span>Recevoir ton invitation gratuite</span></a>');
   var av=q(C.avant),b=q(C.bas);
   if(av)av.parentNode.insertBefore(bas,av);else if(b)b.appendChild(bas);else D.body.appendChild(bas);
 
