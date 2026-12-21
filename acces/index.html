@@ -422,6 +422,7 @@ header button{flex-shrink:0}
 /* logo du haut (Donda 18/12 : le + se fond dans le fond, DONDA noir tout droit ne colle pas) */
 .logo{font-weight:300;letter-spacing:.22em;font-size:17px;color:rgba(58,26,6,.82);text-shadow:0 1px 0 rgba(255,240,215,.55)}
 .logo span.p{font-weight:600;font-size:.8em;margin:-3px 0 0 1px;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fffaf0;text-shadow:0 0 6px rgba(255,140,40,.95),0 1px 1px rgba(120,40,0,.6)}
+#voice[hidden]{display:none!important}
 </style>
 
 <div class="bgimg"></div><div class="blob"></div><div class="grain"></div>
@@ -592,7 +593,7 @@ header button{flex-shrink:0}
     <div class="segs" id="segs"><i></i><i></i><i></i><i></i><i></i></div>
     <button class="go" id="next" disabled>Continuer <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
-  <div class="voice lg" id="voice" title="Écouter"><img src="avatar.jpg" alt="Donda"><div class="wave" id="wave"></div></div>
+  <div class="voice lg" id="voice" title="Écouter" hidden><img src="avatar.jpg" alt="Donda"><div class="wave" id="wave"></div></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -645,7 +646,9 @@ var bars=[].slice.call(wave.children),talking=false;
 var au=new Audio();au.preload="auto";var auStep=0;
 au.onplaying=function(){talking=true;$("#voice").classList.add("talk")};
 au.onended=au.onpause=au.onerror=function(){talking=false;$("#voice").classList.remove("talk")};
-function sayStep(n){if(!sound)return;try{au.pause();au.src="voix/voix-"+n+".mp3";au.currentTime=0;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
+/* voix IA coupées (Donda 21/12). Quand SES 7 vraies prises sont dans voix/ : VOIX=true et retirer "hidden" de #voice */
+var VOIX=false;
+function sayStep(n){if(!VOIX||!sound)return;try{au.pause();au.src="voix/voix-"+n+".mp3";au.currentTime=0;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
 function say(){sayStep(step<=6?step:7)}
 var started=false;
 function kick(){if(started)return;started=true;say()}
