@@ -423,6 +423,7 @@ header button{flex-shrink:0}
 .logo{font-weight:300;letter-spacing:.22em;font-size:17px;color:rgba(58,26,6,.82);text-shadow:0 1px 0 rgba(255,240,215,.55)}
 .logo span.p{font-weight:600;font-size:.8em;margin:-3px 0 0 1px;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fffaf0;text-shadow:0 0 6px rgba(255,140,40,.95),0 1px 1px rgba(120,40,0,.6)}
 #voice[hidden]{display:none!important}
+.panel .invnote{font-size:13px;line-height:1.45;color:var(--dim);text-align:center;margin:12px 0 0}
 </style>
 
 <div class="bgimg"></div><div class="blob"></div><div class="grain"></div>
@@ -573,6 +574,7 @@ header button{flex-shrink:0}
         <div id="friends"></div>
         <p class="invmsg" id="invmsg" role="status" hidden></p>
         <div class="link" id="lnk">dondaco.github.io/dondaco/acces/?ami=DONDA38</div>
+        <p class="invnote">Ton lien est aussi dans ton mail de confirmation. Tu peux fermer cette page et y revenir quand tu veux.</p>
       </div>
       <div class="panel lg outils">
         <h3>En attendant le 2 février.</h3>
@@ -580,7 +582,7 @@ header button{flex-shrink:0}
         <div class="olist" id="olist"></div>
         <a class="skbtn" href="https://www.skool.com/studio-virtuel-8936/about" target="_blank" rel="noopener">Rejoindre la DONDA⁺ Skool gratuite →</a>
       </div>
-      <button class="restart" id="again" hidden>Recommencer</button>
+      <button class="restart" id="again" hidden>Ce n'est pas toi ? Recommencer</button>
     </div>
 
     
@@ -593,7 +595,7 @@ header button{flex-shrink:0}
     <div class="segs" id="segs"><i></i><i></i><i></i><i></i><i></i></div>
     <button class="go" id="next" disabled>Continuer <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
-  <div class="voice lg" id="voice" title="Écouter" hidden><img src="avatar.jpg" alt="Donda"><div class="wave" id="wave"></div></div>
+  <div class="voice lg" id="voice" title="Écouter"><img src="avatar.jpg" alt="Donda"><div class="wave" id="wave"></div></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -646,8 +648,8 @@ var bars=[].slice.call(wave.children),talking=false;
 var au=new Audio();au.preload="auto";var auStep=0;
 au.onplaying=function(){talking=true;$("#voice").classList.add("talk")};
 au.onended=au.onpause=au.onerror=function(){talking=false;$("#voice").classList.remove("talk")};
-/* voix IA coupées (Donda 21/12). Quand SES 7 vraies prises sont dans voix/ : VOIX=true et retirer "hidden" de #voice */
-var VOIX=false;
+/* voix/ = les vraies prises de Donda (21/12). Jamais de voix IA ici. */
+var VOIX=true;
 function sayStep(n){if(!VOIX||!sound)return;try{au.pause();au.src="voix/voix-"+n+".mp3";au.currentTime=0;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
 function say(){sayStep(step<=6?step:7)}
 var started=false;
@@ -710,6 +712,10 @@ function show(){var hh=$("#title");if(vu){setTimeout(cale,60);setTimeout(cale,48
  var f=document.querySelector(".step.on input");if(f&&matchMedia("(pointer:fine)").matches)setTimeout(function(){f.focus()},400);
 }
 /* serveur Cloudflare (vrai code par mail) : actif seulement sur la page GitHub ; ailleurs = maquette */
+/* invitations (Donda 21/12) : code du parrain (?ami=) gardé jusqu'à l'inscription ; l'inscrit est reconnu quand il revient (jeton sur son téléphone, ou bouton du mail #moi=) */
+var CODE="",AMIS=0,LE="",RETOUR=false;
+function mem(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return ""}
+var AMI=(function(){var m=location.search.match(/[?&]ami=([A-Za-z0-9]{2,14})/);if(m){mem("donda_ami",m[1].toUpperCase());return m[1].toUpperCase()}return mem("donda_ami")})();
 var TOK="";var API="https://donda-liste.dacruzr2011.workers.dev";var LIVE=!!API&&/github\.io$/.test(location.hostname);var busy=0;
 function err(t){var e=$("#apierr");if(!e){e=document.createElement("p");e.id="apierr";e.className="sub";e.style.color="#c2410c";e.style.marginTop="6px";var st=document.querySelector(".step.on");st&&st.appendChild(e)}else{var st2=document.querySelector(".step.on");st2&&st2.appendChild(e)}e.textContent=t||"";e.hidden=!t}
 function call(path,body){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
@@ -717,7 +723,7 @@ var MSG={email:"Cette adresse ne semble pas valide.",trop:"Trop d'essais. Réess
 function go(){if(!ok()||busy)return;err("");if(step===1){first=$("#first").value.trim();last=$("#last").value.trim()}
  if(LIVE&&step===5){busy=1;$("#next").disabled=true;call("/send",{email:$("#mail").value.trim(),first:first}).then(function(j){busy=0;if(j.ok){step++;show()}else{err(MSG[j.error]||MSG.serveur);check()}}).catch(function(){busy=0;err(MSG.serveur);check()});return}
  if(LIVE&&step===6){busy=1;$("#next").disabled=true;var roles=[].map.call(document.querySelectorAll("#roles [aria-pressed=true]"),function(b){return b.textContent});
-  call("/verify",{email:$("#mail").value.trim(),code:cins.map(function(x){return x.value}).join(""),first:first,last:last,roles:roles,etape:etape,preuve:$("#preuve").value.trim(),insta:$("#insta").value.trim(),frein:(function(p){if(!p)return"";return p.dataset.autre?"Autre : "+$("#autre").value.trim():p.textContent})(document.querySelector("#block [aria-pressed=true]"))}).then(function(j){busy=0;if(j.ok){if(j.place)N=j.place-1;TOK=j.t||"";finish()}else{err((MSG[j.error]||MSG.serveur)+(j.reste?" Encore "+j.reste+" essai"+(j.reste>1?"s":"")+".":""));cins.forEach(function(x){x.value=""});cins[0].focus();check()}}).catch(function(){busy=0;err(MSG.serveur);check()});return}
+  call("/verify",{ami:AMI,email:$("#mail").value.trim(),code:cins.map(function(x){return x.value}).join(""),first:first,last:last,roles:roles,etape:etape,preuve:$("#preuve").value.trim(),insta:$("#insta").value.trim(),frein:(function(p){if(!p)return"";return p.dataset.autre?"Autre : "+$("#autre").value.trim():p.textContent})(document.querySelector("#block [aria-pressed=true]"))}).then(function(j){busy=0;if(j.ok){if(j.place)N=j.place-1;TOK=j.t||"";CODE=j.code||"";AMIS=j.amis||0;if(TOK)mem("donda_moi",TOK);finish()}else{err((MSG[j.error]||MSG.serveur)+(j.reste?" Encore "+j.reste+" essai"+(j.reste>1?"s":"")+".":""));cins.forEach(function(x){x.value=""});cins[0].focus();check()}}).catch(function(){busy=0;err(MSG.serveur);check()});return}
  if(step<6){step++;show()}else finish()}
 $("#next").onclick=go;$("#next2").onclick=go;$("#prev").onclick=function(){if(step>1){step--;show()}};
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="first"){e.preventDefault();$("#last").focus();return}if(e.key==="Enter"&&step<=5&&!$("#fin").classList.contains("on")){e.preventDefault();go()}});
@@ -734,19 +740,20 @@ function outils(){var l=$("#olist");if(!l)return;l.textContent="";OUTILS.slice()
 function finish(){outils();
  N+=1;$("#form").style.display="none";var aw=document.querySelector(".appwrap");if(aw)aw.style.display="none";$("#dock .bar").style.display="none";$("#fin").classList.add("on");setTimeout(function(){window.scrollTo({top:0,behavior:"smooth"})},60);
  var name=(first+" "+last).trim()||"Toi";$("#pname").textContent=name;$("#pplace").textContent="#"+N;
- var d=new Date();$("#psince").textContent="Sur la liste depuis le "+d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
+ var d=LE?new Date(LE+"T12:00:00"):new Date();$("#psince").textContent="Sur la liste depuis le "+d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
  var big=N>=SEUIL;$("#placebox").style.display=big?"":"none";$("#finh").innerHTML="Bienvenue, "+esc(first||"")+"."+(big?"<br><span>#"+N+" sur la liste.</span>":"<br><span>Ta place est réservée.</span>");setTimeout(function(){tick(880,.15,.05);setTimeout(function(){tick(1320,.25,.04)},120)},600);
- $("#lnk").textContent="dondaco.github.io/dondaco/acces/?ami="+(first||"AMI").toUpperCase().replace(/[^A-Z]/g,"").slice(0,6)+N;
+ $("#lnk").textContent="dondaco.github.io/dondaco/acces/?ami="+(CODE||(first||"AMI").toUpperCase().replace(/[^A-Z]/g,"").slice(0,6)+N);
+ $("#nfr").textContent=AMIS;$("#nfr").nextElementSibling.textContent=(AMIS>1?"inscrits":"inscrit")+" sur 3";document.querySelectorAll(".pbar i").forEach(function(x,k){x.className=k<AMIS?"on":""});$("#again").hidden=!LIVE;
  var ix=ORDRE.indexOf(etape);document.querySelectorAll("#depart i").forEach(function(x,k){x.className=k===ix?"on":k<ix?"done":""});$("#dlead").innerHTML=(ETAPES[etape]||ETAPES.REC).lead;setTimeout(function(){var bf=document.querySelector(".back-f");if(bf){var h=0;[].forEach.call(bf.children,function(c){if(getComputedStyle(c).position!=="absolute")h=Math.max(h,c.offsetTop+c.offsetHeight)});$("#pass").style.height=Math.max(270,h+26)+"px"}},50);
- var fr=$("#friends");fr.innerHTML="";for(var k=1;k<=3;k++){var r=document.createElement("div");r.className="friend";r.innerHTML='<span class="plus">+</span><div>Invitation '+k+'<em>Disponible</em></div><button class="inv">OFFRIR</button>';fr.appendChild(r)}
- fr.querySelectorAll(".inv").forEach(function(b,i){b.onclick=function(){b.classList.add("sent");b.textContent="RECOPIER";b.previousElementSibling.querySelector("em").textContent="Offerte · en attente";inviter(i+1)}});
- window.scrollTo({top:0,behavior:"smooth"});sayStep(7);
+ var fr=$("#friends");fr.innerHTML="";for(var k=1;k<=3;k++){var r=document.createElement("div");r.className="friend";r.innerHTML=k<=AMIS?'<span class="plus">✓</span><div>Invitation '+k+'<em>Ton ami est inscrit</em></div>':'<span class="plus">+</span><div>Invitation '+k+'<em>Disponible</em></div><button class="inv">OFFRIR</button>';fr.appendChild(r)}
+ fr.querySelectorAll(".inv").forEach(function(b,i){b.onclick=function(){b.classList.add("sent");b.textContent="RECOPIER";b.previousElementSibling.querySelector("em").textContent="Offerte · en attente";inviter(AMIS+i+1)}});
+ window.scrollTo({top:0,behavior:"smooth"});step=7;if(!RETOUR)sayStep(7);
 }
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 (function(){var T="Présentation en direct · DONDA+ Skool",D="Présentation gratuite en ligne, en groupe, avec Donda : tout ce qui arrive dans la DONDA+ Skool, ton tableau de bord, et comment on avance ensemble. Le lien arrive par mail.",A="20270202T190000Z",B="20270202T203000Z";
  $("#calg").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(T)+"&dates="+A+"/"+B+"&details="+encodeURIComponent(D);
  function noter(btn){btn.classList.add("fait");var m=$("#calmsg");m.innerHTML="<b>✓ C'est noté.</b> Le lien de la présentation arrive par mail avant le 2 février.";m.hidden=false;
-  if(LIVE&&TOK){fetch(API+"/appel?v=agenda&e="+encodeURIComponent($("#mail").value.trim())+"&t="+TOK).catch(function(){})}}
+  if(LIVE&&TOK){fetch(API+"/appel?v=agenda&t="+TOK).catch(function(){})}}
  $("#calg").addEventListener("click",function(){noter(this)});
  $("#cali").onclick=function(){var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DONDA+//Appel//FR","BEGIN:VEVENT","UID:appel-20270202@donda","DTSTAMP:20261220T000000Z","DTSTART:"+A,"DTEND:"+B,"SUMMARY:"+T,"DESCRIPTION:"+D.replace(/,/g,"\\,"),"BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:"+T,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="appel-donda-2-fevrier.ics";document.body.appendChild(a);a.click();a.remove();noter(this)};
@@ -761,7 +768,12 @@ function inviter(n){var l="https://"+$("#lnk").textContent,t="Je t'invite au liv
  function ok(){m.innerHTML="<b>✓ Lien copié.</b> Envoie-le à la personne que tu invites (DM, WhatsApp, SMS).";m.hidden=false}
  function ko(){var x=document.createElement("textarea");x.value=t;x.setAttribute("readonly","");x.style.position="fixed";x.style.opacity="0";document.body.appendChild(x);x.select();var r=false;try{r=document.execCommand("copy")}catch(e){}x.remove();if(r)return ok();m.innerHTML="<b>Ton lien d'invitation "+n+" :</b> <span class=\"sel\">"+l+"</span> Envoie-le à la personne que tu invites.";m.hidden=false}
  try{navigator.clipboard.writeText(t).then(ok,ko)}catch(e){ko()}}
-$("#again").onclick=function(){location.reload()};
+$("#again").onclick=function(){mem("donda_moi",null);location.href=location.pathname};
+/* retour sur la page : on rouvre directement son invitation */
+function revenir(){var m=location.hash.match(/moi=([0-9a-f]{32})/),t=m?m[1]:mem("donda_moi");if(!LIVE||!t)return;
+ if(m)try{history.replaceState(null,"",location.pathname)}catch(e){}
+ call("/moi",{t:t}).then(function(j){if(!j.ok){if(j._s===404)mem("donda_moi",null);return}if(step>1||$("#fin").classList.contains("on"))return;
+  TOK=t;mem("donda_moi",t);first=j.first||"";last=j.last||"";etape=j.etape||etape;CODE=j.code;AMIS=j.amis||0;LE=j.le||"";N=(j.place||1)-1;RETOUR=true;started=true;finish()}).catch(function(){})}
 
 document.addEventListener("pointermove",function(e){var t=e.target.closest&&e.target.closest(".lg");if(t){var r=t.getBoundingClientRect();t.style.setProperty("--mx",(e.clientX-r.left)+"px");t.style.setProperty("--my",(e.clientY-r.top)+"px")}});
 var tilt=$("#tilt");
@@ -772,6 +784,6 @@ function tick(f,d,v){if(!sound||!AC)return;try{ac=ac||new AC();var o=ac.createOs
 document.addEventListener("click",function(e){if(e.target.closest("button"))tick(e.target.closest(".go")?660:520,.07,.05)});
 document.addEventListener("input",function(e){if(e.target.tagName==="INPUT"){tick(1100+Math.random()*200,.025,.02);if(e.target.parentNode.id==="code"&&e.target.value)e.target.classList.add("fill")}});
 
-show();
+show();revenir();
 })();
 </script>
