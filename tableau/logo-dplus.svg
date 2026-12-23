@@ -1,0 +1,10 @@
+<!-- Logo D+ officiel, validé par Donda le 23/12/2026. Ne pas redessiner. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1000" height="1000" aria-hidden="true"><defs>
+<linearGradient id="mA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#fea712"/><stop offset="1" stop-color="#e76219"/></linearGradient>
+<linearGradient id="mB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a3a" stop-opacity=".92"/><stop offset=".6" stop-color="#e76219" stop-opacity=".88"/><stop offset="1" stop-color="#9e1510"/></linearGradient>
+<linearGradient id="mE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
+<linearGradient id="mS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<path class="sl1" d="M12 14 H40 L28 86 H12Z" fill="url(#mA)" stroke="url(#mE)" vector-effect="non-scaling-stroke"/>
+<path class="sl2" d="M46 14 C72 16 86 30 86 50 C86 70 72 84 46 86 H34Z" fill="url(#mB)" stroke="url(#mE)" vector-effect="non-scaling-stroke"/>
+<path class="ray" d="M47.67 4 L32.33 96" stroke="url(#mS)" stroke-width="2.2"/>
+<path class="pl" d="M77 2 h7 v7 h7 v7 h-7 v7 h-7 v-7 h-7 v-7 h7Z" fill="url(#mA)" stroke="url(#mE)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
