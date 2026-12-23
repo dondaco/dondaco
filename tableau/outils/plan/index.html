@@ -98,7 +98,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .premium .pm-libre{margin:14px 0 12px;font-size:14px;line-height:1.5;color:var(--os)}
 #print{display:none}
 @media print{body{background:#fff;color:#000}.w>*:not(#print){display:none!important}#print{display:block;font:11pt/1.45 Arial,sans-serif;color:#000}#print h3{margin:5mm 0 2mm;font-size:12pt}#print li{margin:1mm 0}@page{size:A4;margin:14mm}}
-</style><style id="in-tdb">.w>.sys:first-child,.w>h1,.w>.lead{display:none!important}.premium{display:none!important}html.sombre{color-scheme:dark;--bg:#0b0603;--pan:#16120d;--win:#1e1812;--os:#f4ede2;--gris:#b3a491;--ambre:#e8a33d;--ambre-t:#e8a33d;--dore:#f5c400;--filet:rgba(207,158,83,.22);--vert:#8fce7a;--rouge:#e0603f;--encre:#1a0d06}html.sombre body{background:var(--bg)}html.sombre .t-A{--c:#e8a33d}html.sombre .t-L{--c:#e58ab2}html.sombre .t-E{--c:#7db4ea}html.sombre .t-C{--c:#8fce7a}</style></head><body><div class="w">
+</style><style id="in-tdb">.w>.sys:first-child,.w>h1,.w>.lead{display:none!important}.premium,#mtdb-plus{display:none!important}html.verre-da.verre-da:not(.sombre):not(.verre-sombre) :is(.vd-carte.vd-carte,.verre.verre,details.opt){background:linear-gradient(170deg,rgba(255,253,248,.88),rgba(255,243,228,.78))!important}html.verre-da:not(.sombre) details.opt{border:1px solid rgba(255,255,255,.7)!important;border-radius:20px!important;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(120,40,0,.14)}html.verre-da:not(.sombre) :is(.vd-carte,.verre) a:not(.btn):not(.vd-pill):not(.vd-go){color:#9c3a06!important}.card h2::before{content:none!important}html.verre-da.sombre .vd-halo::after{background:linear-gradient(180deg,rgba(28,12,4,.86),rgba(24,9,3,.72) 55%,rgba(18,7,3,.6))!important}html.verre-da.sombre .vd-blob{display:none}html.verre-da.sombre .vd-carte.vd-carte{background:rgba(66,34,15,.62)!important}html.sombre ::placeholder{color:rgba(248,232,212,.55)!important}html.sombre body{background:#160a04!important}html.verre-da.sombre :is(.vd-libre,.vd-titre,.vd-h1){color:#f8ecdc!important}html.verre-da.sombre .vd-titre :is(span,i,em,b,strong){color:rgba(248,232,212,.74)!important}html.verre-da.sombre :is(.vd-dim,.vd-mono){color:rgba(248,232,212,.8)!important}html.verre-da.sombre .commit{background:rgba(40,20,8,.8)!important}html.verre-da.sombre details.opt{background:rgba(52,24,9,.6)!important;border:1px solid rgba(255,230,200,.2)!important;border-radius:20px!important}html.verre-da:not(.sombre) .vd-libre:not(.vd-sur-rouge){color:#2a1c10!important}html.sombre:root{color-scheme:dark;--bg:#0b0603;--pan:#16120d;--win:#1e1812;--os:#f8ecdc;--gris:#cdbba4;--ambre:#ffb454;--ambre-t:#ffb454;--dore:#f5c400;--filet:rgba(255,226,196,.2);--vert:#a5dc8c;--rouge:#ff9478;--encre:#1a0d06}html.sombre .t-A{--c:#e8a33d}html.sombre .t-L{--c:#e58ab2}html.sombre .t-E{--c:#7db4ea}html.sombre .t-C{--c:#8fce7a}</style></head><body><div class="w">
 <p class="sys">&gt; DONDA⁺ SKOOL · OUTIL GRATUIT</p>
 <h1>Ton planning <i>de posts.</i></h1>
 <p class="lead">J'ai créé cet outil pour ceux que j'accompagne : artistes, beatmakers et ingés son. Tu réponds à 5 questions, et tu sais quoi poster : tes prochains posts d'<b>attraction</b>, de <b>fidélisation</b>, d'<b>expertise</b> et de <b>conversion</b>, dans le bon ordre, à ton rythme, avec une idée pour chacun.</p>
@@ -281,7 +281,7 @@ function etape(){ // les réponses donnent l'étape
 function questions(){
  const P=PROFILS[S.profil]||PROFILS.artiste;
  return[
-  {k:'profil',t:'Tu fais quoi dans la musique ?',h:'Les idées de posts changent selon ce que tu fais.',r:Object.keys(PROFILS).map(k=>({v:k,l:PROFILS[k].nom,s:PROFILS[k].sous}))},
+  {k:'profil',t:'Tu fais quoi dans la musique ?',h:'Les idées de posts changent selon ce que tu fais.',r:Object.keys(PROFILS).map(k=>({v:k,l:PROFILS[k].nom,s:PROFILS[k].sous}))},
   {k:'sorti',t:P.q2[0],h:P.q2[1],r:[{v:true,l:'Oui, au moins un'},{v:false,l:'Pas encore'}]},
   {k:'poste',t:P.q3[0],h:P.q3[1],r:[{v:true,l:'Oui, chaque semaine'},{v:false,l:'Pas encore, ou pas souvent'}]},
   {k:'prepare',t:P.q4[0],h:P.q4[1],r:[{v:true,l:'Oui'},{v:false,l:'Non, pas pour l\'instant'}]},
@@ -351,5 +351,20 @@ $('pdf').onclick=()=>{const P=PROFILS[S.profil],st=MIX[S.step];$('print').innerH
  if(GARDE){const p=document.querySelector('.pm-libre');if(p)p.innerHTML='<b>Tu es connecté :</b> ton planning se garde dans ton tableau de bord.'}}
 }
 </script>
+<!-- verre:debut · Verre liquide, DA de la liste d’attente (Donda, 18/12). Fichiers publiés à côté : verre.css, verre.js, fonds/*.jpg -->
+<style id="verre-page">
+.w{padding-top:22px}
+.w.verre .tdb{margin:-6px -4px 18px}
+.premium{border-style:solid}
+html.verre-da :is(.btn:not(.ghost)){background:#2a1c10!important;color:#fbf6ee!important;border:0!important;border-radius:18px!important;text-shadow:none!important;font-family:Inter,system-ui,sans-serif!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 6px 20px rgba(42,28,16,.25)!important}
+html.verre-da :is(.btn:not(.ghost)):not(:disabled):hover{background:#4a2e14!important}
+html.verre-da.sombre :is(.btn:not(.ghost)){background:#f6ecdf!important;color:#1a0d06!important}
+@media print{html.verre-on,html.verre-on body{background:#fff!important}
+  .verre{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+  .verre::before,.verre::after{display:none!important}}
+</style>
+<link rel="stylesheet" href="../../verre.css?v=5c0c81cb">
+<script>window.VERRE={"cartes": ".win,.it,.rep", "boutons": ".btn:not(.ghost)", "boutons2": ".btn.ghost,.alt,.back", "vivant": ".rep,.btn,.alt,.back", "da": true};{window.VERRE.fonds='../../fonds/';window.VERRE.cascade=false;var s=document.createElement('script');s.src='../../verre.js?v=bf6af57d';document.body.appendChild(s)}</script>
 
+<!-- verre:fin -->
 </body></html>

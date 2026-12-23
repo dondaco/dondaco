@@ -29,7 +29,7 @@ input:focus,select:focus{outline:2px solid var(--ambre);border-color:transparent
 @media print{body{background:#fff;color:#000}.w>*:not(#print){display:none!important}#print{display:block;font:12pt/1.4 Arial,sans-serif;color:#000}
 #print h2{font:700 20pt Arial;margin:0 0 4mm}#print table{width:100%;border-collapse:collapse;margin:4mm 0}#print td,#print th{border:1px solid #999;padding:2mm;text-align:left;font-size:10pt}
 #print .sig{height:14mm}@page{size:A4;margin:14mm}}
-</style><style id="in-tdb">.w>.sys:first-child,.w>h1,.w>.lead{display:none!important}.pro{display:none!important}</style></head><body><div class="w">
+</style><style id="in-tdb">.w>.sys:first-child,.w>h1,.w>.lead{display:none!important}.pro{display:none!important}html.verre-da.verre-da:not(.sombre):not(.verre-sombre) :is(.vd-carte.vd-carte,.verre.verre,details.opt){background:linear-gradient(170deg,rgba(255,253,248,.88),rgba(255,243,228,.78))!important}html.verre-da:not(.sombre) details.opt{border:1px solid rgba(255,255,255,.7)!important;border-radius:20px!important;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(120,40,0,.14)}html.verre-da:not(.sombre) :is(.vd-carte,.verre) a:not(.btn):not(.vd-pill):not(.vd-go){color:#9c3a06!important}.card h2::before{content:none!important}html.verre-da.sombre .vd-halo::after{background:linear-gradient(180deg,rgba(28,12,4,.86),rgba(24,9,3,.72) 55%,rgba(18,7,3,.6))!important}html.verre-da.sombre .vd-blob{display:none}html.verre-da.sombre .vd-carte.vd-carte{background:rgba(66,34,15,.62)!important}html.sombre ::placeholder{color:rgba(248,232,212,.55)!important}html.sombre body{background:#160a04!important}html.verre-da.sombre :is(.vd-libre,.vd-titre,.vd-h1){color:#f8ecdc!important}html.verre-da.sombre .vd-titre :is(span,i,em,b,strong){color:rgba(248,232,212,.74)!important}html.verre-da.sombre :is(.vd-dim,.vd-mono){color:rgba(248,232,212,.8)!important}html.verre-da.sombre .commit{background:rgba(40,20,8,.8)!important}html.verre-da.sombre details.opt{background:rgba(52,24,9,.6)!important;border:1px solid rgba(255,230,200,.2)!important;border-radius:20px!important}html.verre-da:not(.sombre) .vd-libre:not(.vd-sur-rouge){color:#2a1c10!important}html.sombre:root{color-scheme:dark;--bg:#0b0603;--pan:#16120d;--win:#1e1812;--os:#f8ecdc;--gris:#cdbba4;--ambre:#ffb454;--ambre-t:#ffb454;--dore:#f5c400;--filet:rgba(255,226,196,.2);--vert:#a5dc8c;--rouge:#ff9478;--encre:#1a0d06}html.sombre .t-A{--c:#e8a33d}html.sombre .t-L{--c:#e58ab2}html.sombre .t-E{--c:#7db4ea}html.sombre .t-C{--c:#8fce7a}</style></head><body><div class="w">
 <div class="sys">&gt; DONDA⁺ SKOOL · OUTIL GRATUIT</div>
 <h1>Ta split sheet, <i>en 5 minutes.</i></h1>
 <p class="lead">Une page, signée par tout le monde, qui dit qui a fait quoi sur le morceau et qui touche quelle part. Remplis, vérifie que ça fait 100 %, télécharge le PDF, faites signer.</p>
@@ -100,5 +100,18 @@ html:root:not(.sombre){--bg:#fcf8f5;--pan:#faf5f1;--ambre:#aa690e;--dore:#b96f23
 :where(html:not(.sombre)) .btn{color:#fcf6f2}
 :where(html:not(.sombre)) .ok{color:#59af3d}
 </style>
+<!-- verre:debut · Verre liquide, DA de la liste d’attente (Donda, 18/12). Fichiers publiés à côté : verre.css, verre.js, fonds/*.jpg -->
+<style id="verre-page">
+.w{padding-top:22px}
+html.verre-da :is(.btn:not(.ghost)){background:#2a1c10!important;color:#fbf6ee!important;border:0!important;border-radius:18px!important;text-shadow:none!important;font-family:Inter,system-ui,sans-serif!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 6px 20px rgba(42,28,16,.25)!important}
+html.verre-da :is(.btn:not(.ghost)):not(:disabled):hover{background:#4a2e14!important}
+html.verre-da.sombre :is(.btn:not(.ghost)){background:#f6ecdf!important;color:#1a0d06!important}
+@media print{html.verre-on,html.verre-on body{background:#fff!important}
+  .verre{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+  .verre::before,.verre::after{display:none!important}}
+</style>
+<link rel="stylesheet" href="../../verre.css?v=5c0c81cb">
+<script>window.VERRE={"cartes": ".win", "boutons": ".btn:not(.ghost)", "boutons2": ".btn.ghost", "vivant": ".btn", "da": true};{window.VERRE.fonds='../../fonds/';window.VERRE.cascade=false;var s=document.createElement('script');s.src='../../verre.js?v=bf6af57d';document.body.appendChild(s)}</script>
 
+<!-- verre:fin -->
 </body></html>
