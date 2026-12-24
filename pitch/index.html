@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style>
+<title>Pitche une marque</title>
+<meta name="description" content="Outil gratuit de Donda : 6 étapes pour proposer un partenariat à une marque quand tu fais de la musique. Ton kit, ton prix et ton message, prêts à envoyer."><link rel="icon" href="data:,">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#f5efe4;--card:#fffaf1;--fg:#2a1c10;--mute:#7a6550;--amb:#b8690f;--amb2:#e76219;--line:rgba(140,90,30,.18);--ok:#3f7d3a;--warn:#a8401a;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px}
+.wrap{max-width:760px;margin:0 auto}
+.bar{font:500 10.5px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar b{color:var(--amb);font-weight:500}
+h1{font:400 clamp(34px,8vw,52px)/1 Anton,Impact,sans-serif;letter-spacing:.01em;margin:14px 0 6px;text-wrap:balance}
+h1 .or{color:var(--amb)}
+.lead{color:var(--mute);margin:0 0 22px;max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+h2{font:400 22px/1.1 Anton,Impact,sans-serif;margin:0 0 4px;letter-spacing:.02em}
+.sub{color:var(--mute);font-size:13.5px;margin:0 0 14px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mute);min-width:0}
+input[type=number],input[type=date],input[type=text]{font:inherit;font-size:15px;color:var(--fg);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-width:0}
+input:focus{outline:2px solid rgba(184,105,15,.35);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.steps{display:flex;align-items:center;gap:8px}
+.steps button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;font:600 18px Inter;color:var(--fg);cursor:pointer}
+.steps output{font:400 26px Anton,Impact;min-width:28px;text-align:center}
+.tl{display:flex;gap:6px;margin-top:14px;overflow-x:auto;padding-bottom:4px}
+.tl div{flex:1 0 96px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px}
+.tl div b{display:block;font:400 15px Anton,Impact;letter-spacing:.02em}
+.tl div.ep{border-color:var(--amb);background:#fff6e6}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:middle}
+td.l{font-size:14px}
+td.l small{display:block;color:var(--mute);font-size:11.5px}
+td.v{width:118px}
+td.m{width:128px}
+td.t{width:84px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:9px;padding:7px 6px;background:#fff;color:var(--fg);width:100%}
+.del{border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px;padding:0 4px}
+.btn{font:600 14px Inter;border-radius:11px;padding:10px 14px;border:1px solid var(--line);background:#fff;color:var(--fg);cursor:pointer}
+.btn.main{background:var(--amb);border-color:var(--amb);color:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.big div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.big small{display:block;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em}
+.big b{font:400 28px/1.1 Anton,Impact;font-variant-numeric:tabular-nums}
+.gap{margin-top:12px;border-radius:12px;padding:14px;font-size:15px}
+.gap.need{background:#fdeee4;border:1px solid rgba(168,64,26,.25)}
+.gap.done{background:#ecf5e8;border:1px solid rgba(63,125,58,.25)}
+.gap b{font:400 22px Anton,Impact}
+.flow td{font-size:13.5px}
+.note{color:var(--mute);font-size:12.5px;margin-top:10px}
+@media (max-width:560px){.row,.big{grid-template-columns:1fr}td.m{width:110px}select{font-size:12px;padding:7px 3px}td.v{width:92px}td.t{width:70px}.tbl{overflow-x:auto}}
+
+.et{padding:0;overflow:hidden}
+.et>button.h{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:16px 18px;cursor:pointer}
+.et>button.h:focus-visible{outline:2px solid var(--amb);outline-offset:-4px;border-radius:16px}
+.et .n{font:500 12px "IBM Plex Mono",monospace;color:var(--mute)}
+.et .h b{font:500 18px/1.2 Inter,sans-serif;display:block}.et .h small{color:var(--mute);font-size:13px;display:block;margin-top:2px}
+.et .ok{font:500 11px "IBM Plex Mono",monospace;color:var(--mute);white-space:nowrap}.et.fait .ok{color:var(--ok)}
+.et .c{padding:2px 18px 20px}
+.et p{margin:0 0 12px;max-width:62ch}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}.g .w2{grid-column:1/-1}
+label.f>span{color:var(--mute)}
+textarea{font:inherit;font-size:15px;color:var(--fg);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-height:74px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.chip{font:500 13px Inter;border:1px solid var(--line);background:rgba(255,255,255,.6);color:var(--fg);border-radius:999px;padding:9px 13px;cursor:pointer}
+.chip[aria-pressed=true]{background:#2a1c10;color:#fff8ec;border-color:#2a1c10}
+.mq{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:330px;overflow:auto;margin:0 0 12px;padding:2px}
+.mq div{display:flex;align-items:center;gap:8px;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.5);min-width:0}
+.mq b{font:500 14px Inter;overflow-wrap:anywhere}.mq small{color:var(--mute);font-size:11.5px;display:block}
+.mq a{color:#2a1c10;text-decoration:underline;font-size:12.5px;display:inline-block;padding:4px 0}
+.mq button{font:600 12px Inter;border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:9px;padding:9px 10px;cursor:pointer;flex:none}
+.ck{display:grid;gap:9px;margin:0 0 12px}.ck label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;cursor:pointer}
+.ck input{width:20px;height:20px;margin:1px 0 0;accent-color:#e76219}
+.ck b{font-weight:600}.ck span{font-size:14.5px}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:14px;padding:14px;font:15px/1.55 Inter;margin:0 0 12px}
+.msg mark{background:rgba(231,98,25,.16);color:inherit;border-radius:4px;padding:0 3px}
+.kit{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 12px}
+.kit h3{font:500 24px/1.1 Inter;margin:0 0 2px}.kit .k{color:var(--mute);font-size:14px;margin:0 0 12px}
+.kit .big{margin:0 0 12px}.kit .big div{padding:10px 12px}.kit ul{margin:0;padding-left:18px}
+.sv{display:grid;gap:8px;margin:0 0 12px}.sv>div{display:grid;grid-template-columns:minmax(0,1fr) 150px 32px;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.sv small{display:block;color:var(--mute);font-size:12px}
+.prog{height:8px;border-radius:9px;background:rgba(90,40,5,.14);overflow:hidden;margin:0 0 6px}.prog i{display:block;height:100%;width:0;background:#e76219;border-radius:9px}
+.big{margin-bottom:12px}.big div{background:rgba(255,255,255,.66)}
+html:not(.sombre) :is(.et .note,.et label.f,.et .h small,.mq small,.sv small){color:rgba(36,18,6,.88)!important}
+html:not(.sombre) .et .note a{color:#2a1c10!important;font-weight:600}
+.mq{scrollbar-width:thin;scrollbar-color:rgba(90,40,5,.45) transparent}
+html.sombre:root{color-scheme:dark;--fg:#f8ecdc;--mute:rgba(248,232,212,.82);--amb:#ffb454;--line:rgba(255,226,196,.22);--ok:#a5dc8c}
+html.sombre :is(.et,.et b,.et p,.et li,.et .ck span,.note,.lead){color:#f8ecdc}
+html.sombre :is(.et .h small,.et label.f,.et label.f>span,.mq small,.sv small,.et .note,.et .n,.et .ok,.kit .k){color:rgba(248,232,212,.82)!important}
+html.sombre :is(.et .note a,.mq a){color:#ffcf8f!important}
+html.sombre :is(.mq div,.msg,.kit,.big div){background:rgba(255,236,214,.1);color:#f8ecdc}
+html.sombre :is(.chip,.mq button,.sv select){background:rgba(255,236,214,.14);color:#f8ecdc}
+html.sombre .chip[aria-pressed=true]{background:#f6ecdf;color:#1a0d06}
+html.sombre :is(input,textarea){color:#f8ecdc}html.sombre .prog{background:rgba(255,236,214,.18)}
+html.sombre .msg mark{background:rgba(255,180,84,.3)}
+[hidden]{display:none!important}
+@media (max-width:560px){.g,.mq{grid-template-columns:1fr}.sv>div{grid-template-columns:minmax(0,1fr) 128px 30px}}
+</style>
+</head><body>
+
+<div class="wrap">
+<div class="bar"><span>Outil gratuit</span><span>·</span><b>LIVE</b><span>·</span><span>Gagner de l'argent</span></div>
+<h1>Pitche une <span class="or">marque</span></h1>
+<p class="lead">Tu montres déjà des marques dans tes vidéos, gratuitement. Ici, tu en choisis une, tu prépares ton kit et ton prix, et tu repars avec ton message prêt à envoyer.</p>
+<div class="prog"><i id="pr"></i></div><p class="note" id="prt" style="margin:0 0 6px"></p>
+<section class="card et" data-e="0"><button class="h" type="button" aria-expanded="false" aria-controls="c0"><span class="n">01</span><span><b>Ta marque</b><small>Une marque que tu utilises déjà</small></span><span class="ok"></span></button><div class="c" id="c0" hidden><p>Regarde autour de toi quand tu enregistres : ton micro, ton casque, tes plugins, ta veste. Ces marques sont déjà dans tes vidéos. C'est par elles que tu commences.</p>
+<div class="g"><label class="f"><span>La marque</span><input type="text" data-k="marque" placeholder="Ex. la marque de ton micro"></label><label class="f"><span>Le produit que tu utilises</span><input type="text" data-k="produit" placeholder="Ex. ton micro, ton casque"></label><label class="f w2"><span>Tu t'en sers pour quoi ?</span><input type="text" data-k="usage" placeholder="Ex. enregistrer mes voix dans ma chambre"></label></div>
+<p><b>Pas d'idée ?</b> Voici des marques proches de la musique. Ce sont des pistes à explorer : rien ne dit qu'elles cherchent des artistes en ce moment.</p>
+<div class="chips" id="cats"></div><div class="mq" id="mq"></div>
+<p class="note">Pense aussi à côté de chez toi : une friperie, un café, une salle, un magasin de musique. Tu peux y passer en vrai, et ils reçoivent moins de demandes.</p><div class="btns"><button class="btn main suite" type="button">C'est fait, étape suivante</button></div></div></section>
+<section class="card et" data-e="1"><button class="h" type="button" aria-expanded="false" aria-controls="c1"><span class="n">02</span><span><b>Ta vidéo</b><small>Tu montres le produit avant de demander</small></span><span class="ok"></span></button><div class="c" id="c1" hidden><p>Fais d'abord la vidéo, sans rien demander. La marque voit tout de suite ce que tu sais faire avec son produit.</p>
+<p><b>Choisis ton idée :</b></p><div class="chips" id="ids"></div>
+<label class="f" style="margin-bottom:12px"><span>Ton idée, en une phrase</span><textarea data-k="idee" placeholder="Une vidéo où…"></textarea></label>
+<div class="ck" data-g="v"></div>
+<label class="f"><span>Le lien de ta vidéo</span><input type="text" inputmode="url" data-k="lien" placeholder="https://…"></label><div class="btns"><button class="btn main suite" type="button">C'est fait, étape suivante</button></div></div></section>
+<section class="card et" data-e="2"><button class="h" type="button" aria-expanded="false" aria-controls="c2"><span class="n">03</span><span><b>Ton kit</b><small>Qui tu es, en une carte</small></span><span class="ok"></span></button><div class="c" id="c2" hidden><p>Une marque veut savoir trois choses : qui tu es, à qui tu parles, ce que tu sais faire. Mets tes vrais chiffres, même petits.</p>
+<div class="g"><label class="f"><span>Ton nom d'artiste</span><input type="text" data-k="nom"></label><label class="f"><span>Ta ville</span><input type="text" data-k="ville"></label><label class="f"><span>Ton style</span><input type="text" data-k="style" placeholder="Ex. rap, pop, électro"></label><label class="f"><span>Ton Instagram</span><input type="text" data-k="insta" placeholder="@…"></label><label class="f"><span>Abonnés</span><input type="number" min="0" inputmode="numeric" data-k="abos"></label><label class="f"><span>Vues en moyenne (tes 10 derniers réels)</span><input type="number" min="0" inputmode="numeric" data-k="vues"></label><label class="f w2"><span>Qui t'écoute ?</span><input type="text" data-k="public" placeholder="Ex. des 18-30 ans qui font de la musique chez eux"></label><label class="f w2"><span>Ce que tu sais faire (une ligne par chose)</span><textarea data-k="savoir" placeholder="Filmer et monter un réel&#10;Écrire un son court pour une vidéo"></textarea></label></div>
+<div class="kit" id="kit"></div><button class="btn" type="button" data-copy="kit">Copier mon kit</button>
+<p class="note">Peu d'abonnés ? Tu peux proposer de créer la vidéo pour que la marque la poste chez elle. Là, c'est ton travail qui compte, pas ton nombre d'abonnés.</p><div class="btns"><button class="btn main suite" type="button">C'est fait, étape suivante</button></div></div></section>
+<section class="card et" data-e="3"><button class="h" type="button" aria-expanded="false" aria-controls="c3"><span class="n">04</span><span><b>Ton prix</b><small>Tourner, poster, prêter ta vidéo : trois prix</small></span><span class="ok"></span></button><div class="c" id="c3" hidden><p>Demande toujours leur budget avant de donner ton prix. Mais calcule le tien avant, pour savoir en dessous de quoi tu dis non.</p>
+<div class="g"><label class="f"><span>Heures de travail (idée, tournage, montage)</span><input type="number" min="0" step="0.5" inputmode="decimal" data-k="h"></label><label class="f"><span>Ton prix de l'heure (€)</span><input type="number" min="0" inputmode="decimal" data-k="th"></label><label class="f"><span>Tes frais (€) : lieu, transport, aide</span><input type="number" min="0" inputmode="decimal" data-k="frais"></label><label class="f"><span>Poster chez toi (€)</span><input type="number" min="0" inputmode="decimal" data-k="post"></label><label class="f"><span>Mois où ils s'en servent en pub</span><input type="number" min="0" max="24" inputmode="numeric" data-k="mois"></label><label class="f"><span>Supplément par mois de pub (%)</span><input type="number" min="0" max="100" inputmode="numeric" data-k="pct"></label></div>
+<div class="big"><div><small>Créer la vidéo</small><b id="p1">0 €</b></div><div><small>+ la poster</small><b id="p2">0 €</b></div><div><small>+ l'utiliser en pub</small><b id="p3">0 €</b></div></div>
+<p class="note">Le supplément se compte sur le prix de la vidéo. 20 % est un point de départ à négocier, pas une règle. C'est ton calcul, pas une promesse : la marque peut dire non.</p>
+<p class="note">Un devis propre ? <a href="https://dondaco.github.io/dondaco/contrats/" target="_blank" rel="noopener">Le générateur de devis</a> le fait avec toi.</p><div class="btns"><button class="btn main suite" type="button">C'est fait, étape suivante</button></div></div></section>
+<section class="card et" data-e="4"><button class="h" type="button" aria-expanded="false" aria-controls="c4"><span class="n">05</span><span><b>Ton message</b><small>DM, mail et relance, déjà écrits</small></span><span class="ok"></span></button><div class="c" id="c4" hidden><p>D'abord un DM pour avoir la bonne adresse, puis le mail avec ton idée. Ce qui est surligné manque encore : remplis-le dans les étapes d'avant.</p>
+<div class="chips" id="tabs"></div><div class="msg" id="msg"></div>
+<button class="btn main" type="button" data-copy="msg">Copier le message</button>
+<p class="note">Relis avant d'envoyer, et change un mot ou deux pour que ça sonne comme toi. Une seule relance, une semaine après. Ensuite, tu passes à la suivante.</p><div class="btns"><button class="btn main suite" type="button">C'est fait, étape suivante</button></div></div></section>
+<section class="card et" data-e="5"><button class="h" type="button" aria-expanded="false" aria-controls="c5"><span class="n">06</span><span><b>L'accord</b><small>Ce que tu vérifies avant de dire oui</small></span><span class="ok"></span></button><div class="c" id="c5" hidden><p>Une marque te répond oui ? Rien ne se tourne avant d'avoir ces points par écrit.</p><div class="ck" data-g="a"></div>
+<p><b>Dis que c'est une pub.</b> En Belgique, écris de préférence « Publicité », visible tout de suite et dans la langue de ton post. « Collaboration » tout seul est jugé trop flou. En France, écris « Publicité » ou « Collaboration commerciale », lisible pendant toute la promo. Active aussi l'étiquette de partenariat d'Instagram, et cite la marque.</p>
+<p class="note">En France, le contrat écrit est obligatoire dès que la campagne dépasse 1 000 € hors taxes sur l'année, cadeaux compris. En dessous, garde quand même une trace écrite. Être payé demande un statut : renseigne-toi avant ta première facture. Ce guide explique, il ne remplace pas un juriste. Règles relues en décembre 2026 : <a href="https://economie.fgov.be/fr/themes/ventes/publicite/vous-etes-createur-de-contenu" target="_blank" rel="noopener">Belgique</a>, <a href="https://entreprendre.service-public.gouv.fr/actualites/A18674" target="_blank" rel="noopener">France, le contrat</a>, <a href="https://www.economie.gouv.fr/influenceurs-quels-sont-mes-devoirs" target="_blank" rel="noopener">France, tes devoirs</a>.</p><div class="btns"><button class="btn main suite" type="button">C'est fait</button></div></div></section>
+
+<p class="note" id="garde">Ici, rien n'est gardé : copie ton kit et ton message avant de fermer la page. Aucun revenu promis : une marque peut ne pas répondre, et c'est normal.</p>
+<div id="mtdb-plus"><p><b>Pour tes marques :</b> dans le tableau de bord, ton kit et tes prix sont gardés, tu suis chaque marque contactée, et tu vois quand la relancer.</p></div>
+</div>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var MQ=[["Image-Line (FL Studio)", "https://www.image-line.com", "Logiciels", "Belgique"], ["Loop Earplugs", "https://www.loopearplugs.com", "Tes oreilles", "Belgique"], ["Arturia", "https://www.arturia.com", "Matos", "France"], ["Focal", "https://www.focal.com", "Matos", "France"], ["Groover", "https://groover.co", "Sortir ta musique", "France"], ["Woodbrass", "https://www.woodbrass.com", "Magasins", "France"], ["Ableton", "https://www.ableton.com", "Logiciels", ""], ["ADAM Audio", "https://www.adam-audio.com", "Matos", ""], ["AKAI Professional", "https://www.akaipro.com", "Matos", ""], ["Alpine", "https://www.alpinehearingprotection.com", "Tes oreilles", ""], ["Antares (Auto-Tune)", "https://www.antarestech.com", "Logiciels", ""], ["Apogee", "https://apogeedigital.com", "Matos", ""], ["Audio-Technica", "https://www.audio-technica.com", "Matos", ""], ["Austrian Audio", "https://austrian.audio", "Matos", ""], ["Baby Audio", "https://babyaud.io", "Logiciels", ""], ["BandLab", "https://www.bandlab.com", "Logiciels", ""], ["Bax Music", "https://www.bax-shop.be", "Magasins", ""], ["beyerdynamic", "https://www.beyerdynamic.com", "Matos", ""], ["DistroKid", "https://distrokid.com", "Sortir ta musique", ""], ["Ditto Music", "https://dittomusic.com", "Sortir ta musique", ""], ["DJI", "https://www.dji.com", "Image", ""], ["Elgato", "https://www.elgato.com", "Image", ""], ["FabFilter", "https://www.fabfilter.com", "Logiciels", ""], ["Fender", "https://www.fender.com", "Matos", ""], ["Focusrite", "https://focusrite.com", "Matos", ""], ["Genelec", "https://www.genelec.com", "Matos", ""], ["Godox", "https://www.godox.com", "Image", ""], ["IK Multimedia", "https://www.ikmultimedia.com", "Matos", ""], ["iMusician", "https://imusician.pro", "Sortir ta musique", ""], ["Insta360", "https://www.insta360.com", "Image", ""], ["iZotope", "https://www.izotope.com", "Logiciels", ""], ["Korg", "https://www.korg.com", "Matos", ""], ["KRK", "https://www.krkmusic.com", "Matos", ""], ["LANDR", "https://www.landr.com", "Sortir ta musique", ""], ["Lewitt", "https://www.lewitt-audio.com", "Matos", ""], ["Moises", "https://moises.ai", "Logiciels", ""], ["Native Instruments", "https://www.native-instruments.com", "Logiciels", ""], ["Neumann", "https://www.neumann.com", "Matos", ""], ["Novation", "https://novationmusic.com", "Matos", ""], ["Output", "https://output.com", "Logiciels", ""], ["RODE", "https://rode.com", "Matos", ""], ["Roland", "https://www.roland.com", "Matos", ""], ["Sennheiser", "https://www.sennheiser.com", "Matos", ""], ["Shure", "https://www.shure.com", "Matos", ""], ["Slate Digital", "https://slatedigital.com", "Logiciels", ""], ["Solid State Logic", "https://solidstatelogic.com", "Matos", ""], ["Soundtoys", "https://www.soundtoys.com", "Logiciels", ""], ["Splice", "https://splice.com", "Logiciels", ""], ["SubmitHub", "https://www.submithub.com", "Sortir ta musique", ""], ["Teenage Engineering", "https://teenage.engineering", "Matos", ""], ["Thomann", "https://www.thomann.de", "Magasins", ""], ["TuneCore", "https://www.tunecore.com", "Sortir ta musique", ""], ["Universal Audio", "https://www.uaudio.com", "Matos", ""], ["Waves", "https://www.waves.com", "Logiciels", ""], ["Zoom", "https://zoomcorp.com", "Image", ""]];
+var IDEES=[["Comment je l'utilise","une vidéo où je montre comment j'utilise {p} pour {u}"],["Avant / après","une vidéo où on entend la différence avec et sans {p}"],["Ma session","une vidéo où on me suit pendant que je fais un son, avec {p} à chaque étape"],["Un son pour vous","un son court écrit par moi, avec {p}, pour vos vidéos"]];
+var CK={v:["On voit le produit dans les 3 premières secondes","J'explique à quoi il me sert, avec mes mots","La marque est taguée","La musique est à moi (les sons connus d'Instagram ne sont pas prévus pour les pubs)"],
+a:["Ce que je livre : combien de vidéos, quelle durée, pour quelle date","Le prix, et quand je suis payé (une partie au départ, c'est mieux)","Combien de fois ils peuvent demander des changements","Où et combien de temps ils utilisent ma vidéo","S'ils peuvent en faire une pub, et depuis quel compte","L'exclusivité : si je ne peux pas parler d'autres marques, elle a un prix et une date de fin","Mon son : il reste à moi, ils l'utilisent seulement dans cette vidéo","Ce qui se passe si l'un de nous annule"]};
+var ST=["À contacter","Envoyé","Relancé","Ils ont répondu","Accord signé","Non"];
+var K="pitch_marque",s={d:{pct:20},fait:{},ck:{},sv:[],tab:0};
+function save(){}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function v(k,trou){var x=String(s.d[k]==null?"":s.d[k]).trim();return x?esc(x):"<mark>["+trou+"]</mark>"}
+function n(k){return Math.max(0,parseFloat(s.d[k])||0)}
+function eur(x){return Math.round(x).toLocaleString("fr-FR")+" €"}
+function num(k){return n(k).toLocaleString("fr-FR")}
+function kit(){var li=String(s.d.savoir||"").split("\n").filter(function(x){return x.trim()});
+ $("#kit").innerHTML="<h3>"+v("nom","ton nom")+"</h3><p class='k'>Artiste "+v("style","ton style")+" · "+v("ville","ta ville")+(s.d.insta?" · "+esc(s.d.insta):"")+"</p>"+(n("abos")||n("vues")?"<div class='big'>"+(n("abos")?"<div><small>Abonnés</small><b>"+num("abos")+"</b></div>":"")+(n("vues")?"<div><small>Vues par réel</small><b>"+num("vues")+"</b></div>":"")+"</div>":"")+"<p>Mon public : "+v("public","qui t'écoute")+"</p>"+(li.length?"<p style='margin-bottom:4px'>Ce que je fais :</p><ul>"+li.map(function(x){return"<li>"+esc(x.trim())+"</li>"}).join("")+"</ul>":"")+(s.d.lien?"<p style='margin:12px 0 0'>Un exemple : "+esc(s.d.lien)+"</p>":"")}
+function prix(){var a=n("h")*n("th")+n("frais"),b=a+n("post"),c=b+a*n("pct")/100*n("mois");$("#p1").textContent=eur(a);$("#p2").textContent=eur(b);$("#p3").textContent=eur(c)}
+function msgs(){var chi=[];if(n("abos"))chi.push(num("abos")+" abonnés");if(n("vues"))chi.push(num("vues")+" vues en moyenne par réel");
+ var idee=v("idee","ton idée, étape 2").replace(/[.\s]+$/,"");
+ return [["DM","Hello! J'utilise "+v("produit","le produit")+" pour "+v("usage","ce que tu fais avec")+", je l'ai montré ici : "+v("lien","le lien de ta vidéo")+"\n\nJ'ai une idée de vidéo pour vous. À quelle adresse je peux l'envoyer pour parler partenariat ?"],
+ ["Mail","Objet : Une idée de vidéo pour "+v("marque","la marque")+"\n\nBonjour,\n\nMoi c'est "+v("nom","ton nom")+", artiste "+v("style","ton style")+" à "+v("ville","ta ville")+". J'utilise "+v("produit","le produit")+" pour "+v("usage","ce que tu fais avec")+", et je l'ai montré ici : "+v("lien","le lien de ta vidéo")+"\n\nMa musique touche surtout "+v("public","qui t'écoute")+(chi.length?" ("+chi.join(", ")+")":"")+".\n\nMon idée pour vous : "+idee+".\n\nEst-ce que vous travaillez avec des artistes en ce moment ? Si oui, quel budget vous avez prévu pour ce genre de vidéo ?\n\nJe peux vous envoyer mon kit et deux autres idées.\n\nMerci,\n"+v("nom","ton nom")+(s.d.insta?"\n"+esc(s.d.insta):"")],
+ ["Relance","Bonjour,\n\nJe reviens vers vous pour mon idée de vidéo avec "+v("produit","le produit")+" : "+idee+".\n\nSi ce n'est pas le moment, pas de souci, dites-le-moi simplement. Et si quelqu'un d'autre s'occupe des partenariats, je veux bien son adresse.\n\nMerci,\n"+v("nom","ton nom")]]}
+function msg(){var m=msgs();$("#tabs").innerHTML=m.map(function(x,i){return"<button class='chip' type='button' aria-pressed='"+(i===s.tab)+"' data-t='"+i+"'>"+x[0]+"</button>"}).join("");$("#msg").innerHTML=m[s.tab][1]}
+var cat="Tout";
+function marques(){var cs=["Tout"];MQ.forEach(function(m){if(cs.indexOf(m[2])<0)cs.push(m[2])});$("#cats").innerHTML=cs.map(function(c){return"<button class='chip' type='button' aria-pressed='"+(c===cat)+"' data-c='"+c+"'>"+c+"</button>"}).join("");
+ $("#mq").innerHTML=MQ.map(function(m,i){return cat!=="Tout"&&m[2]!==cat?"":"<div><span><b>"+esc(m[0])+"</b><small>"+m[2]+(m[3]?" · "+m[3]:"")+"</small><a href='"+m[1]+"' target='_blank' rel='noopener'>Voir le site</a></span><button type='button' data-m='"+i+"' aria-label='Choisir "+esc(m[0])+"'>Choisir</button></div>"}).join("")}
+function suivi(){}
+function prog(){var t=0;$$(".et").forEach(function(e,i){var f=!!s.fait[i];if(f)t++;e.classList.toggle("fait",f);$(".ok",e).textContent=f?"Fait ✓":""});$("#pr").style.width=t/$$('.et').length*100+"%";$("#prt").textContent=t===$$('.et').length?"Ton pitch est prêt. Envoie-le, puis recommence avec une autre marque.":t+" étape"+(t>1?"s":"")+" sur "+$$(".et").length}
+function ouvre(i,defile){$$(".et").forEach(function(e,j){var o=i===j;$(".c",e).hidden=!o;$(".h",e).setAttribute("aria-expanded",o)});if(defile&&i>=0)$$(".et")[i].scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+function tout(){kit();prix();msg();suivi();prog()}
+$$("[data-k]").forEach(function(e){var k=e.dataset.k;if(s.d[k]!=null)e.value=s.d[k];e.addEventListener("input",function(){s.d[k]=e.value;save();kit();prix();msg()})});
+$$(".ck").forEach(function(b){var g=b.dataset.g;b.innerHTML=CK[g].map(function(t,i){var id=g+"-"+i;return"<label><input type='checkbox' data-ck='"+id+"'"+(s.ck[id]?" checked":"")+"><span>"+t+"</span></label>"}).join("")});
+$("#ids").innerHTML=IDEES.map(function(x,i){return"<button class='chip' type='button' data-i='"+i+"'>"+x[0]+"</button>"}).join("");
+function pose(k,val){s.d[k]=val;var e=$("[data-k="+k+"]");if(e)e.value=val}
+document.addEventListener("change",function(ev){var e=ev.target;if(e.dataset.ck){s.ck[e.dataset.ck]=e.checked;save()}if(e.dataset.s!=null){var x=s.sv[+e.dataset.s];x.st=+e.value;if(x.st===1)x.le=Date.now();save();suivi()}});
+document.addEventListener("click",function(ev){var e=ev.target.closest("button");if(!e)return;var d=e.dataset;
+ if(e.classList.contains("h")){var i=+e.closest(".et").dataset.e;ouvre($(".c",e.closest(".et")).hidden?i:-1)}
+ else if(e.classList.contains("suite")){var j=+e.closest(".et").dataset.e;s.fait[j]=true;save();prog();ouvre(j<$$('.et').length-1?j+1:-1,true)}
+ else if(d.c){cat=d.c;marques()}
+ else if(d.m){pose("marque",MQ[+d.m][0]);save();tout();$("[data-k=produit]").focus()}
+ else if(d.i){pose("idee",IDEES[+d.i][1].replace("{p}",s.d.produit||"votre produit").replace("{u}",s.d.usage||"faire ma musique"));$$("#ids .chip").forEach(function(c){c.setAttribute("aria-pressed",c===e)});save();tout()}
+ else if(d.t){s.tab=+d.t;save();msg()}
+ else if(e.id==="addsv"){var nm=String(s.d.marque||"").trim();if(!nm){$("#svn").textContent="Écris d'abord le nom de la marque à l'étape 1.";return}if(!s.sv.some(function(x){return x.n===nm}))s.sv.push({n:nm,st:0});save();suivi()}
+ else if(d.d){s.sv.splice(+d.d,1);save();suivi()}
+ else if(d.copy){var el=$("#"+d.copy),t=el.innerText,av=e.textContent,ok=function(){e.textContent="✓ Copié";setTimeout(function(){e.textContent=av},1800)},sel=function(){var r=document.createRange();r.selectNodeContents(el);var q=getSelection();q.removeAllRanges();q.addRange(r);try{if(document.execCommand("copy"))ok()}catch(x){}};
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel()}
+});
+marques();tout();var p=0;while(s.fait[p])p++;ouvre(p<$$('.et').length?p:-1);
+})();
+</script>
+<!-- verre:debut · Verre liquide, DA de la liste d’attente (Donda, 18/12). Fichiers publiés à côté : verre.css, verre.js, fonds/*.jpg -->
+<style id="verre-page">
+.wrap{padding:22px 16px 60px}
+html.verre-da :is(.btn.main){background:#2a1c10!important;color:#fbf6ee!important;border:0!important;border-radius:18px!important;text-shadow:none!important;font-family:Inter,system-ui,sans-serif!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 6px 20px rgba(42,28,16,.25)!important}
+html.verre-da :is(.btn.main):not(:disabled):hover{background:#4a2e14!important}
+html.verre-da.sombre :is(.btn.main){background:#f6ecdf!important;color:#1a0d06!important}
+@media print{html.verre-on,html.verre-on body{background:#fff!important}
+  .verre{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+  .verre::before,.verre::after{display:none!important}}
+</style>
+<link rel="stylesheet" href="verre.css">
+<script>window.VERRE={"cartes": ".card", "boutons": ".btn.main", "boutons2": ".btn:not(.main)", "vivant": ".btn", "da": true};if(!window.IN_TDB){var s=document.createElement('script');s.src='verre.js';document.body.appendChild(s)}</script>
+<link rel="stylesheet" href="morceau-tdb.css">
+<script>window.MORCEAU={"onglet": "Pitch de marque", "haut": ".wrap", "bas": ".wrap", "plus": "#mtdb-plus"};if(!window.IN_TDB){var m=document.createElement('script');m.src='morceau-tdb.js';document.body.appendChild(m)}</script>
+<!-- verre:fin -->

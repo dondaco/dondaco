@@ -15,7 +15,7 @@
 (function(){
   if(window.__morceau||window.IN_TDB)return;window.__morceau=1;
   var C=window.MORCEAU||{},D=document;
-  var ONGLETS=['Accueil','Le Labo','Guide EQ','Planning de posts','Checklists','Split sheet','500 premiers euros','Budget','Contrats'];
+  var ONGLETS=['Accueil','Le Labo','Guide EQ','Planning de posts','Checklists','Split sheet','500 premiers euros','Budget','Contrats','Pitch de marque'];
   var esc=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var q=function(s){return s?D.querySelector(s):null};
 

@@ -72,16 +72,19 @@ C.actif=true;
 
 const CLE='sos_compte'; /* {jeton, moi, v, base, maj, geste} ; geste = le membre a changé quelque chose depuis le dernier enregistrement */
 const ETAT=['sos_checks','sos_defis4','sos_followers','sos_pf','sos_points'];
-const OUTILS=['guide500-v2','planposts','prerelease','checklist-release','split-sheets'];
+const OUTILS=['guide500-v2','planposts','prerelease','checklist-release','split-sheets','pitch_marque'];
 const LOCAUX=['sos_profil','sos_devis','sos_money']; /* contrats et devis (coordonnées de clients) : jamais envoyés, rangés à part à la déconnexion */
 C.ETAT=ETAT;C.OUTILS=OUTILS;
 const lit=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const ecrit=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));return true}catch(e){return false}};
-const meta=()=>lit(CLE)||{};
-const metaPlus=o=>ecrit(CLE,{...meta(),...o});
+/* v et base sont propres à CHAQUE onglet (24/12) : avec le « base » d'un autre onglet, une case pas encore reçue ici passait pour décochée */
+let suivi=null;
+const meta=()=>{const m=lit(CLE)||{};return suivi&&m.jeton?{...m,...suivi}:m};
+const suivre=m=>{suivi={v:m.v||0,base:m.base||{}}};
+const metaPlus=o=>{const m={...meta(),...o};if(m.jeton)suivre(m);return ecrit(CLE,m)};
 const $=s=>document.querySelector(s);
 const porte=on=>document.documentElement.classList.toggle('cx-on',on);
-porte(!meta().jeton);
+porte(!meta().jeton);if(meta().jeton)suivre(meta());
 const brut=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 /* mémoire de l'appareil effacée en partie : ce qui manque n'a pas été décoché, on repart de zéro et on réunit (avant que la page n'écrive) */
 if(meta().v&&ETAT.some(k=>brut(k)===null))metaPlus({v:0,base:{},geste:false});
@@ -187,7 +190,7 @@ function installer(r){ /* après un code juste ; rend false si l'appareil est pl
   g=remettre(r.moi.id);if(g&&g.ok&&g.suivi){base=g.base;v=g.v;maj=g.maj}
  }
  if(!ecrit(CLE,{jeton:r.jeton,moi:r.moi,v:v||0,base:base||{},maj:maj||'',geste:!!geste})){if(avant&&avant!==r.moi.id)vider();return false}
- if(g)g.fini();
+ suivre({v,base});if(g)g.fini();
  h.recharger();
  frais=integrer(r);
  if(!vide(sans))h.poser(fusion({},sans,h.lire(),'r'));
@@ -249,7 +252,7 @@ C.demarrer=x=>{
  if(meta().jeton){h.ouvert(meta().moi||{});synchro()}else ecran(meta().moi?'Reconnecte-toi. Ta progression est gardée sur cet appareil.':'');
  addEventListener('online',()=>{attend=0;C.synchro()});
  addEventListener('offline',()=>{if(meta().jeton)statut('hors')});
- addEventListener('pageshow',e=>{if(e.persisted)C.synchro()});
+ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  let vuLe=Date.now();
  document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='hidden'){if(minuteur&&meta().jeton&&reste())synchro();return}

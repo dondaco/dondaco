@@ -761,7 +761,8 @@ var OUTILS=[["Le Labo","7 outils de mix sur une vraie voix","https://dondaco.git
 ["Plan release","Ta sortie, du jour J à l'après","https://dondaco.github.io/dondaco/release/",["DROP","LIVE"]],
 ["Checklist pré-release","Tout ce qu'il faut avant de sortir","https://dondaco.github.io/dondaco/checklist/",["DROP"]],
 ["Split sheet","Qui a fait quoi sur ton son","https://dondaco.github.io/dondaco/split/",["DROP","LIVE"]],
-["Tes 500 premiers euros","Le guide pour gagner tes premiers euros","https://dondaco.github.io/dondaco/guide-500/",["POST","DROP","LIVE"]]];
+["Tes 500 premiers euros","Le guide pour gagner tes premiers euros","https://dondaco.github.io/dondaco/guide-500/",["POST","DROP","LIVE"]],
+["Pitche une marque","Ton kit, ton prix et ton message prêts","https://dondaco.github.io/dondaco/pitch/",["LIVE"]]];
 function outils(){var l=$("#olist");if(!l)return;l.textContent="";OUTILS.slice().sort(function(a,b){return (b[3].indexOf(etape)>-1)-(a[3].indexOf(etape)>-1)}).forEach(function(o){var a=document.createElement("a");a.href=o[2];a.target="_blank";a.rel="noopener";var mine=o[3].indexOf(etape)>-1;if(mine)a.className="top";var d=document.createElement("div");var b=document.createElement("b");b.textContent=o[0];var em=document.createElement("em");em.textContent=o[1];d.appendChild(b);d.appendChild(em);a.appendChild(d);var t=document.createElement("span");t.className="tg";t.textContent=mine?"POUR TOI":"GRATUIT";a.appendChild(t);l.appendChild(a)})}
 function lefrein(){var p=document.querySelector("#block [aria-pressed=true]");if(!p)return"";return p.dataset.autre?$("#autre").value.trim():p.textContent}
 function finish(){if(!FREIN)FREIN=lefrein();outils();

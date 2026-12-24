@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<script src="compte.js?v=1c02e0b5"></script>
+<script src="compte.js?v=8786c6ac"></script>
 <title>Le tableau de bord · DONDA⁺ Skool</title>
 <meta name="claude:search" content="Le tableau de bord des membres de la DONDA⁺ Skool, en verre sur un fond au choix : le parcours en 4 étapes (REC, POST, DROP, LIVE) en haut avec ses cases et le déblocage par code, le challenge en 4 semaines (REC, MIX, POST, DROP : un grand objectif par semaine, 4 sous-étapes liées aux leçons de la Skool et aux outils) avec le calendrier des jours actifs, les outils qui s'ouvrent en grand depuis un dock en bas (Labo, guide EQ, calendrier de posts, plan release, split sheet, guide 500 €, contrats), les points, niveaux et badges, le classement de la semaine et les wins avec bravos, l'argent en deux paliers, et une vue admin pour Donda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -862,7 +862,8 @@ const TOOLS=[
  {id:'release',g:'drop',name:'Plan release',short:'Release',sub:'Avant, le jour J, et après',src:'outils/release/index.html',ico:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v3"/>'},
  {id:'g500',g:'all',name:'Tes 500 premiers euros',short:'500 €',sub:'Par où commencer à gagner avec ta musique',src:'outils/guide-500/index.html',ico:'<circle cx="12" cy="12" r="8"/><path d="M15 9a3.5 3.5 0 1 0 0 6M8 11h5M8 13.5h5"/>'},
  {id:'split',g:'all',name:'Split sheet',short:'Split',sub:'Qui a fait quoi, qui touche quelle part',src:'outils/split/index.html',ico:'<circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 5"/>'},
- {id:'contrats',g:'all',name:'Générateur de contrats',short:'Contrats',sub:'Ton devis en 8 questions',src:'outils/contrats/index.html',ico:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h3"/>'}
+ {id:'contrats',g:'all',name:'Générateur de contrats',short:'Contrats',sub:'Ton devis en 8 questions',src:'outils/contrats/index.html',ico:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h3"/>'},
+ {id:'pitch',g:'all',name:'Pitche une marque',short:'Marques',sub:'Ton kit, ton prix et ton message, prêts à envoyer',src:'outils/pitch/index.html',ico:'<path d="M4 10v4l10 4V6z"/><path d="M14 9h3a3 3 0 0 1 0 6h-3M7 15v4h3v-3"/>'}
 ];
 const toolUsed=id=>id==='labo'&&!!checks.recl;
 
@@ -978,9 +979,14 @@ function poserMem(e){
 }
 let vu=CPT.actif?CPT.net(etatStock()):null; /* ce que cet onglet a lu ou écrit en dernier */
 /* écrit tout d'un coup ; si un autre onglet a écrit entre-temps, on réunit au lieu d'écraser */
-function garde(){
+/* plusieurs onglets (24/12) : chacun annonce SES changements (avant → après) ; les autres les appliquent. Avant, on comparait la mémoire de l'appareil,
+   qui arrive en retard d'un onglet à l'autre : une case absente passait pour décochée et se perdait. */
+const canal=CPT.actif&&window.BroadcastChannel?new BroadcastChannel('sos_onglets'):null;
+const quiJ=()=>((litJ('sos_compte')||{}).moi||{}).id||'';
+function garde(muet){
  if(CPT.ferme())return;
- if(CPT.actif){const st=CPT.net(etatStock());if(!CPT.vide(st)&&!CPT.egal(st,vu))poserMem(CPT.fusion(vu,etatMem(),st,'l'))}
+ if(canal){const n=CPT.net(etatMem());if(muet!==1&&!CPT.egal(n,vu))canal.postMessage({qui:quiJ(),avant:vu,apres:n,maj:pst.updated})}
+ else if(CPT.actif){const st=CPT.net(etatStock());if(!CPT.vide(st)&&!CPT.egal(st,vu))poserMem(CPT.fusion(vu,etatMem(),st,'l'))}
  poseJ('sos_checks',checks);poseJ('sos_defis4',d4);poseJ('sos_followers',fol);poseJ('sos_points',pst);
  if(poseJ('sos_pf',pfClean())){ /* le profil n'est repris de l'ancienne clé qu'une fois : on l'en retire, les champs p_… des contrats restent */
   const a=litJ('sos_profil');if(a&&typeof a==='object'&&PF_K.some(k=>k in a)){PF_K.forEach(k=>delete a[k]);if(Object.keys(a).length)poseJ('sos_profil',a);else localStorage.removeItem('sos_profil')}
@@ -1591,7 +1597,13 @@ if(CPT.actif){
   statut(t){$('#saveState').textContent=t},
   ouvert(moi){$('#s-compte').hidden=$('#s-claude').hidden=false;$('#cptMail').textContent=moi.email||'';acctName=moi.prenom||'';chStep=null;d4DepVu=false;if(moi.depart)d4Depart=String(moi.depart).toLowerCase();else if(tutoQui!=='moi'&&tutoQui!==moi.id)d4Depart=null;premiereVisite(moi.id);savePts();tout()}
  });
- addEventListener('storage',e=>{if(CPT.ETAT.includes(e.key)&&e.newValue!==null){garde();tout()}});
+ if(canal)canal.onmessage=({data:m})=>{
+  if(CPT.ferme()||!m||m.qui!==quiJ())return;
+  garde(); /* ce qui est en train d'être tapé ici part d'abord */
+  poserMem(CPT.fusion(m.avant,etatMem(),m.apres,'r'));if(String(m.maj||'')>String(pst.updated||''))pst.updated=m.maj;
+  garde(1);tout();CPT.change(false);
+ };
+ else addEventListener('storage',e=>{if(CPT.ETAT.includes(e.key)&&e.newValue!==null){garde();tout()}});
  const demande=(titre,texte,bouton,f)=>{openModal('Ton compte',titre,'<p class="envie" style="margin-top:0">'+texte+'</p><p style="margin:18px 0 0"><button class="btn" type="button" id="cptOk">'+bouton+'</button></p>',1);
   $('#cptOk').addEventListener('click',async()=>{const b=$('#cptOk');b.disabled=true;b.textContent='Un instant…';const m=await f();if(m!==null){closeModal();if(m)toast(m)}})};
  $('#clCop').addEventListener('click',async()=>{const u=$('#clUrl');try{await navigator.clipboard.writeText(u.textContent);toast('Adresse copiée')}catch(e){getSelection().selectAllChildren(u);toast('Adresse sélectionnée, copie-la')}});
