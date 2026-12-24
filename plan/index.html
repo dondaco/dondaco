@@ -101,7 +101,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 </style></head><body><div class="w">
 <p class="sys">&gt; DONDA⁺ SKOOL · OUTIL GRATUIT</p>
 <h1>Ton planning <i>de posts.</i></h1>
-<p class="lead">J'ai créé cet outil pour ceux que j'accompagne : artistes, beatmakers et ingés son. Tu réponds à 5 questions, et tu sais quoi poster : tes prochains posts d'<b>attraction</b>, de <b>fidélisation</b>, d'<b>expertise</b> et de <b>conversion</b>, dans le bon ordre, à ton rythme, avec une idée pour chacun.</p>
+<p class="lead">J'ai créé cet outil pour ceux que j'accompagne : artistes, beatmakers et ingés son. Tu réponds à 5 questions, et tu sais quoi poster : tes prochains posts d'<b>attraction</b>, de <b>fidélisation</b>, d'<b>expertise</b> et de <b>conversion</b>, dans le bon ordre, à ton rythme, avec une idée pour chacun.</p>
 
 <!-- 1. Questionnaire -->
 <section class="win" id="quiz" aria-live="polite">
@@ -281,7 +281,7 @@ function etape(){ // les réponses donnent l'étape
 function questions(){
  const P=PROFILS[S.profil]||PROFILS.artiste;
  return[
-  {k:'profil',t:'Tu fais quoi dans la musique ?',h:'Les idées de posts changent selon ce que tu fais.',r:Object.keys(PROFILS).map(k=>({v:k,l:PROFILS[k].nom,s:PROFILS[k].sous}))},
+  {k:'profil',t:'Tu fais quoi dans la musique ?',h:'Les idées de posts changent selon ce que tu fais.',r:Object.keys(PROFILS).map(k=>({v:k,l:PROFILS[k].nom,s:PROFILS[k].sous}))},
   {k:'sorti',t:P.q2[0],h:P.q2[1],r:[{v:true,l:'Oui, au moins un'},{v:false,l:'Pas encore'}]},
   {k:'poste',t:P.q3[0],h:P.q3[1],r:[{v:true,l:'Oui, chaque semaine'},{v:false,l:'Pas encore, ou pas souvent'}]},
   {k:'prepare',t:P.q4[0],h:P.q4[1],r:[{v:true,l:'Oui'},{v:false,l:'Non, pas pour l\'instant'}]},
@@ -355,7 +355,6 @@ $('pdf').onclick=()=>{const P=PROFILS[S.profil],st=MIX[S.step];$('print').innerH
 <style id="verre-page">
 .w{padding-top:22px}
 .w.verre .tdb{margin:-6px -4px 18px}
-.premium{border-style:solid}
 html.verre-da :is(.btn:not(.ghost)){background:#2a1c10!important;color:#fbf6ee!important;border:0!important;border-radius:18px!important;text-shadow:none!important;font-family:Inter,system-ui,sans-serif!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 6px 20px rgba(42,28,16,.25)!important}
 html.verre-da :is(.btn:not(.ghost)):not(:disabled):hover{background:#4a2e14!important}
 html.verre-da.sombre :is(.btn:not(.ghost)){background:#f6ecdf!important;color:#1a0d06!important}
