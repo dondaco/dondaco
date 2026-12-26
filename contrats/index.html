@@ -458,7 +458,9 @@ html:root:not(.sombre){--panel2:#f9f2eb;--line2:rgba(255,146,28,.32);--warn:#ff2
 :where(html:not(.sombre)) button.primary{color:#fcf5f0}
 :where(html:not(.sombre)) .pill.on{border-color:rgba(114,210,48,.5)}
 :where(html:not(.sombre)) .paper{box-shadow:0 12px 30px rgba(60,35,10,0.100)}
-:where(html:not(.sombre)) .paper .parties div{background:#493419}
+/* le devis = une vraie feuille claire, lisible (26/12) */
+html:not(.sombre) .paper{--paper:#fffaf1;--ink:#2a1c10;--inkdim:#6b5038;--rule:rgba(42,28,16,.16);background:#fffaf1;color:#2a1c10}
+html:not(.sombre) .paper .parties div{background:#f6ecdf}
 :where(html:not(.sombre)) td{border-bottom:1px solid #584c41}
 </style>
 <!-- verre:debut · Verre liquide, DA de la liste d’attente (Donda, 18/12). Fichiers publiés à côté : verre.css, verre.js, fonds/*.jpg -->

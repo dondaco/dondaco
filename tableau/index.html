@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<script src="compte.js?v=8786c6ac"></script>
+<script>/* copie d'exemple de la visite guidée (visite.js) : sa propre mémoire, jamais celle du membre */
+if(/^visite:/.test(window.name)&&window.parent!==window)(function(){let vrai=null;try{vrai=window.localStorage}catch(e){}
+ const j=k=>{const d=new Date();d.setDate(d.getDate()-k);return d.toLocaleDateString('sv-SE')},t=new Date().toISOString(),M=new Map(),pose=(k,v)=>M.set(k,typeof v==='string'?v:JSON.stringify(v));
+ ['sos_theme','verre_fond_v5'].forEach(k=>{try{const v=vrai&&vrai.getItem(k);if(v!=null)M.set(k,v)}catch(e){}});
+ pose('sos_defis4',{ch:'rec',s:{'rec.0.0':t,'rec.0.1':t,'rec.0.2':t,'rec.0.3':t,'rec.1.0':t},days:{[j(1)]:1,[j(2)]:1,[j(4)]:1,[j(5)]:1,[j(8)]:1},auto:{rec1:1}});pose('sos_checks',{rec1:t});
+ pose('sos_pf',{nom:decodeURIComponent(window.name.slice(7))});pose('sos_v4_ui',{open:{},vu:{moi:1}});
+ const L={getItem:k=>M.has(k)?M.get(k):null,setItem:(k,v)=>{M.set(k,String(v))},removeItem:k=>{M.delete(k)},clear:()=>M.clear(),key:i=>[...M.keys()][i]??null,get length(){return M.size}};
+ Object.defineProperty(window,'localStorage',{value:L,configurable:true});try{Object.defineProperty(window,'claude',{value:undefined,configurable:true})}catch(e){}
+ window.VISITE=true;document.documentElement.classList.add('vg')})();</script>
+<script src="compte.js?v=77df1c50"></script>
 <title>Le tableau de bord · DONDA⁺ Skool</title>
 <meta name="claude:search" content="Le tableau de bord des membres de la DONDA⁺ Skool, en verre sur un fond au choix : le parcours en 4 étapes (REC, POST, DROP, LIVE) en haut avec ses cases et le déblocage par code, le challenge en 4 semaines (REC, MIX, POST, DROP : un grand objectif par semaine, 4 sous-étapes liées aux leçons de la Skool et aux outils) avec le calendrier des jours actifs, les outils qui s'ouvrent en grand depuis un dock en bas (Labo, guide EQ, calendrier de posts, plan release, split sheet, guide 500 €, contrats), les points, niveaux et badges, le classement de la semaine et les wins avec bravos, l'argent en deux paliers, et une vue admin pour Donda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -781,7 +790,7 @@ html .verre-choix{display:none!important}
 
    <section class="glass set" id="s-aide">
     <h2 class="ttl">Aide</h2>
-    <div class="setrow wrapr"><button class="btn2" id="tutoBtn2" type="button">Revoir « Comment lire ton tableau »</button><a class="cours" id="aideSk" href="#" target="_blank" rel="noopener">Poser une question dans la DONDA⁺ Skool <em>↗</em></a></div>
+    <div class="setrow wrapr"><button class="btn2" id="tutoBtn2" type="button">Revoir la visite guidée</button><a class="cours" id="aideSk" href="#" target="_blank" rel="noopener">Poser une question dans la DONDA⁺ Skool <em>↗</em></a></div>
    </section>
   </div>
  </main>
@@ -1042,8 +1051,8 @@ document.querySelectorAll('.blk').forEach(b=>{
    Déjà lu, ou déjà une progression (autre appareil) : on ne le montre pas. Réglages le remontre, seul aussi (plus de « ? » en haut : Donda, 21/12). */
 let tutoQui='moi',tutoP=false; /* tutoP : c'est la première visite, pas une relecture */
 const aProgres=()=>!!(d4.ch||Object.keys(d4.s).length||Object.keys(d4.days).length||Object.keys(checks).length);
-function tutoOuvre(premiere){tutoP=premiere;goPage('accueil');$('#tutoK').hidden=!premiere;$('#tuto').hidden=false;document.body.classList.add('visite');window.scrollTo(0,0)}
-function tutoFerme(){tutoP=false;$('#tuto').hidden=true;document.body.classList.remove('visite')}
+function tutoOuvre(premiere){tutoP=premiere;goPage('accueil');$('#tutoK').hidden=!premiere;$('#tuto').hidden=false;document.body.classList.add('visite');window.scrollTo(0,0);if(window.visiteOuvre)visiteOuvre()}
+function tutoFerme(){tutoP=false;$('#tuto').hidden=true;document.body.classList.remove('visite');if(window.visiteFerme)visiteFerme()}
 function premiereVisite(qui){tutoQui=qui||'moi';if(!UI.vu||typeof UI.vu!=='object')UI.vu={};if(UI.vu[tutoQui]||aProgres())tutoFerme();else tutoOuvre(true)}
 $('#tutoOk').addEventListener('click',()=>{UI.vu[tutoQui]=1;saveUI();tutoFerme();renderAll();window.scrollTo(0,0);const f=$('#b-defi');f.focus({preventScroll:true})});
 const tutoAgain=()=>{tutoOuvre(false);$('#tutoT').focus({preventScroll:true})};
@@ -2014,6 +2023,22 @@ html.sombre .atask{background:linear-gradient(180deg,rgba(0,0,0,.36),rgba(0,0,0,
 .atxt small{display:block;margin:0 0 6px;font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amb)}
 #hTask2:not(:empty){margin:16px 0 4px}
 #hTask2 .atask{padding:16px 16px 16px 20px;background:var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px var(--line),0 10px 26px rgba(120,50,10,.14)}
+/* visite guidée : la copie d'exemple par-dessus, une partie éclairée, le reste assombri (visite.js) */
+.vg-cadre{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100;background:#e8a04a;opacity:0;pointer-events:none}
+body.vg-la{overflow:hidden}body.vg-la .vg-cadre{opacity:1;pointer-events:auto;transition:opacity .25s}
+body.vg-attend #tuto{visibility:hidden}
+.vg-lum{position:fixed;z-index:101;pointer-events:none;border-radius:26px;box-shadow:0 0 0 200vmax rgba(28,11,3,.66),inset 0 0 0 2px #fea712,0 0 44px 6px rgba(254,167,18,.55)}
+.vg-bul{position:fixed;z-index:102;box-sizing:border-box;width:min(384px,calc(100vw - 24px));padding:16px 18px 18px;border-radius:24px;background:linear-gradient(170deg,#fffaf2,#ffeed8);color:#2a1c10;box-shadow:inset 0 1px 0 #fff,0 22px 50px rgba(20,6,0,.45);font-family:var(--sans)}
+body.vg-on :is(.vg-lum,.vg-bul){transition:left .4s cubic-bezier(.3,.8,.3,1),top .4s cubic-bezier(.3,.8,.3,1),width .4s cubic-bezier(.3,.8,.3,1),height .4s cubic-bezier(.3,.8,.3,1)}
+.vg-h,.vg-b{display:flex;align-items:center;gap:10px}.vg-h{justify-content:space-between;min-height:32px}
+.vg-k{font:500 12px/1 var(--mono);letter-spacing:.08em;color:#8a4a12}
+.vg-bul button{white-space:nowrap;font:500 15px/1 var(--sans);color:#2a1c10;background:none;border:0;cursor:pointer;min-height:44px;padding:0 12px;border-radius:14px}
+.vg-bul .vg-x{margin:-6px -10px 0 0;color:rgba(42,20,6,.74)}.vg-bul .vg-s{background:#2a1c10;color:#fff3df;padding:0 20px;min-height:46px;border-radius:16px}
+.vg-bul h2{margin:2px 0 6px;font:500 23px/1.15 var(--sans);letter-spacing:-.02em;outline:none}.vg-bul p{margin:0;font-size:16px;line-height:1.42}.vg-bul .vg-e{margin-top:8px;font-weight:600;color:#b03c0a}
+.vg-b{margin-top:16px}.vg-pts{display:flex;margin:0 auto 0 -8px}.vg-bul .vg-pts button{width:24px;padding:0;display:grid;place-items:center}.vg-pts button::before{content:'';width:8px;height:8px;border-radius:9px;background:rgba(42,28,16,.22);transition:width .25s,background .25s}.vg-pts button[aria-current=step]::before{width:20px;background:#e76219}
+.vg-bul :is([hidden]){display:none!important}.vg-bul button:focus-visible{outline:2px solid #e76219;outline-offset:2px}
+html.vg :is(#tip,.role){display:none!important}html.vg body{overflow-anchor:none}
+@media (prefers-reduced-motion:reduce){.vg-lum,.vg-bul,.vg-cadre{transition:none!important}}
 /* première visite : seulement « Comment lire ton tableau » */
 body.visite:not(.adm) :is(.cote,.dock,.savest,.mbar,.pill,.ib.q),body.visite:not(.adm) .page:not(#p-accueil),body.visite:not(.adm) #p-accueil>:not(#tuto){display:none!important}
 #tutoOk{display:block;margin:20px 0 0 auto;min-height:52px;padding-inline:28px}
@@ -2148,6 +2173,7 @@ html.sombre .cx-err{color:#ffb08a}
  vivant:'.sb,.btn,.btn2,.tool-go,.cours,.nx,.d:not(.shut),.howbtn,.tl:not(.lock),.tab,.qs,.fnd,.ib,.pill,.mbar,.b,.bv,.jal .ck,.jal .un,.folB,.role .sw button'
 };</script>
 <script src="verre.js?v=bf6af57d"></script>
+<script src="visite.js?v=321441ad"></script>
 <script>
 /* Réglages : le choix du fond du verre (mêmes 8 fonds et même clé « verre_fond » que la pastille de verre.js, qu'on pilote) */
 (function(){

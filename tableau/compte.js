@@ -67,7 +67,7 @@ if(location.hostname==='dondaco.github.io')API='https://donda-liste.dacruzr2011.
 else if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){ /* tests en local : serveur choisi à la main, jamais ailleurs que sur ce Mac */
  try{const t=localStorage.getItem('sos_api_test')||'';if(/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(t))API=t}catch(e){}
 }
-if(!API)return;
+if(!API||G.VISITE)return; /* VISITE : la copie d'exemple de la visite guidée n'a pas de compte */
 C.actif=true;
 
 const CLE='sos_compte'; /* {jeton, moi, v, base, maj, geste} ; geste = le membre a changé quelque chose depuis le dernier enregistrement */
