@@ -686,8 +686,8 @@ var PLUS={ /* sens · outil principal · ce qu'il fait · objectif */
  REC:["T'enregistrer chez toi","Les leçons d'enregistrement","Ton logiciel, ton micro, ta première prise.","Enregistrer ta première démo"],
  MIX:["Faire sonner ta voix","Le Labo de la DONDA⁺ Skool","Tu règles une vraie voix et tu entends la différence.","Une démo que tu as envie de faire écouter"],
  POST:["Faire entendre tes sons","Le calendrier de posts de la DONDA⁺ Skool","Il te dit quoi poster, et quel jour.","Poster chaque semaine, sans chercher quoi dire"],
- DROP:["Sortir ton son pour de vrai","Le plan de sortie de la DONDA⁺ Skool","Chaque chose à faire, avant, pendant et après le jour J.","Une sortie préparée, que les gens attendent"],
- LIVE:["Faire vivre ta musique","Ta candidature à la Résidence","Ton projet, ton public, ta campagne.","Un public qui te suit et une vraie campagne"]};
+ DROP:["Sortir ton son pour de vrai","La checklist release de la DONDA⁺ Skool","Chaque chose à faire, avant, pendant et après le jour J.","Une sortie préparée, que les gens attendent"],
+ LIVE:["Faire vivre ta musique","Les devis et contrats de la DONDA⁺ Skool","Ton prix, ton devis et ton contrat, prêts à envoyer.","Un public qui te suit et une vraie campagne"]};
 /* sa réponse, reformulée pour lui */
 var TOI={"Je ne sais pas par où commencer":"Savoir par où commencer","Le matériel":"Choisir le bon matériel","Oser enregistrer ma voix":"Oser enregistrer ta voix","Le temps":"Avancer même avec peu de temps","Ma voix et le mix":"Ta voix et ton mix","Finir mes sons":"Finir tes sons","Savoir si c'est assez bon":"Savoir quand ton son est prêt","Oser poster":"Oser poster","Savoir quoi poster":"Savoir quoi poster","Mes réels ne décollent pas":"Faire décoller tes réels","Poster régulièrement":"Poster régulièrement","Savoir quel son sortir":"Choisir le bon son à sortir","Préparer une vraie sortie":"Préparer une vraie sortie","Me faire connaître":"Te faire connaître","Le budget":"Avancer avec ton budget","Gagner de l'argent avec ma musique":"Gagner de l'argent avec ta musique","Monter une vraie campagne":"Monter une vraie campagne","Trouver mon public":"Trouver ton public"};
 function heros(){var k=PLUS[etape]?etape:"REC",e=ETAPES[k],x=PLUS[k];$("#et-pre").textContent=first?first+", ":"";$("#et-nom").textContent=k;$("#et-sens").textContent=x[0];
@@ -756,16 +756,15 @@ document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.
 
 /* fin */
 var sent=0;
-var OUTILS=[["Le Labo","7 outils de mix sur une vraie voix","https://dondaco.github.io/dondaco/labo/",["REC","MIX"]],
-["Guide EQ vocal","Le PDF pour régler ta voix","https://dondaco.github.io/dondaco/guide-eq/",["MIX"]],
-["Plan release","Ta sortie, du jour J à l'après","https://dondaco.github.io/dondaco/release/",["DROP","LIVE"]],
-["Checklist pré-release","Tout ce qu'il faut avant de sortir","https://dondaco.github.io/dondaco/checklist/",["DROP"]],
-["Split sheet","Qui a fait quoi sur ton son","https://dondaco.github.io/dondaco/split/",["DROP","LIVE"]],
-["Tes 500 premiers euros","Le guide pour gagner tes premiers euros","https://dondaco.github.io/dondaco/guide-500/",["POST","DROP","LIVE"]],
-["Pitche une marque","Ton kit, ton prix et ton message prêts","https://dondaco.github.io/dondaco/pitch/",["LIVE"]],
-["Calendrier de posts","Quoi poster, jour par jour","https://dondaco.github.io/dondaco/plan/",["POST"]],
-["Devis et contrats","Tes devis et contrats, prêts à envoyer","https://dondaco.github.io/dondaco/contrats/",["LIVE"]]];
-function outils(){var l=$("#olist");if(!l)return;l.textContent="";OUTILS.slice().sort(function(a,b){return (b[3].indexOf(etape)>-1)-(a[3].indexOf(etape)>-1)}).forEach(function(o){var a=document.createElement("a");a.href=o[2];a.target="_blank";a.rel="noopener";var mine=o[3].indexOf(etape)>-1;if(mine)a.className="top";var d=document.createElement("div");var b=document.createElement("b");b.textContent=o[0];var em=document.createElement("em");em.textContent=o[1];d.appendChild(b);d.appendChild(em);a.appendChild(d);var t=document.createElement("span");t.className="tg";t.textContent=mine?"POUR TOI":"GRATUIT";a.appendChild(t);l.appendChild(a)})}
+var OUTILS=[["Le Labo","7 outils de mix à tester sur une vraie voix","https://dondaco.github.io/dondaco/labo/",["REC","MIX"]],
+["Guide EQ vocal","Bouge les points, écoute ta voix changer","https://dondaco.github.io/dondaco/guide-eq/",["MIX"]],
+["Calendrier de posts","4 semaines de posts, une idée par jour","https://dondaco.github.io/dondaco/plan/",["POST"]],
+["Checklist release","Avant, le jour J et après ta sortie","https://dondaco.github.io/dondaco/release/",["DROP"]],
+["Split sheet","Qui touche quoi sur ton morceau","https://dondaco.github.io/dondaco/split/",["DROP"]],
+["Tes 500 premiers euros","Par où commencer pour être payé","https://dondaco.github.io/dondaco/guide-500/",["LIVE"]],
+["Devis et contrats","Ton prix, ton devis et ton contrat","https://dondaco.github.io/dondaco/contrats/",["LIVE"]],
+["Pitche une marque","Ton kit, ton prix et ton message prêts","https://dondaco.github.io/dondaco/pitch/",["LIVE"]]];
+function outils(){var l=$("#olist");if(!l)return;l.textContent="";OUTILS.slice().sort(function(a,b){return (b[3].indexOf(etape)>-1)-(a[3].indexOf(etape)>-1)}).forEach(function(o){var a=document.createElement("a");a.href=o[2];a.target="_blank";a.rel="noopener";var mine=o[3].indexOf(etape)>-1;if(mine)a.className="top";var d=document.createElement("div");var b=document.createElement("b");b.textContent=o[0];var em=document.createElement("em");em.textContent=o[1];d.appendChild(b);d.appendChild(em);a.appendChild(d);var t=document.createElement("span");t.className="tg";t.textContent=mine?"POUR TOI":o[3][o[3].length-1];a.appendChild(t);l.appendChild(a)})}
 function lefrein(){var p=document.querySelector("#block [aria-pressed=true]");if(!p)return"";return p.dataset.autre?$("#autre").value.trim():p.textContent}
 function finish(){if(!FREIN)FREIN=lefrein();outils();
  N+=1;$("#form").style.display="none";var aw=document.querySelector(".appwrap");if(aw)aw.style.display="none";$("#dock .bar").style.display="none";$("#fin").classList.add("on");setTimeout(function(){window.scrollTo({top:0,behavior:"smooth"})},60);
