@@ -726,7 +726,7 @@ function check(){var d=!ok();$("#next").disabled=d;var n2=$("#next2");if(n2){if(
 var vu=0;
 /* 20/12 (Donda, sur téléphone) : à chaque étape, la page se place sur « Invitation · N sur 5 » (pas en haut ni en bas) */
 function cale(){var lb=$("#lab");if(!lb)return;var y=lb.getBoundingClientRect().top+scrollY-14;window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}
-function show(){var hh=$("#title");if(vu){setTimeout(cale,60);setTimeout(cale,480)}vu=1;
+function show(){var hh=$("#title");if(step>1&&step<7)compte("e"+step);if(vu){setTimeout(cale,60);setTimeout(cale,480)}vu=1;
  document.querySelectorAll(".step").forEach(function(s){s.classList.toggle("on",+s.dataset.k===step)});
  $("#lab").textContent=step<=5?"Invitation · "+step+" sur 5":"Invitation · Confirmation";
  typeTitle(val(T[step][0]),T[step][1]);
@@ -743,13 +743,15 @@ var CODE="",AMIS=0,LE="",RETOUR=false;
 function mem(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return ""}
 var AMI=(function(){var m=location.search.match(/[?&]ami=([A-Za-z0-9]{2,14})/);if(m){mem("donda_ami",m[1].toUpperCase());return m[1].toUpperCase()}return mem("donda_ami")})();
 var TOK="";var API="https://donda-liste.dacruzr2011.workers.dev";var LIVE=!!API&&/github\.io$/.test(location.hostname);var busy=0;
+/* compteur anonyme (Donda 28/12) : +1 par étape et par ouverture de la page ; rien n'est gardé sur l'appareil, aucune donnée personnelle */
+var COMPTE={};function compte(k){if(!LIVE||COMPTE[k])return;COMPTE[k]=1;try{fetch(API+"/vu",{method:"POST",body:JSON.stringify({k:k}),keepalive:true}).catch(function(){})}catch(e){}}
 function err(t){var e=$("#apierr");if(!e){e=document.createElement("p");e.id="apierr";e.className="sub";e.style.color="#c2410c";e.style.marginTop="6px";var st=document.querySelector(".step.on");st&&st.appendChild(e)}else{var st2=document.querySelector(".step.on");st2&&st2.appendChild(e)}e.textContent=t||"";e.hidden=!t}
 function call(path,body){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
 var MSG={email:"Cette adresse ne semble pas valide.",trop:"Trop d'essais. Réessaie dans une heure.",envoi:"Le mail n'a pas pu partir. Réessaie dans un instant.",expire:"Ce code a expiré. Reviens en arrière pour en recevoir un nouveau.",essais:"Trop d'essais. Reviens en arrière pour un nouveau code.",code:"Ce n'est pas le bon code.",brevo:"Petit souci de notre côté. Réessaie.",serveur:"Petit souci de notre côté. Réessaie."};
 function go(){if(!ok()||busy)return;err("");if(step===1){first=$("#first").value.trim();last=$("#last").value.trim()}
  if(LIVE&&step===5){busy=1;$("#next").disabled=true;call("/send",{email:$("#mail").value.trim(),first:first}).then(function(j){busy=0;if(j.ok){step++;show()}else{err(MSG[j.error]||MSG.serveur);check()}}).catch(function(){busy=0;err(MSG.serveur);check()});return}
  if(LIVE&&step===6){busy=1;$("#next").disabled=true;var roles=[].map.call(document.querySelectorAll("#roles [aria-pressed=true]"),function(b){return b.textContent});
-  call("/verify",{ami:AMI,email:$("#mail").value.trim(),code:cins.map(function(x){return x.value}).join(""),first:first,last:last,roles:roles,etape:etape,preuve:$("#preuve").value.trim(),insta:$("#insta").value.trim(),frein:(function(p){if(!p)return"";return p.dataset.autre?"Autre : "+$("#autre").value.trim():p.textContent})(document.querySelector("#block [aria-pressed=true]"))}).then(function(j){busy=0;if(j.ok){if(j.place)N=j.place-1;TOK=j.t||"";CODE=j.code||"";AMIS=j.amis||0;FREIN=lefrein();if(FREIN)mem("donda_frein",FREIN);if(TOK)mem("donda_moi",TOK);finish()}else{err((MSG[j.error]||MSG.serveur)+(j.reste?" Encore "+j.reste+" essai"+(j.reste>1?"s":"")+".":""));cins.forEach(function(x){x.value=""});cins[0].focus();check()}}).catch(function(){busy=0;err(MSG.serveur);check()});return}
+  call("/verify",{ami:AMI,email:$("#mail").value.trim(),code:cins.map(function(x){return x.value}).join(""),first:first,last:last,roles:roles,etape:etape,preuve:$("#preuve").value.trim(),insta:$("#insta").value.trim(),frein:(function(p){if(!p)return"";return p.dataset.autre?"Autre : "+$("#autre").value.trim():p.textContent})(document.querySelector("#block [aria-pressed=true]"))}).then(function(j){busy=0;if(j.ok){if(j.place)N=j.place-1;TOK=j.t||"";CODE=j.code||"";AMIS=j.amis||0;FREIN=lefrein();if(FREIN)mem("donda_frein",FREIN);if(TOK)mem("donda_moi",TOK);compte("inscrit");finish()}else{err((MSG[j.error]||MSG.serveur)+(j.reste?" Encore "+j.reste+" essai"+(j.reste>1?"s":"")+".":""));cins.forEach(function(x){x.value=""});cins[0].focus();check()}}).catch(function(){busy=0;err(MSG.serveur);check()});return}
  if(step<6){step++;show()}else finish()}
 $("#next").onclick=go;$("#next2").onclick=go;$("#prev").onclick=function(){if(step>1){step--;show()}};
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="first"){e.preventDefault();$("#last").focus();return}if(e.key==="Enter"&&step<=5&&!$("#fin").classList.contains("on")){e.preventDefault();go()}});
@@ -781,7 +783,7 @@ function finish(){if(!FREIN)FREIN=lefrein();outils();
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 (function(){var T="Présentation en direct · DONDA+ Skool",D="Présentation gratuite en ligne, en groupe, avec Donda : tout ce qui arrive dans la DONDA+ Skool, ton tableau de bord, et comment on avance ensemble. Le lien arrive par mail.",A="20270202T190000Z",B="20270202T203000Z";
  $("#calg").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(T)+"&dates="+A+"/"+B+"&details="+encodeURIComponent(D);
- function noter(btn){btn.classList.add("fait");var m=$("#calmsg");m.innerHTML="<b>✓ C'est noté.</b> Le lien de la présentation arrive par mail avant le 2 février.";m.hidden=false;
+ function noter(btn){compte("agenda");btn.classList.add("fait");var m=$("#calmsg");m.innerHTML="<b>✓ C'est noté.</b> Le lien de la présentation arrive par mail avant le 2 février.";m.hidden=false;
   if(LIVE&&TOK){fetch(API+"/appel?v=agenda&t="+TOK).catch(function(){})}}
  $("#calg").addEventListener("click",function(){noter(this)});
  $("#cali").onclick=function(){var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DONDA+//Appel//FR","BEGIN:VEVENT","UID:appel-20270202@donda","DTSTAMP:20261220T000000Z","DTSTART:"+A,"DTEND:"+B,"SUMMARY:"+T,"DESCRIPTION:"+D.replace(/,/g,"\\,"),"BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:"+T,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
@@ -793,9 +795,10 @@ function inviter(n){var l="https://"+$("#lnk").textContent,t="Je t'invite au liv
  function ok(){m.innerHTML="<b>✓ Lien copié.</b> Envoie-le à la personne que tu invites (DM, WhatsApp, SMS).";m.hidden=false}
  function ko(){var x=document.createElement("textarea");x.value=t;x.setAttribute("readonly","");x.style.position="fixed";x.style.opacity="0";document.body.appendChild(x);x.select();var r=false;try{r=document.execCommand("copy")}catch(e){}x.remove();if(r)return ok();m.innerHTML="<b>Ton lien d'invitation "+n+" :</b> <span class=\"sel\">"+l+"</span> Envoie-le à la personne que tu invites.";m.hidden=false}
  try{navigator.clipboard.writeText(t).then(ok,ko)}catch(e){ko()}}
+document.querySelector("#fin .outils").addEventListener("click",function(e){var a=e.target.closest("a");if(a)compte(a.classList.contains("skbtn")?"skool":"outil")});
 $("#again").onclick=function(){mem("donda_moi",null);location.href=location.pathname};
 /* retour sur la page : on rouvre directement son invitation */
-function revenir(){var m=location.hash.match(/moi=([0-9a-f]{32})/),t=m?m[1]:mem("donda_moi");if(!LIVE||!t)return;
+function revenir(){var m=location.hash.match(/moi=([0-9a-f]{32})/),t=m?m[1]:mem("donda_moi");compte(t?"retour":"arrivee");if(!LIVE||!t)return;
  if(m)try{history.replaceState(null,"",location.pathname)}catch(e){}
  call("/moi",{t:t}).then(function(j){if(!j.ok){if(j._s===404)mem("donda_moi",null);return}if(step>1||$("#fin").classList.contains("on"))return;
   TOK=t;mem("donda_moi",t);first=j.first||"";last=j.last||"";etape=j.etape||etape;CODE=j.code;AMIS=j.amis||0;LE=j.le||"";N=(j.place||1)-1;FREIN=j.frein||mem("donda_frein");RETOUR=true;started=true;finish()}).catch(function(){})}
