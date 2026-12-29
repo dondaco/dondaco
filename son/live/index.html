@@ -466,13 +466,18 @@ details{margin-top:24px}summary{cursor:pointer;font-size:16px;font-weight:500;}
  .live #ctl h1{display:none}.live .lec{position:sticky;top:-14px;bottom:auto;margin:0 0 12px}.live .tete{margin-bottom:12px}
  .live #file li,.live #file li:first-child{padding:10px 14px}.live #file li:first-child .t{font-size:20px}
 }
-#now{border-radius:30px;padding:26px 32px 24px;background:rgba(255,249,240,.93);flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+#now{border-radius:30px;padding:24px 26px 22px;background:rgba(255,249,240,.93);flex:1;min-height:0;display:flex;flex-direction:column}
 #now .k{font:500 21px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#b8430c}
-#now .h{font-size:58px;font-weight:600;letter-spacing:-.035em;line-height:1.12;margin:12px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#now .s{font-size:31px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}#now .s:empty{display:none}
-#onde{display:block;width:100%;height:84px;margin-top:16px}#onde[hidden]{display:none}
-#suiv{display:flex;align-items:center;gap:12px;min-height:58px;overflow:hidden;font-size:27px;font-weight:500;color:#2a1c10}
-#suiv .k{flex:none;margin-right:4px}#suiv span:not(.k){background:rgba(255,249,240,.9);border-radius:18px;padding:11px 18px;white-space:nowrap;max-width:300px;overflow:hidden;text-overflow:ellipsis}#suiv .k{color:#fff4e2;text-shadow:0 1px 8px rgba(90,20,0,.6)}
+#now .h{font-size:46px;font-weight:600;letter-spacing:-.035em;line-height:1.12;margin:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#now .s{font-size:26px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}#now .s:empty{display:none}
+#onde{display:block;width:100%;height:52px;margin-top:10px}#onde[hidden]{display:none}
+#sk{margin-top:16px;font-size:19px!important}#sk[hidden]{display:none!important}
+#suiv{list-style:none;margin:12px 0 0;padding:0;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+#suiv li{flex:0 0 58px;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:0 18px;border-radius:17px;background:rgba(228,97,26,.11);font-size:28px;font-weight:600;letter-spacing:-.02em;color:#2a1c10}
+#suiv li.un{background:#e4611a;color:#fff}#suiv .n{flex:none;width:30px;font:500 21px/1 "IBM Plex Mono",monospace;opacity:.7}#suiv .p{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#suiv .d{flex:none;font-size:20px;font-weight:500;letter-spacing:0;opacity:.8}
+#suiv li.vide{background:none;border:2px dashed rgba(120,60,10,.24);font-weight:500;color:rgba(42,20,6,.62)}
+#suiv li.neuf{animation:arrive 1.6s cubic-bezier(.2,.9,.25,1)}@keyframes arrive{0%{opacity:0;transform:translateY(46px)}35%{opacity:1;transform:none;background:#ffc23d;color:#2a1c10}70%{background:#ffc23d;color:#2a1c10}}
+@media (prefers-reduced-motion:reduce){#suiv li.neuf{animation:none}}
 #adr{border-radius:20px;background:#2a1c10;color:#fff4e2;font-size:29px;font-weight:500;padding:16px 22px;text-align:center;white-space:nowrap}#adr b{color:#ffc23d;font-weight:600}
 .x{background:transparent;padding:12px 10px}.err{margin:12px 0 0;font-weight:500;color:#8e1f0c}.err:empty{display:none}
 #entree{max-width:460px}#entree .go{margin-top:14px}
@@ -498,7 +503,7 @@ details{margin-top:24px}summary{cursor:pointer;font-size:16px;font-weight:500;}
       <p class="err" id="err" role="alert"></p>
     </section>
     <section id="liste" hidden>
-      <div id="pub"><div id="now"><div class="k" id="nk"></div><div class="h" id="nh"></div><div class="s" id="ns"></div><canvas id="onde" hidden></canvas></div><div id="suiv"></div><div id="adr"></div></div>
+      <div id="pub"><div id="now"><div class="k" id="nk"></div><div class="h" id="nh"></div><div class="s" id="ns"></div><canvas id="onde" hidden></canvas><div class="k" id="sk"></div><ol id="suiv"></ol></div><div id="adr"></div></div>
       <div id="ctl">
       <div class="tete"><div class="proof lg" role="status"><span class="dot" id="dot"></span><span id="ouv"></span></div><button class="b" id="bouv" type="button"></button></div>
       <div class="lec lg" id="lec" hidden><button class="b p" id="lp" type="button">Play</button><div><div class="t" id="lt"></div><input type="range" id="lr" min="0" max="1000" value="0" step="1" aria-label="Position dans la démo"></div><span class="n" id="ln"></span></div>
@@ -520,11 +525,14 @@ function sors(t){A.pause();document.body.classList.remove("live");J="";try{local
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function bouton(x,c,f){var b=el("button","b "+(c||""),x);b.type="button";b.onclick=function(){b.disabled=true;f()};return b}
 function lien(x,c,u){var a=el("a","b "+(c||""),x);a.target="_blank";a.rel="noopener noreferrer";if(/^https:\/\//.test(u))a.href=u;return a}
-var A=new Audio(),B={},joue=0,veut=0,EN=null,att=[],pics=null;
+var A=new Audio(),B={},joue=0,veut=0,EN=null,att=[],pics=null,dejaVu=null,file0="";
 // Partie publique : le son en cours, sinon la file. Le titre d'une démo ne s'affiche que quand Donda la lance.
-function publie(){var s=EN,m=s&&(s.ext||!A.paused),r=att.filter(function(x){return !s||x.id!==s.id});$("nk").textContent=s?(m?"En écoute":"En pause"):"Live · Insta et démos";$("nh").textContent=s?"@"+s.insta:att.length?att.length+(att.length>1?" artistes dans la file":" artiste dans la file"):"À qui le tour ?";$("ns").textContent=s?s.titre:att.length?"Je passe dans l'ordre.":"Envoie ton Insta et ta démo.";$("onde").hidden=!s;
- $("suiv").replaceChildren.apply($("suiv"),r.length?[el("span","k","Ensuite")].concat(r.slice(0,2).map(function(x){return el("span","","@"+x.insta)}),r.length>2?[el("span","","+ "+(r.length-2))]:[]):[]);
- $("adr").replaceChildren(ouvert?"Envoie ton Insta : ":"Grand live le 2 février : ",el("b","","dondaco.github.io"))}
+function publie(){var s=EN,m=s&&(s.ext||!A.paused),r=att.filter(function(x){return !s||x.id!==s.id});$("nk").textContent=s?(m?"En écoute":"En pause"):"Live · Insta et démos";$("nh").textContent=s?"@"+s.insta:att.length?att.length+(att.length>1?" artistes dans la file":" artiste dans la file"):"À qui le tour ?";$("ns").textContent=s?s.titre:"";$("onde").hidden=!s;
+ var N=s?3:5,o=r.slice(0,N).map(function(x,i){var l=el("li",(i||s?"":"un")+(dejaVu&&!dejaVu[x.id]?" neuf":""));l.append(el("span","n",String(i+1)),el("span","p","@"+x.insta),el("span","d",x.lien?"Insta + démo":"Insta"));return l}),z=o.length;
+ if(ouvert)for(var i=z;i<N;i++){var v=el("li","vide");v.append(el("span","n",String(i+1)),el("span","p",i===z?"Ta place est ici":""));o.push(v)}
+ $("sk").hidden=!s||!o.length;$("sk").textContent="Ensuite"+(r.length>N?" · "+r.length+" en attente":"");
+ var cle=JSON.stringify([N,ouvert,r.map(function(x){return x.id})]);if(cle!==file0){file0=cle;$("suiv").replaceChildren.apply($("suiv"),o);dejaVu={};att.forEach(function(x){dejaVu[x.id]=1})}
+ $("adr").replaceChildren(ouvert?"Envoie le tien : ":"Grand live le 2 février : ",el("b","","dondaco.github.io"))}
 function onde(){var c=$("onde");if(!EN||c.hidden||!c.clientWidth)return;var d=window.devicePixelRatio||1,w=c.clientWidth*d,h=c.clientHeight*d;if(c.width!==w||c.height!==h){c.width=w;c.height=h}var g=c.getContext("2d"),n=72,p=w/n,av=!EN.ext&&isFinite(A.duration)&&A.duration?A.currentTime/A.duration:-1,t=performance.now()/1000,bouge=EN.ext||!A.paused;g.clearRect(0,0,w,h);
  for(var i=0;i<n;i++){var v=pics?pics[i]:.3+.28*Math.sin(i*.9+(bouge?t*5:0))*Math.sin(i*.37+(bouge?t*2.3:0))+.12*Math.sin(i*2.1);v=Math.max(.06,Math.min(1,v));var b=v*h;g.fillStyle=av<0||i/n<=av?"#e4611a":"rgba(120,60,10,.28)";g.beginPath();g.roundRect(i*p+p*.18,(h-b)/2,p*.64,b,p*.32);g.fill()}}
 setInterval(function(){if(!document.hidden)onde()},50);
