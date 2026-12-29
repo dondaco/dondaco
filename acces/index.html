@@ -440,6 +440,8 @@ header button{flex-shrink:0}
 .et-l small{display:block;margin-top:3px;font-size:14px;font-weight:400;line-height:1.4;color:rgba(255,243,223,.75)}.et-fin b{color:#ffc766;font-weight:600}
 .et-fin{margin:14px 0 0;padding-top:16px;border-top:1px solid rgba(255,220,170,.18);font-size:14px;line-height:1.45;color:rgba(255,243,223,.75)}
 .panel .scene{margin:0 0 22px}
+/* bouton « Envoie ton son » : visible seulement quand Donda a ouvert les envois (29/12) */
+.sonlive{justify-content:center;text-decoration:none;margin-bottom:18px;padding:16px 20px;font-size:16px}
 </style>
 
 <div class="bgimg"></div><div class="blob"></div><div class="grain"></div>
@@ -461,6 +463,7 @@ header button{flex-shrink:0}
 
   <main>
     <div id="form">
+      <a class="go sonlive" id="sonlive" href="../son/" hidden>Live TikTok : envoie ton son</a>
       <div class="proof lg beam" id="proof"><span class="dot"></span><span><b>129 artistes</b> sont déjà membres</span></div>
       <p class="lab" id="lab">Invitation · 1 sur 5</p>
       <h1 id="title"></h1>
@@ -814,4 +817,6 @@ document.addEventListener("input",function(e){if(e.target.tagName==="INPUT"){tic
 
 show();revenir();
 })();
+
+(function(){var h=location.hostname,api=/github\.io$/.test(h)?"https://donda-liste.dacruzr2011.workers.dev":h==="localhost"?"http://127.0.0.1:8799":"";if(api)fetch(api+"/son/etat").then(function(r){return r.json()}).then(function(j){if(j.ouvert===true)document.getElementById("sonlive").hidden=false}).catch(function(){})})();
 </script>
