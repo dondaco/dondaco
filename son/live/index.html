@@ -455,6 +455,25 @@ header button{flex-shrink:0}
 .g{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 details{margin-top:24px}summary{cursor:pointer;font-size:16px;font-weight:500;}
 .panel.lg,#file li,#faits li{background:rgba(255,249,240,.9)}#faits li{background:rgba(255,249,240,.72)}.panel>p{color:var(--fg)}#entree input.lg[type]{background:linear-gradient(180deg,rgba(110,40,0,.13),rgba(110,40,0,.05))!important}.g .b:not(.p):not(.x){background:rgba(120,60,10,.12)}.g .b:not(.p):hover{background:rgba(120,60,10,.22)}summary{width:max-content;background:rgba(255,249,240,.9);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.lec{position:sticky;bottom:14px;z-index:5;margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:20px;background:rgba(255,249,240,.97)}.lec .b{min-width:104px}.lec input{width:100%;height:28px;accent-color:#d9560f;cursor:pointer}.lec .t{font-size:16px}.lec .n{font-size:14px;font-weight:500;white-space:nowrap}
+/* Partie publique (scène ÉCOUTE du live, 0 à 780 px) : gros textes, aucun bouton. Le haut reste vide : TikTok y pose son bandeau. */
+#pub{display:none}
+@media (min-width:641px) and (min-height:900px){
+ body.live{overflow:hidden}.live .wrap{height:100vh;height:100dvh;max-width:none;padding:0;display:flex;flex-direction:column}.live header{display:none}.live main{padding:0;flex:1;min-height:0;display:flex;flex-direction:column}
+ .live #liste{display:flex;flex-direction:column;flex:1;min-height:0}.live #liste[hidden]{display:none}
+ .live #pub{display:flex;flex-direction:column;gap:20px;flex:none;box-sizing:border-box;height:780px;padding:196px 34px 24px}
+ .live #ctl{flex:1;min-height:0;overflow:auto;padding:14px 24px 20px;background:rgba(40,16,4,.5);border-top:2px solid rgba(255,249,240,.35)}
+ .live #ctl h1{display:none}.live .lec{position:sticky;top:-14px;bottom:auto;margin:0 0 12px}.live .tete{margin-bottom:12px}
+ .live #file li,.live #file li:first-child{padding:10px 14px}.live #file li:first-child .t{font-size:20px}
+}
+#now{border-radius:30px;padding:26px 32px 24px;background:rgba(255,249,240,.93);flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+#now .k{font:500 21px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#b8430c}
+#now .h{font-size:58px;font-weight:600;letter-spacing:-.035em;line-height:1.12;margin:12px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#now .s{font-size:31px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}#now .s:empty{display:none}
+#onde{display:block;width:100%;height:84px;margin-top:16px}#onde[hidden]{display:none}
+#suiv{display:flex;align-items:center;gap:12px;min-height:58px;overflow:hidden;font-size:27px;font-weight:500;color:#2a1c10}
+#suiv .k{flex:none;margin-right:4px}#suiv span:not(.k){background:rgba(255,249,240,.9);border-radius:18px;padding:11px 18px;white-space:nowrap;max-width:300px;overflow:hidden;text-overflow:ellipsis}#suiv .k{color:#fff4e2;text-shadow:0 1px 8px rgba(90,20,0,.6)}
+#adr{border-radius:20px;background:#2a1c10;color:#fff4e2;font-size:29px;font-weight:500;padding:16px 22px;text-align:center;white-space:nowrap}#adr b{color:#ffc23d;font-weight:600}
 .x{background:transparent;padding:12px 10px}.err{margin:12px 0 0;font-weight:500;color:#8e1f0c}.err:empty{display:none}
 #entree{max-width:460px}#entree .go{margin-top:14px}
 @media (max-width:640px){#file li,#faits li{grid-template-columns:32px minmax(0,1fr)}.g{grid-column:1/-1;justify-content:stretch}.g .b{flex:1}.g .x{flex:none}}
@@ -479,11 +498,15 @@ details{margin-top:24px}summary{cursor:pointer;font-size:16px;font-weight:500;}
       <p class="err" id="err" role="alert"></p>
     </section>
     <section id="liste" hidden>
+      <div id="pub"><div id="now"><div class="k" id="nk"></div><div class="h" id="nh"></div><div class="s" id="ns"></div><canvas id="onde" hidden></canvas></div><div id="suiv"></div><div id="adr"></div></div>
+      <div id="ctl">
       <div class="tete"><div class="proof lg" role="status"><span class="dot" id="dot"></span><span id="ouv"></span></div><button class="b" id="bouv" type="button"></button></div>
+      <div class="lec lg" id="lec" hidden><button class="b p" id="lp" type="button">Play</button><div><div class="t" id="lt"></div><input type="range" id="lr" min="0" max="1000" value="0" step="1" aria-label="Position dans la démo"></div><span class="n" id="ln"></span></div>
       <h1 id="titre"></h1>
       <p class="err" id="err2" role="alert"></p>
       <ol id="file"></ol>
       <details id="dfaits" hidden><summary id="sfaits"></summary><ol id="faits"></ol></details>
+      </div>
     </section>
   </main>
 </div>
@@ -493,24 +516,42 @@ var API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"http://127.0.0.1:8
 var $=function(i){return document.getElementById(i)},J="",D="",M="",ouvert=false,vu="",tour=0;
 try{J=localStorage.getItem("son_hote")||""}catch(e){}
 function appel(m,r,b){var a=new AbortController(),t=setTimeout(function(){a.abort()},15000),h=J?{Authorization:"Bearer "+J}:{};if(b)h["Content-Type"]="application/json";return fetch(API+r,{method:m,signal:a.signal,headers:h,body:b&&JSON.stringify(b)}).then(function(x){return x.json()}).finally(function(){clearTimeout(t)})}
-function sors(t){J="";try{localStorage.removeItem("son_hote")}catch(e){}$("liste").hidden=true;$("entree").hidden=false;$("fm").hidden=false;$("fc").hidden=true;$("err").textContent=t||""}
+function sors(t){A.pause();document.body.classList.remove("live");J="";try{localStorage.removeItem("son_hote")}catch(e){}$("liste").hidden=true;$("entree").hidden=false;$("fm").hidden=false;$("fc").hidden=true;$("err").textContent=t||""}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function bouton(x,c,f){var b=el("button","b "+(c||""),x);b.type="button";b.onclick=function(){b.disabled=true;f()};return b}
 function lien(x,c,u){var a=el("a","b "+(c||""),x);a.target="_blank";a.rel="noopener noreferrer";if(/^https:\/\//.test(u))a.href=u;return a}
-function ligne(s,n,fait){var li=el("li","lg"),d=el("div"),g=el("div","g"),site="";if(s.lien)try{site=new URL(s.lien).hostname.replace(/^(www|open|on|m)\./,"")}catch(e){}
- d.append(el("div","t","@"+s.insta),el("div","q",s.prenom+(s.lien?" · démo : "+s.titre+" · "+site:" · Insta seulement")));
- g.append(lien("Voir l'Insta",fait?"":"p","https://www.instagram.com/"+encodeURIComponent(s.insta)+"/"));if(s.lien)g.append(lien("Écouter la démo","",s.lien));
+var A=new Audio(),B={},joue=0,veut=0,EN=null,att=[],pics=null;
+// Partie publique : le son en cours, sinon la file. Le titre d'une démo ne s'affiche que quand Donda la lance.
+function publie(){var s=EN,m=s&&(s.ext||!A.paused),r=att.filter(function(x){return !s||x.id!==s.id});$("nk").textContent=s?(m?"En écoute":"En pause"):"Live · Insta et démos";$("nh").textContent=s?"@"+s.insta:att.length?att.length+(att.length>1?" artistes dans la file":" artiste dans la file"):"À qui le tour ?";$("ns").textContent=s?s.titre:att.length?"Je passe dans l'ordre.":"Envoie ton Insta et ta démo.";$("onde").hidden=!s;
+ $("suiv").replaceChildren.apply($("suiv"),r.length?[el("span","k","Ensuite")].concat(r.slice(0,2).map(function(x){return el("span","","@"+x.insta)}),r.length>2?[el("span","","+ "+(r.length-2))]:[]):[]);
+ $("adr").replaceChildren(ouvert?"Envoie ton Insta : ":"Grand live le 2 février : ",el("b","","dondaco.github.io"))}
+function onde(){var c=$("onde");if(!EN||c.hidden||!c.clientWidth)return;var d=window.devicePixelRatio||1,w=c.clientWidth*d,h=c.clientHeight*d;if(c.width!==w||c.height!==h){c.width=w;c.height=h}var g=c.getContext("2d"),n=72,p=w/n,av=!EN.ext&&isFinite(A.duration)&&A.duration?A.currentTime/A.duration:-1,t=performance.now()/1000,bouge=EN.ext||!A.paused;g.clearRect(0,0,w,h);
+ for(var i=0;i<n;i++){var v=pics?pics[i]:.3+.28*Math.sin(i*.9+(bouge?t*5:0))*Math.sin(i*.37+(bouge?t*2.3:0))+.12*Math.sin(i*2.1);v=Math.max(.06,Math.min(1,v));var b=v*h;g.fillStyle=av<0||i/n<=av?"#e4611a":"rgba(120,60,10,.28)";g.beginPath();g.roundRect(i*p+p*.18,(h-b)/2,p*.64,b,p*.32);g.fill()}}
+setInterval(function(){if(!document.hidden)onde()},50);
+function lisPics(id,u){pics=null;fetch(u).then(function(r){return r.arrayBuffer()}).then(function(b){return new OfflineAudioContext(1,8000,8000).decodeAudioData(b)}).then(function(a){if(joue!==id)return;var x=a.getChannelData(0),n=72,k=Math.floor(x.length/n),o=[],m=0;for(var i=0;i<n;i++){var s=0;for(var j=i*k;j<(i+1)*k;j+=4)s+=x[j]*x[j];o[i]=Math.sqrt(s/(k/4));m=Math.max(m,o[i])}if(m)pics=o.map(function(v){return Math.pow(v/m,1.3)})}).catch(function(){})}
+function ailleurs(s){A.pause();joue=veut=0;$("lec").hidden=true;pics=null;EN={id:s.id,insta:s.insta,titre:s.titre,ext:true};publie();window.open(s.lien,"_blank","noopener,noreferrer,width=840,height=560,left="+(screenX+10)+",top="+(screenY+outerHeight-570))}
+function temps(x){x=Math.floor(x||0);return Math.floor(x/60)+":"+("0"+x%60).slice(-2)}
+function prend(id,n){if(!B[id])B[id]=Promise.all(Array.from({length:n},function(_,i){return fetch(API+"/son/fichier?id="+id+"&partie="+i,{headers:{Authorization:"Bearer "+J}}).then(function(r){if(!r.ok)throw 0;return r.blob()})})).then(function(b){return URL.createObjectURL(new Blob(b,{type:b[0].type}))}).catch(function(e){delete B[id];throw e});return B[id]}
+function lance(s){if(joue===s.id&&A.src)return A.paused?A.play():A.pause();A.pause();veut=s.id;$("err2").textContent="";$("lec").hidden=false;$("lt").textContent="@"+s.insta+" · "+s.titre;$("ln").textContent="";$("lr").value=0;$("lp").disabled=true;$("lp").textContent="Je charge…";
+ prend(s.id,+s.lien.split(":")[2]).then(function(u){if(veut!==s.id)return;joue=s.id;EN=s;A.src=u;lisPics(s.id,u);publie();$("lp").disabled=false;return A.play()}).catch(function(){if(veut!==s.id)return;joue=0;$("lec").hidden=true;$("err2").textContent="Je n'arrive pas à lire la démo de @"+s.insta+". Analyse son Insta et passe au suivant."})}
+function boutons(){var m=!A.paused;$("lp").textContent=m?"Pause":"Play";document.querySelectorAll("[data-demo]").forEach(function(b){b.textContent=m&&+b.dataset.demo===joue?"Pause":"Play démo"});publie()}
+A.onplay=A.onpause=A.onended=boutons;A.ontimeupdate=A.onloadedmetadata=function(){var d=isFinite(A.duration)?A.duration:0;$("ln").textContent=temps(A.currentTime)+" / "+temps(d);if(d&&document.activeElement!==$("lr")||A.paused===false&&d)$("lr").value=A.currentTime/d*1000};
+$("lp").onclick=function(){A.paused?A.play():A.pause()};$("lr").oninput=function(){if(isFinite(A.duration))A.currentTime=this.value/1000*A.duration};
+function ligne(s,n,fait){var li=el("li","lg"),d=el("div"),g=el("div","g"),site="",fic=/^fichier:/.test(s.lien),eff=s.lien==="efface";if(s.lien&&!fic&&!eff)try{site=new URL(s.lien).hostname.replace(/^(www|open|on|m)\./,"")}catch(e){}
+ d.append(el("div","t","@"+s.insta),el("div","q",s.prenom+(s.lien?" · démo : "+s.titre+(eff?" · fichier effacé":site?" · "+site:""):" · Insta seulement")));
+ g.append(lien("Voir l'Insta",fait?"":"p","https://www.instagram.com/"+encodeURIComponent(s.insta)+"/"));if(fic){var pl=bouton("Play démo","",function(){pl.disabled=false;lance(s)});pl.dataset.demo=s.id;g.append(pl)}else if(s.lien&&!eff){var ec=bouton("Écouter la démo","",function(){ec.disabled=false;ailleurs(s)});g.append(ec)}
  if(fait)g.append(bouton("Remettre","x",function(){marque(s.id,"attente")}));else g.append(bouton("Fait","",function(){marque(s.id,"fait")}),bouton("Retirer","x",function(){marque(s.id,"retire")}));
  li.append(el("span","n",n),d,g);return li}
 function dessine(j){var cle=JSON.stringify(j);if(cle===vu)return;vu=cle;ouvert=j.ouvert;
  var a=j.sons.filter(function(s){return s.etat==="attente"}),f=j.sons.filter(function(s){return s.etat==="fait"}).reverse();
- $("entree").hidden=true;$("liste").hidden=false;$("ouv").textContent=ouvert?"Les envois sont ouverts":"Les envois sont fermés";$("dot").className="dot"+(ouvert?"":" off");$("bouv").textContent=ouvert?"Fermer les envois":"Ouvrir les envois";$("bouv").className="b"+(ouvert?"":" p");
+ att=a;document.body.classList.add("live");$("entree").hidden=true;$("liste").hidden=false;$("ouv").textContent=ouvert?"Les envois sont ouverts":"Les envois sont fermés";$("dot").className="dot"+(ouvert?"":" off");$("bouv").textContent=ouvert?"Fermer les envois":"Ouvrir les envois";$("bouv").className="b"+(ouvert?"":" p");
  $("titre").textContent=a.length?a.length+(a.length>1?" artistes à analyser":" artiste à analyser"):ouvert?"Personne pour l'instant.":"Ouvre les envois avant ton live.";
  $("file").replaceChildren.apply($("file"),a.map(function(s,i){return ligne(s,i+1)}));$("faits").replaceChildren.apply($("faits"),f.map(function(s){return ligne(s,"✓",true)}));
+ boutons();var pro=a.filter(function(s){return /^fichier:/.test(s.lien)})[0];if(pro)prend(pro.id,+pro.lien.split(":")[2]).catch(function(){});
  $("dfaits").hidden=!f.length;$("sfaits").textContent="Déjà passés ("+f.length+")"}
 function charge(){if(!J)return sors();var n=++tour;return appel("GET","/son/liste").then(function(j){if(n!==tour)return;if(j.error==="session")return sors("Reconnecte-toi.");if(j.error==="reserve")return sors("Cette adresse n'a pas accès à la liste.");if(!j.ok)throw 0;$("err2").textContent="";dessine(j)}).catch(function(){$(J&&!$("liste").hidden?"err2":"err").textContent="Pas de connexion au serveur. Je réessaie tout seul.";if($("liste").hidden)$("entree").hidden=false})}
 function agis(r,b){appel("POST",r,b).then(function(j){if(!j.ok)throw 0}).catch(function(){$("err2").textContent="Ça n'a pas marché. Réessaie."}).then(function(){vu="";$("bouv").disabled=false;charge()})}
-function marque(id,e){agis("/son/marquer",{id:id,etat:e})}
+function marque(id,e){if(e!=="attente"&&(joue===id||veut===id)){A.pause();joue=veut=0;$("lec").hidden=true}if(EN&&EN.id===id&&e!=="attente"){EN=null;publie()}agis("/son/marquer",{id:id,etat:e})}
 $("bouv").onclick=function(){this.disabled=true;agis("/son/ouvrir",{ouvert:!ouvert})};
 $("fm").onsubmit=function(e){e.preventDefault();M=$("mail").value.trim();$("err").textContent="";appel("POST","/membre/code",{email:M}).then(function(j){if(!j.ok){$("err").textContent=j.error==="email"?"Vérifie l'adresse.":"Trop de demandes. Réessaie plus tard.";return}D=j.demande;$("fm").hidden=true;$("fc").hidden=false;$("code").focus()}).catch(function(){$("err").textContent="Pas de connexion au serveur."})};
 $("fc").onsubmit=function(e){e.preventDefault();$("err").textContent="";appel("POST","/membre/entrer",{email:M,demande:D,code:$("code").value.trim()}).then(function(j){if(j.jeton){J=j.jeton;try{localStorage.setItem("son_hote",J)}catch(e){}$("code").value="";vu="";return charge()}if(j.error==="code"){$("err").textContent="Ce n'est pas le bon code.";return}sors("Ce code ne marche plus. Demandes-en un nouveau.")}).catch(function(){$("err").textContent="Pas de connexion au serveur."})};
