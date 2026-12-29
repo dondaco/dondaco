@@ -143,7 +143,7 @@ h1 .l2{display:block;color:var(--dim)}
 
     <div class="tray sonlive" id="sonlive" hidden><a class="go" href="https://dondaco.github.io/dondaco/son/">Live TikTok : envoie ton Insta et ta démo</a></div>
 
-    <section class="panel lg carte" aria-labelledby="t-join">
+    <section class="panel lg carte" id="invit" aria-labelledby="t-join">
       <div class="head"><p class="lab" id="t-join"><span class="gt">&gt;</span> REJOINS-NOUS</p></div>
       <p>Une méthode en 4 étapes, avec cours, outils et entraide. Tu postes ta démo, on t'aide à la finir.</p>
       <div class="tray"><a class="go" href="https://dondaco.github.io/dondaco/acces/">RECEVOIR TON INVITATION <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
@@ -179,7 +179,7 @@ function f(){w=false;var lim=.53*Math.max(innerHeight,innerWidth*(mq.matches?160
 document.querySelectorAll('.libre .lab').forEach(function(el){var r=el.getBoundingClientRect();el.classList.toggle('rouge',(r.top+r.bottom)/2>lim)})}
 function g(){if(!w){w=true;requestAnimationFrame(f)}}addEventListener('scroll',g,{passive:true});addEventListener('resize',g);f()})();
 /* bouton du live TikTok : visible seulement quand Donda a ouvert les envois (même règle que l'accueil) */
-(function(){if(!/github\.io$/.test(location.hostname))return;fetch("https://donda-liste.dacruzr2011.workers.dev/son/etat").then(function(r){return r.json()}).then(function(j){if(j.ouvert===true)document.getElementById("sonlive").hidden=false}).catch(function(){})})();
+(function(){if(!/github\.io$/.test(location.hostname))return;fetch("https://donda-liste.dacruzr2011.workers.dev/son/etat").then(function(r){return r.json()}).then(function(j){if(j.ouvert===true){document.getElementById("sonlive").hidden=false;document.getElementById("invit").style.display="none"}}).catch(function(){})})();
 /* reflet du verre qui suit le doigt ou la souris (comme l'accueil) */
 document.addEventListener("pointermove",function(e){var el=e.target.closest&&e.target.closest(".lg");if(!el)return;var r=el.getBoundingClientRect();el.style.setProperty("--mx",(e.clientX-r.left)+"px");el.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
 </script>
