@@ -2,8 +2,8 @@
 <html lang="fr" class="halo">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Envoie ton son · DONDA⁺</title>
-<meta name="description" content="Envoie ton son à Donda. Il l'écoute et te donne son avis en live sur TikTok. C'est gratuit.">
+<title>Envoie ton Insta et ta démo · DONDA⁺</title>
+<meta name="description" content="Donda analyse ton compte Instagram et ta démo en live sur TikTok, et te dit quoi améliorer. C'est gratuit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -473,17 +473,17 @@ form input.lg[type]{background:linear-gradient(180deg,rgba(110,40,0,.13),rgba(11
     <div id="haut">
       <div class="proof lg" id="etat" role="status"><span class="dot"></span><span id="etatx">Je regarde si les envois sont ouverts…</span></div>
       <p class="lab">Live TikTok</p>
-      <h1>Envoie ton son.</h1>
-      <p class="sub">Je l'écoute en live et je te dis ce que j'en pense, franchement. C'est gratuit.</p>
+      <h1>Envoie ton Insta et ta démo.</h1>
+      <p class="sub">J'analyse ton compte et j'écoute ta démo en live. Tu repars avec ce qui marche et ce qu'il faut changer. C'est gratuit.</p>
     </div>
     <form class="panel lg" id="f" novalidate hidden>
       <div><label class="field"><small>Ton prénom ou nom d'artiste</small><input class="lg" type="text" id="prenom" maxlength="40" autocomplete="nickname" enterkeyhint="next"></label><p class="err" data-e="prenom" role="alert"></p></div>
       <div><label class="field at0"><small>Ton Instagram</small><input class="lg" type="text" id="insta" maxlength="120" placeholder="ton.pseudo" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next"></label><p class="err" data-e="insta" role="alert"></p></div>
-      <div><label class="field"><small>Le titre du son</small><input class="lg" type="text" id="titre" maxlength="80" enterkeyhint="next"></label><p class="err" data-e="titre" role="alert"></p></div>
-      <div><label class="field"><small>Le lien pour l'écouter</small><input class="lg" type="url" id="lien" maxlength="600" placeholder="https://…" inputmode="url" autocapitalize="none" enterkeyhint="send"></label><span class="pnote">SoundCloud, Drive, Dropbox, YouTube, Spotify, untitled… Sur Drive, choisis « Tous les utilisateurs disposant du lien ».</span><p class="err" data-e="lien" role="alert"></p></div>
+      <div><label class="field"><small>Le titre de ta démo (facultatif)</small><input class="lg" type="text" id="titre" maxlength="80" enterkeyhint="next"></label><p class="err" data-e="titre" role="alert"></p></div>
+      <div><label class="field"><small>Le lien de ta démo</small><input class="lg" type="url" id="lien" maxlength="600" placeholder="https://…" inputmode="url" autocapitalize="none" enterkeyhint="send"></label><span class="pnote">Pas de démo ? Laisse vide, j'analyse juste ton Insta. Sinon : SoundCloud, Drive, Dropbox, YouTube, Spotify, untitled… Sur Drive, choisis « Tous les utilisateurs disposant du lien ».</span><p class="err" data-e="lien" role="alert"></p></div>
       <input class="piege" type="text" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div><label class="accord"><input type="checkbox" id="accord"><span>C'est mon son, et je suis d'accord que Donda l'écoute et montre mon Instagram en live.</span></label><p class="err" data-e="accord" role="alert"></p></div>
-      <div><button class="go inl" id="ok" type="submit">Envoyer mon son</button><p class="err" data-e="tout" role="alert"></p></div>
+      <div><label class="accord"><input type="checkbox" id="accord"><span>C'est mon compte et ma musique, et je suis d'accord que Donda montre mon Instagram et passe ma démo en live.</span></label><p class="err" data-e="accord" role="alert"></p></div>
+      <div><button class="go inl" id="ok" type="submit">Envoyer</button><p class="err" data-e="tout" role="alert"></p></div>
       <p class="legal">Tes infos servent seulement au live. Elles sont effacées après 30 jours.</p>
     </form>
     <div class="panel lg" id="ferme" hidden>
@@ -495,7 +495,7 @@ form input.lg[type]{background:linear-gradient(180deg,rgba(110,40,0,.13),rgba(11
       <h3>C'est reçu.</h3><div class="num" id="num"></div>
       <p id="finip"></p>
       <a class="go inl" href="https://www.tiktok.com/@dondacruz/live" target="_blank" rel="noopener">Aller sur le live</a>
-      <button class="autre" id="encore" type="button">Envoyer un autre son</button>
+      <button class="autre" id="encore" type="button">Envoyer une autre démo</button>
     </div>
     <div class="panel lg" id="suite" hidden>
       <h3>Le 2 février, je montre tout.</h3>
@@ -508,23 +508,24 @@ form input.lg[type]{background:linear-gradient(180deg,rgba(110,40,0,.13),rgba(11
 (function(){
 var API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"http://127.0.0.1:8799":"https://donda-liste.dacruzr2011.workers.dev";
 var $=function(i){return document.getElementById(i)},CH=["prenom","insta","titre","lien"],enCours=false;
-var ERR={prenom:"Il me faut ton prénom ou ton nom d'artiste.",insta:"Je ne reconnais pas ce pseudo. Écris-le comme sur Instagram, sans espace.",titre:"Il me faut le titre de ton son.",lien:"Ce lien ne marche pas ici. Copie le lien de partage depuis SoundCloud, Drive, Dropbox, YouTube ou Spotify.",accord:"Coche la case pour que je puisse l'écouter en live.",max:"Tu as déjà 3 sons dans la file. Attends que j'en écoute un.",plein:"La file est pleine pour ce live. Réessaie un peu plus tard.",trop:"Trop d'envois d'un coup. Réessaie dans une heure.",reseau:"Ça n'est pas parti. Vérifie ta connexion et réessaie."};
+var ERR={prenom:"Il me faut ton prénom ou ton nom d'artiste.",insta:"Je ne reconnais pas ce pseudo. Écris-le comme sur Instagram, sans espace.",titre:"Il me faut aussi le titre de ta démo.",vide:"Il me faut aussi le lien de ta démo. Pas de démo ? Efface le titre.",lien:"Ce lien ne marche pas ici. Copie le lien de partage depuis SoundCloud, Drive, Dropbox, YouTube ou Spotify.",accord:"Coche la case pour que je puisse te passer en live.",max:"Tu es déjà 3 fois dans la file. Attends que je passe à toi.",plein:"La file est pleine pour ce live. Réessaie un peu plus tard.",trop:"Trop d'envois d'un coup. Réessaie dans une heure.",reseau:"Ça n'est pas parti. Vérifie ta connexion et réessaie."};
 function dis(k,t){document.querySelectorAll(".err").forEach(function(e){e.textContent=e.dataset.e===k?t:""});CH.forEach(function(c){$(c).setAttribute("aria-invalid",c===k)});if(k&&$(k))$(k).focus()}
 function garde(l){CH.slice(0,2).forEach(function(c){try{l?$(c).value=localStorage.getItem("son_"+c)||$(c).value:localStorage.setItem("son_"+c,$(c).value)}catch(e){}})}
 function appel(m,r,b){var a=new AbortController(),t=setTimeout(function(){a.abort()},15000);return fetch(API+r,{method:m,signal:a.signal,headers:b?{"Content-Type":"application/json"}:{},body:b&&JSON.stringify(b)}).then(function(x){return x.json()}).finally(function(){clearTimeout(t)})}
-function montre(o,n){$("etat").hidden=!o;$("etatx").textContent=n?n+(n>1?" sons":" son")+" dans la file":"La file est vide : tu passes en premier";$("f").hidden=!o;$("ferme").hidden=o;$("suite").hidden=o}
+function montre(o,n){$("etat").hidden=!o;$("etatx").textContent=n?n+(n>1?" artistes":" artiste")+" dans la file":"La file est vide : tu passes en premier";$("f").hidden=!o;$("ferme").hidden=o;$("suite").hidden=o}
 function regarde(){appel("GET","/son/etat").then(function(j){if(!j.ok)throw 0;montre(j.ouvert,j.attente)}).catch(function(){montre(false);$("fermeh").textContent="La page n'arrive pas à se connecter.";$("fermep").textContent="Recharge-la dans un instant. Si ça continue, dis-le-moi en commentaire sur le live."})}
 garde(true);regarde();
 $("f").onsubmit=function(e){e.preventDefault();if(enCours)return;var b={accord:$("accord").checked,site:$("site").value};
- for(var i=0;i<CH.length;i++){b[CH[i]]=$(CH[i]).value.trim();if(!b[CH[i]])return dis(CH[i],ERR[CH[i]])}
+ for(var i=0;i<CH.length;i++){b[CH[i]]=$(CH[i]).value.trim();if(i<2&&!b[CH[i]])return dis(CH[i],ERR[CH[i]])}
+ if(b.lien&&!b.titre)return dis("titre",ERR.titre);if(b.titre&&!b.lien)return dis("lien",ERR.vide);
  if(!b.accord)return dis("accord",ERR.accord);
  dis();enCours=true;$("ok").disabled=true;$("ok").textContent="J'envoie…";
  appel("POST","/son/envoyer",b).then(function(j){
   if(j.error==="ferme")return montre(false);
   if(!j.ok)return dis(CH.concat("accord").indexOf(j.error)>-1?j.error:"tout",ERR[j.error]||ERR.reseau);
-  garde(false);$("num").textContent="n° "+j.place;$("finip").textContent=j.deja?"Ce son était déjà dans la file. Reste sur le live, je passe les sons dans l'ordre.":j.place===1?"Tu es le prochain son. Reste sur le live.":"C'est ta place dans la file. Reste sur le live, je passe les sons dans l'ordre.";
+  garde(false);$("num").textContent="n° "+j.place;$("finip").textContent=j.deja?"Tu étais déjà dans la file. Reste sur le live, je passe dans l'ordre.":j.place===1?"Tu passes en premier. Reste sur le live.":"C'est ta place dans la file. Reste sur le live, je passe dans l'ordre.";
   $("haut").hidden=$("f").hidden=true;$("fini").hidden=$("suite").hidden=false;$("titre").value=$("lien").value="";$("accord").checked=false;scrollTo(0,0);$("fini").focus({preventScroll:true})
- }).catch(function(){dis("tout",ERR.reseau)}).finally(function(){enCours=false;$("ok").disabled=false;$("ok").textContent="Envoyer mon son"})};
+ }).catch(function(){dis("tout",ERR.reseau)}).finally(function(){enCours=false;$("ok").disabled=false;$("ok").textContent="Envoyer"})};
 $("encore").onclick=function(){$("fini").hidden=true;$("haut").hidden=false;regarde()};
 })();
 </script>
