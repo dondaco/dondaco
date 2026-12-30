@@ -191,6 +191,7 @@ button{font:inherit}
 .scope{position:relative;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
 .scope canvas{display:block;width:100%;height:240px}
 .scope .lab{position:absolute;left:8px;top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim);text-transform:uppercase;pointer-events:none}
+@media (max-width:480px){html body .scope .lab.lab{letter-spacing:0!important;font-size:10px!important}}
 .scope .press{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--dim);pointer-events:none}
 .scope .press[hidden]{display:none}
 .ctrls{display:flex;flex-wrap:wrap;gap:16px 22px;justify-content:center;align-items:flex-end;padding:6px 0}
@@ -232,7 +233,7 @@ button{font:inherit}
 .mission[hidden]{display:none}
 .mission b{color:var(--amber);font-family:var(--mono);font-size:11px;letter-spacing:.08em;font-weight:500;margin-right:6px}
 .rack.warn{border-color:var(--cut)}
-.rack.warn .scope .good{opacity:1;background:rgba(255,90,60,.12);color:var(--cut);border-color:var(--cut)}
+.rack.warn .scope .good{opacity:1;background:#fbe0d6;color:var(--cut);border-color:var(--cut)}
 .cvhint{margin:-6px 0 0;font-family:var(--mono);font-size:11px;color:var(--dim)}
 .cvhint[hidden]{display:none}
 .rackfoot{display:flex;justify-content:flex-end}
@@ -578,7 +579,7 @@ function drawCurve(dbAt,range=24){ const y=db=>16+(H-30)*(0.5-db/(2*range));
   g.strokeStyle=css('--line');g.setLineDash([3,4]);g.beginPath();g.moveTo(0,y(0));g.lineTo(W,y(0));g.stroke();g.setLineDash([]);
   g.beginPath(); for(let x=0;x<=W;x+=2){const f=FMIN*Math.pow(FMAX/FMIN,x/W),v=y(Math.max(-range,Math.min(range,dbAt(f))));x?g.lineTo(x,v):g.moveTo(x,v);}
   g.strokeStyle=css('--amber'); g.lineWidth=2.5; g.stroke(); g.lineTo(W,y(0)); g.lineTo(0,y(0)); g.closePath(); g.fillStyle='rgba(255,154,31,.16)'; g.fill();
-  g.fillStyle=css('--dim'); g.fillText('+'+range+' dB',W-44,26); g.fillText('-'+range+' dB',W-44,H-18); }
+  g.fillStyle=css('--dim'); g.fillText('+'+range+' dB',W-44,44); g.fillText('-'+range+' dB',W-44,H-18); }
 
 /* =================================================================== */
 /*  MODULES                                                            */
@@ -645,7 +646,7 @@ const modEQ={id:'eq',name:'EQ',sub:'Monter, couper, nettoyer',lab:'spectre + cou
     if(step.useEq||step.style){ const fr1=new Float32Array([0]), mag=new Float32Array(1), ph=new Float32Array(1);
       drawCurve(f=>{ if(!p.on) return 0; let m=1; fr1[0]=f; for(const nd of nodes){ nd.getFrequencyResponse(fr1,mag,ph); m*=mag[0]; } return 20*Math.log10(m+1e-9); }); }
     if(this.handlesOn(p,step)){ const y=db=>16+(H-30)*(0.5-db/48); EQ_STYLES.classic(p).forEach((b,i)=>{ const X=fx(b.f),Y=y(b.g); g.beginPath(); g.arc(X,Y,i===this.drag?9:7,0,7); g.fillStyle=i===this.drag?css('--amber'):css('--screen'); g.fill(); g.strokeStyle=css('--amber'); g.lineWidth=2; g.stroke(); g.fillStyle=i===this.drag?css('--ink'):css('--fg'); g.font='10px "IBM Plex Mono",monospace'; g.fillText(String(i+1),X-3,Y+3.5); }); }
-    if(step.boostSat||(step.style==='review'&&p.sat)){ const d=playing?this.satDb():0; this.lastSat=d; g.fillStyle=css('--screen'); g.fillRect(40,20,170,18); g.fillStyle=d>0?css('--cut'):css('--line'); g.fillRect(40,20,Math.min(170,d*14),18); g.fillStyle=css('--fg'); g.font='10px "IBM Plex Mono",monospace'; g.fillText('SATURATION +'+fr(d,1)+' dB au-delà de −6 dBFS',44,33); } },
+    if(step.boostSat||(step.style==='review'&&p.sat)){ const d=playing?this.satDb():0; this.lastSat=d; const t='SATURATION +'+fr(d,1)+' dB'+(W<420?'':' au-delà de −6 dBFS'); g.font='10px "IBM Plex Mono",monospace'; g.fillStyle=d>0?css('--cut'):css('--screen'); g.fillRect(40,W<420?32:20,g.measureText(t).width+10,18); g.fillStyle=d>0?'#fff':css('--fg'); g.fillText(t,45,W<420?45:33); } },
   zones(p){ const Z=EQ_ZONES, top=16, bot=H-14; g.font='10px "IBM Plex Mono",monospace';
     Z.forEach((z,i)=>{ const x0=fx(Math.max(FMIN,z[0])), x1=fx(Math.min(FMAX,z[1])), cur=p.center>=z[0]&&p.center<z[1];
       if(cur){ g.fillStyle='rgba(255,154,31,.08)'; g.fillRect(x0,top,x1-x0,bot-top); }
@@ -717,7 +718,7 @@ const modComp={id:'comp',name:'Compression',sub:'Tenir le volume',lab:'courbe + 
   update(p){ this.pr.set({bypass:p.bypass,inG:p.inG,thresh:p.thresh,ratio:p.ratio,knee:p.knee,attack:p.attack,release:p.release,look:p.look,outG:p.outG,dir:p.dir,mode:p.mode,sat:p.sat});
     const m=p.bypass?1:p.mix/100; this.n.wet.gain.value=m; this.n.dry.gain.value=1-m; },
   stat(p,x){ return CompCore.prototype.stat.call({p},x); },
-  draw(p,step){ const S=Math.min(H-24,W*0.42), ox=12, oy=12, X=d=>ox+S*(d+60)/60, Y=d=>oy+S*(1-(Math.max(-60,Math.min(0,d))+60)/60);
+  draw(p,step){ const S=Math.min(H-46,W*0.42), ox=12, oy=30, X=d=>ox+S*(d+60)/60, Y=d=>oy+S*(1-(Math.max(-60,Math.min(0,d))+60)/60);
     g.strokeStyle=css('--line'); g.lineWidth=1; g.strokeRect(ox+.5,oy+.5,S,S); g.fillStyle=css('--dim'); g.font='10px "IBM Plex Mono",monospace';
     g.fillText('entrée →',ox+S-52,oy+S+11); g.save(); g.translate(ox-2,oy+40); g.rotate(-Math.PI/2); g.fillText('sortie',0,0); g.restore();
     g.setLineDash([3,4]); g.beginPath(); g.moveTo(X(-60),Y(-60)); g.lineTo(X(0),Y(0)); g.stroke(); g.setLineDash([]);
@@ -727,7 +728,7 @@ const modComp={id:'comp',name:'Compression',sub:'Tenir le volume',lab:'courbe + 
     if(playing&&L.lvl>-60){ g.fillStyle=css('--amber-soft'); g.beginPath(); g.arc(X(L.lvl),Y(p.bypass?L.lvl:this.stat(p,L.lvl)),5,0,7); g.fill(); }
     const v=playing?L.gr:0; this.gr.push(v); if(this.gr.length>200) this.gr.shift();
     const gx=ox+S+24, gw=W-gx-8, mid=oy+S/2; g.strokeStyle=css('--line'); g.strokeRect(gx+.5,oy+.5,gw,S); g.beginPath(); g.moveTo(gx,mid); g.lineTo(gx+gw,mid); g.stroke();
-    g.fillStyle=css('--dim'); g.fillText('gain appliqué (±24 dB) : rouge = baisse, vert = hausse',gx+4,oy+S+11);
+    g.fillStyle=css('--dim'); g.fillText(W<420?'rouge = baisse':'gain appliqué (±24 dB) : rouge = baisse, vert = hausse',gx+4,oy+S+11);
     this.gr.forEach((q,i)=>{ const h=(S/2)*Math.min(24,Math.abs(q))/24; if(h<0.5) return; g.fillStyle=q<0?css('--cut'):css('--ok'); g.fillRect(gx+gw*(i/200),q<0?mid:mid-h,Math.max(1.5,gw/200),h); });
     g.fillStyle=css('--fg'); g.font='22px VT323,monospace'; g.fillText((v>0?'+':v<0?'−':'')+fr(Math.abs(v))+' dB',gx+8,oy+24);
     const ms_=[]; if(p.sat||step.meters==='sat') ms_.push(['SATURATION · au-delà de −6 dBFS',L.sat,css('--amber')]); if(step.meters) ms_.push(['CLIP · au-delà de 0 dBFS',L.clip,css('--cut')]);
@@ -775,7 +776,7 @@ const modSat={id:'sat',name:'Saturation',sub:'Chaleur, grain, distorsion',lab:'f
   wire(){ const n=this.n; input.connect(n.e1); n.e1.connect(n.e2); n.e2.connect(n.e3); n.e3.connect(n.prn); n.prn.connect(n.lp); n.lp.connect(n.wet); n.wet.connect(n.og); input.connect(n.dry); n.dry.connect(n.og); n.og.connect(n.scope); n.og.connect(output); },
   update(p){ const n=this.n; this.pr.set({bypass:p.bypass,drive:p.drive,shape:p.shape,bias:p.bias,dmode:p.dmode,amount:p.amount,cross:p.cross,bits:p.bits,rate:+p.rate,hyst:p.hyst,slew:p.slew});
     n.e1.gain.value=p.eLo;n.e2.gain.value=p.eMid;n.e3.gain.value=p.eHi;n.lp.frequency.value=p.tone; const m=p.bypass?0:p.mix/100; n.wet.gain.value=m*Math.pow(10,p.out/20); n.dry.gain.value=1-m; },
-  draw(p,step){ const S=Math.min(H-24,W*0.42), ox=12, oy=12; g.strokeStyle=css('--line'); g.lineWidth=1; g.strokeRect(ox+.5,oy+.5,S,S);
+  draw(p,step){ const S=Math.min(H-46,W*0.42), ox=12, oy=30; g.strokeStyle=css('--line'); g.lineWidth=1; g.strokeRect(ox+.5,oy+.5,S,S);
     g.beginPath(); g.moveTo(ox,oy+S/2); g.lineTo(ox+S,oy+S/2); g.moveTo(ox+S/2,oy); g.lineTo(ox+S/2,oy+S); g.stroke();
     g.setLineDash([3,4]); g.beginPath(); g.moveTo(ox,oy+S); g.lineTo(ox+S,oy); g.stroke(); g.setLineDash([]);
     const P={...p,rate:+p.rate}; g.beginPath(); for(let i=0;i<=400;i++){const x=i/200-1,y=p.bypass?x:SatCore.f(P,x),X=ox+S*i/400,Y=oy+S*(1-(Math.max(-1.2,Math.min(1.2,y))+1)/2); i?g.lineTo(X,Y):g.moveTo(X,Y);} g.strokeStyle=css('--amber'); g.lineWidth=2.5; g.stroke();
@@ -841,7 +842,7 @@ const modRev={id:'rev',name:'Reverb',sub:'Espace et profondeur',lab:'réponse de
     if(key!==this.irKey){ const mk=()=>{ this.ir=revIR(p,basic,conv); n.cv.buffer=this.ir; this.irKey=key; this.basic=basic; }; clearTimeout(this.tm); if(!this.ir) mk(); else this.tm=setTimeout(mk,140); }
     n.hp.frequency.value=p.hp; const dpt=p.cdepth/100; n.dg.gain.value=dpt*0.8; n.mg.gain.value=1-dpt*0.4; this.lg.gain.value=dpt*0.006; n.lfo.frequency.value=p.crate;
     this.pr.set({duck:p.duck}); const m=p.bypass?0:p.mix/100; n.wet.gain.value=m*1.2; n.dry.gain.value=1-m; n.og.gain.value=Math.pow(10,p.outG/20); },
-  draw(p,step){ if(!this.ir) return; const d=this.ir.getChannelData(0), len=d.length, ox=10, oy=14, w=W-20, h=H-34, sr=ac.sampleRate;
+  draw(p,step){ if(!this.ir) return; const d=this.ir.getChannelData(0), len=d.length, ox=10, oy=34, w=W-20, h=H-54, sr=ac.sampleRate;
     g.strokeStyle=css('--line'); g.lineWidth=1; g.beginPath(); g.moveTo(ox,oy+h); g.lineTo(ox+w,oy+h); g.stroke(); g.fillStyle=css('--dim'); g.font='10px "IBM Plex Mono",monospace';
     const tot=Math.max(0.05,len/sr), stp=tot>4?1:tot>1?0.5:tot>0.2?0.1:0.01; for(let s=0;s<=tot+1e-6;s+=stp){ const x=ox+w*s/tot; g.fillText(tot<0.2?Math.round(s*1000)+' ms':fr(s,1)+' s',x+2,oy+h+12); }
     let mx=1e-9; for(let j=0;j<len;j+=8) mx=Math.max(mx,Math.abs(d[j]));
@@ -886,13 +887,13 @@ const modDe={id:'de',name:'De-esser',sub:'Calmer les S qui sifflent',lab:'siffla
   wire(){ input.connect(this.sh); this.sh.connect(this.de.node); this.de.node.connect(output); if(!this.an){this.an=ac.createAnalyser();this.an.fftSize=4096;this.an.smoothingTimeConstant=.6;this.fb=new Float32Array(this.an.frequencyBinCount);this.pk=new Float32Array(this.an.frequencyBinCount).fill(-120);} input.connect(this.an); },
   update(p){ this.sh.gain.value=0; this.de.set({freq:p.freq,thresh:p.thresh,range:p.range,mode:p.mode,listen:p.listen,bypass:p.bypass}); },
   draw(p,st){ if(st&&st.spec) return this.spec(p); if(st&&st.modeViz) return this.modeView(p);
-    const top=14,bot=H-18,y=db=>top+(bot-top)*(Math.min(0,Math.max(-60,db))/-60), N=240, x=i=>36+(W-40)*i/(N-1);
+    const top=34,bot=H-18,y=db=>top+(bot-top)*(Math.min(0,Math.max(-60,db))/-60), N=240, x=i=>36+(W-40)*i/(N-1);
     g.strokeStyle=css('--line'); g.lineWidth=1; g.fillStyle=css('--dim'); g.font='10px "IBM Plex Mono",monospace';
     for(const d of [0,-20,-40,-60]){const yy=Math.round(y(d))+.5; g.beginPath(); g.moveTo(36,yy); g.lineTo(W,yy); g.stroke(); g.fillText(d,6,yy+3);}
     const off=N-this.h.gr.length; g.fillStyle=css('--cut'); this.h.gr.forEach((v,i)=>{const hh=(bot-top)*Math.min(1,v/40); if(hh>0.5) g.fillRect(x(i+off),top,Math.max(2,(W-40)/N),hh);});
     g.beginPath(); this.h.det.forEach((v,i)=>{const X=x(i+off),Y=y(v); i?g.lineTo(X,Y):g.moveTo(X,Y);}); g.strokeStyle=css('--amber'); g.lineWidth=2; g.stroke();
     const ty=Math.round(y(p.thresh))+.5; g.setLineDash([5,4]); g.strokeStyle=css('--fg'); g.beginPath(); g.moveTo(36,ty); g.lineTo(W,ty); g.stroke(); g.setLineDash([]);
-    g.fillStyle=css('--fg'); g.fillText('threshold',W-40,ty-4); g.fillStyle=css('--cut'); g.fillText('réduction ↓',40,bot+13); },
+    g.fillStyle=css('--fg'); g.fillText('threshold',W-62,ty<44?ty+12:ty-4); g.fillStyle=css('--cut'); g.fillText('réduction ↓',40,bot+13); },
   /* « Le mode » : la zone qui baisse pendant un S, en rouge. Split band = seulement les aigus ; wideband = toute la voix. */
   modeView(p){ this.spec(p); const v=(this.last&&playing)?Math.min(1,this.last.gr/12):0, xf=fx(p.freq), wide=p.mode==='wide', x0=wide?0:xf;
     g.fillStyle='rgba(255,90,60,'+(0.12+0.5*v)+')'; g.fillRect(x0,16,W-x0,H-30);
@@ -991,7 +992,7 @@ const modClip={id:'clip',name:'Clipping',sub:'Raboter les crêtes',lab:'onde + p
     n.sin.fftSize=2048; n.sout.fftSize=2048; n.mute.gain.value=0; this.n=n; this.update(p); },
   wire(){ const n=this.n; input.connect(n.dg); n.dg.connect(n.sin); n.sin.connect(n.mute); n.mute.connect(output); n.dg.connect(n.prn); n.prn.connect(n.og); n.og.connect(n.sout); n.og.connect(output); },
   update(p){ const n=this.n; n.dg.gain.value=p.bypass?1:Math.pow(10,p.drive/20); this.pr.set({bypass:p.bypass,ceil:p.ceil,soft:p.soft,delta:p.delta}); n.og.gain.value=Math.pow(10,p.outG/20); },
-  draw(p,step){ const S=Math.min(H-24,W*0.34), ox=12, oy=12; g.font='10px "IBM Plex Mono",monospace';
+  draw(p,step){ const S=Math.min(H-50,W*0.34), ox=12, oy=34; g.font='10px "IBM Plex Mono",monospace';
     g.strokeStyle=css('--line'); g.lineWidth=1; g.strokeRect(ox+.5,oy+.5,S,S); g.beginPath(); g.moveTo(ox,oy+S/2); g.lineTo(ox+S,oy+S/2); g.moveTo(ox+S/2,oy); g.lineTo(ox+S/2,oy+S); g.stroke();
     g.setLineDash([3,4]); g.beginPath(); g.moveTo(ox,oy+S); g.lineTo(ox+S,oy); g.stroke(); g.setLineDash([]);
     const D=Math.pow(10,(p.bypass?0:p.drive)/20); g.beginPath(); for(let i=0;i<=300;i++){ const x=i/150-1, X=ox+S*i/300, Y=oy+S*(1-(Math.max(-1.1,Math.min(1.1,p.bypass?x:ClipCore.f(p,x*D)))+1)/2); i?g.lineTo(X,Y):g.moveTo(X,Y); }
@@ -999,14 +1000,13 @@ const modClip={id:'clip',name:'Clipping',sub:'Raboter les crêtes',lab:'onde + p
     const gx=ox+S+20, gw=W-gx-8, c=Math.pow(10,p.ceil/20), Yv=v=>oy+S/2-S/2*Math.max(-1.15,Math.min(1.15,v))/1.15;
     g.strokeStyle=css('--line'); g.strokeRect(gx+.5,oy+.5,gw,S); 
     g.strokeStyle=css('--cut'); g.setLineDash([4,4]); g.beginPath(); g.moveTo(gx,Yv(c)); g.lineTo(gx+gw,Yv(c)); g.moveTo(gx,Yv(-c)); g.lineTo(gx+gw,Yv(-c)); g.stroke(); g.setLineDash([]);
-    g.fillStyle=css('--cut'); g.fillText('plafond '+fr(p.ceil,1)+' dB',gx+gw-110,Yv(c)-4);
-    g.fillText("crêtes sur 2 s : clair = avant, orange = après, rouge = raboté",gx+4,oy+S+11);
+    g.fillText(W<420?"rouge = raboté":"crêtes sur 2 s : clair = avant, orange = après, rouge = raboté",gx+4,oy+S+11);
     const L=80, bw=gw/L; this.hist.forEach(([pa,pb],i)=>{ const x=gx+i*bw; const ya=Yv(pa)-oy, yb=Yv(pb)-oy, cy=oy+S/2;
       g.fillStyle='rgba(246,226,198,.25)'; g.fillRect(x,Yv(pa),bw-1,(cy-Yv(pa))*2);
       if(pa>pb+0.002&&!p.delta){ g.fillStyle=css('--cut'); g.fillRect(x,Yv(pa),bw-1,Yv(pb)-Yv(pa)); g.fillRect(x,Yv(-pb),bw-1,Yv(-pa)-Yv(-pb)); }
       g.fillStyle=css('--amber'); g.fillRect(x,Yv(pb),bw-1,(cy-Yv(pb))*2); });
-    if(playing){ const now=this.last?this.last.cut:0; this.hold=Math.max(now,(this.hold||0)*0.97); const v=this.hold; g.fillStyle=css('--screen'); g.fillRect(gx+8,oy+8,200,16); g.fillStyle=v>0.05?css('--cut'):css('--line'); g.fillRect(gx+8,oy+8,200*Math.min(1,v/12),16);
-      g.fillStyle=css('--fg'); g.fillText(p.bypass?'BYPASS':p.delta?'TU ÉCOUTES CE QU\'ON ENLÈVE':v>0.05?'CRÊTES RABOTÉES −'+fr(v,1)+' dB':'RIEN NE DÉPASSE',gx+12,oy+20); } },
+    { const t='plafond '+fr(p.ceil,1)+' dB'; g.fillStyle=css('--screen'); const n=W<420, tx=n?gx+8:gx+gw-195, ty=n?Yv(-c)+3:Yv(c)-15; g.fillRect(tx,ty,g.measureText(t).width+10,14); g.fillStyle=css('--cut'); g.fillText(t,tx+5,ty+11); }
+    if(playing){ const now=this.last?this.last.cut:0; this.hold=Math.max(now,(this.hold||0)*0.97); const v=this.hold; const t=p.bypass?'BYPASS':p.delta?'TU ÉCOUTES CE QU\'ON ENLÈVE':v>0.05?'CRÊTES RABOTÉES −'+fr(v,1)+' dB':'RIEN NE DÉPASSE'; g.fillStyle=v>0.05?css('--cut'):css('--screen'); g.fillRect(gx+8,oy+8,g.measureText(t).width+10,16); g.fillStyle=v>0.05?'#fff':css('--fg'); g.fillText(t,gx+13,oy+20); } },
   steps:[
     {t:'C\'est quoi, le clipping ?',k:'BASES',c:['drive','bypass'],set:{bypass:false,drive:6,ceil:-0.3,soft:0,delta:false,outG:0},src:'drums',
      p:['Un son numérique a un plafond : 0 dB. Tout ce qui dépasse est coupé net, l\'onde devient plate en haut et en bas. C\'est le clipping. Quand ça arrive par accident (le voyant rouge de ton logiciel), ça craque : c\'est à éviter.','Mais un clipper, c\'est un outil qui fait la même chose exprès, en contrôlant où et comment. Monte le gain d\'entrée et regarde les crêtes de la batterie se faire raboter sur la ligne rouge.']},
@@ -1237,10 +1237,10 @@ function cvKnob(p,X,st){ const k=st.f||(st.c||[]).find(k=>mod.ctrl[k]&&mod.ctrl[
 modEQ.cvSet=(p,X,Y,st)=>{ if(p.isolate&&st.c.includes('isolate')){ touch('center'); p.center=Math.max(40,Math.min(16000,xToFreq(X))); return true; }
   if(st.useEq){ touch('freq'); p.freq=Math.max(20,Math.min(20000,xToFreq(X))); if(!['highpass','lowpass','notch'].includes(p.shape)) p.gain=Math.round(Math.max(-18,Math.min(18,yToDb48(Y)))*2)/2; return true; } return false; };
 modEQ.cvHint=st=>st.c.includes('isolate')?'Glisse sur le graphique pour déplacer la tranche.':st.useEq?'Glisse sur le graphique : de gauche à droite = Frequency, de haut en bas = Gain.':modEQ.handlesOn(P,st)?'Attrape les points numérotés sur la courbe : gauche-droite = Freq, haut-bas = Gain.':'';
-modComp.cvSet=(p,X,Y,st)=>{ const S=Math.min(H-24,W*0.42); if(st.f==='thresh'||X<12+S){ if(X>12+S) return false; p.thresh=Math.round(Math.max(-60,Math.min(0,-60+60*(X-12)/S))); return true; } return cvKnob(p,X,st); };
+modComp.cvSet=(p,X,Y,st)=>{ const S=Math.min(H-46,W*0.42); if(st.f==='thresh'||X<12+S){ if(X>12+S) return false; p.thresh=Math.round(Math.max(-60,Math.min(0,-60+60*(X-12)/S))); return true; } return cvKnob(p,X,st); };
 modComp.cvHint=st=>st.f==='thresh'?'Glisse sur la courbe de gauche à droite pour placer le Threshold.':'';
 modDe.cvSet=(p,X,Y,st)=>{ if(st.spec){ p.freq=Math.round(Math.max(3000,Math.min(11000,xToFreq(X)))/100)*100; return true; }
-  if(st.f==='thresh'){ const top=14,bot=H-18; p.thresh=Math.round(Math.max(-60,Math.min(0,-60*(Y-top)/(bot-top)))); return true; } return cvKnob(p,X,st); };
+  if(st.f==='thresh'){ const top=34,bot=H-18; p.thresh=Math.round(Math.max(-60,Math.min(0,-60*(Y-top)/(bot-top)))); return true; } return cvKnob(p,X,st); };
 modDe.cvHint=st=>st.spec?'Glisse sur le graphique pour placer la Frequency.':st.f==='thresh'?'Glisse de haut en bas sur le graphique pour placer le Threshold.':'';
 let ctrlEls=[];
 function cvHintFor(st){ if(mod.cvHint){ const h=mod.cvHint(st); if(h) return h; } if(mod===modEQ) return ''; const k=st.f||(st.c||[]).find(k=>mod.ctrl[k]&&mod.ctrl[k].type==='knob'); const d=k&&mod.ctrl[k];
@@ -1264,7 +1264,7 @@ function checkOk(){ const st=mod.steps[stepI]; if(st.seen){ st._seen=st._seen||n
       if(ok&&!st._adv){ st._adv=true; setTimeout(()=>{ if(mod.steps[stepI]!==st) return; st._snd++; st._adv=false; st._sndOk=false; Object.assign(P,{c1g:0,c2g:0,c3g:0,c4g:0,c1f:120,c2f:400,c3f:2500,c4f:8000}); if(built){ mod.update(P); rewire(); } ctrlEls.forEach(w=>w._draw&&w._draw()); if(st._snd<4&&playing){ stopSrc(); play(SNDS[st._snd]); } else if(st._snd<4) preferred=SNDS[st._snd]; },1800); } } }
   if(st.mission){ const m=st.mission(P,st); if(m!==st._m){ st._m=m; $('mission').innerHTML=m; } }
   let ok=false; try{ ok=st.ok?st.ok(P,st):false; }catch(e){}
-  const warn=ok&&typeof ok==='object'&&ok.warn; if(warn) ok=false; ok=!!ok;
+  let warn=ok&&typeof ok==='object'&&ok.warn; if(warn){ ok=false; st._warn=warn; st._warnT=performance.now(); } else if(playing&&st._warn&&performance.now()-st._warnT<1500){ warn=st._warn; ok=false; } ok=!!ok;
   let msg=''; if(ok){ let t=st.okt; if(typeof t==='function') t=t(P,st); else if(t&&typeof t==='object') t=t[curSrc]||t.voice; msg=(String(t||'C\'est ça !').startsWith('✓')?'':'✓ ')+(t||'C\'est ça !'); } else if(warn) msg='⚠ '+warn;
   const r=document.querySelector('.rack'); r.classList.toggle('ok',ok); r.classList.toggle('warn',!!warn); if($('goodMsg').textContent!==msg) $('goodMsg').textContent=msg; }
 
@@ -1294,7 +1294,7 @@ function goStep(i,reset){ stepI=Math.max(0,Math.min(mod.steps.length-1,i)); cons
   mod.steps.forEach((st,j)=>{ const b=document.createElement('button'); b.className='step'; if(j===stepI) b.setAttribute('aria-current','step');
     b.innerHTML=`<span class="num">${j+1}</span><span class="lbl">${st.t}<em class="${st.k==='AVANCÉ'?'adv':''}">${st.k}</em></span>`; b.onclick=()=>goStep(j,true); $('rail').appendChild(b); });
   const cc=$('ctrls'); cc.innerHTML='';
-  ctrlEls=[]; ['_seen','_di','_fk','_seqDone','_qn','_qw','_zones','_b','_bandsAll','_sndOk','_adv','_m'].forEach(x=>s[x]=null); s._snd=0; touchT={}; touchLast={}; if(mod===modEQ) modEQ._touched=new Set(); quizOK=false; const keys=s.c.filter(k=>k!=='bypass'&&!(k==='on'&&mod===modEQ)&&!(s.hide||[]).includes(k)&&mod.ctrl[k]); let gEl=null, gName=null;
+  ctrlEls=[]; ['_seen','_di','_fk','_seqDone','_qn','_qw','_zones','_b','_bandsAll','_sndOk','_adv','_m','_warn','_warnT'].forEach(x=>s[x]=null); s._snd=0; touchT={}; touchLast={}; if(mod===modEQ) modEQ._touched=new Set(); quizOK=false; const keys=s.c.filter(k=>k!=='bypass'&&!(k==='on'&&mod===modEQ)&&!(s.hide||[]).includes(k)&&mod.ctrl[k]); let gEl=null, gName=null;
   keys.forEach(k=>{ const d=mod.ctrl[k], get=()=>P[k], set=v=>{P[k]=v; touch(k); if(built){ mod.update(P); if(mod===modEQ) rewire(); } renderPwr(); };
     const w=d.type==='knob'?knob(d,get,set):d.type==='switch'?switcher(d,get,set):selector(d,get,set); w._k=k; if(k===(s.seq?s.seq[0].k:s.f)) w.classList.add('focus'); ctrlEls.push(w);
     const G=GRP[k]; if(G){ if(G[0]!==gName){ gName=G[0]; gEl=document.createElement('div'); gEl.className='grp'; gEl.dataset.g=G[0]; gEl.innerHTML='<h4>'+shapeIcon(G[1])+G[0]+'</h4>'; cc.appendChild(gEl); } gEl.appendChild(w); } else { gName=null; cc.appendChild(w); } });
@@ -1390,7 +1390,7 @@ P={...mod.params}; renderMods(); goStep(0,true); route(); loop();
 :where(html:not(.sombre)) .rack.ok{box-shadow:0 0 0 1px var(--ok),0 0 26px rgba(86,186,56,.22)}
 :where(html:not(.sombre)) .grp.okb{background:rgba(232,248,237,.35)}
 :where(html:not(.sombre)) .mission{background:rgba(194,107,0,.07)}
-:where(html:not(.sombre)) .rack.warn .scope .good{background:rgba(223,34,0,.12)}
+:where(html:not(.sombre)) .rack.warn .scope .good{background:#fbe0d6}
 :where(html:not(.sombre)) .knob.focus,:where(html:not(.sombre)) .sw.focus,:where(html:not(.sombre)) .sel.focus{background:linear-gradient(180deg,rgba(194,107,0,.16),rgba(194,107,0,.04))}
 </style>
 <!-- verre:debut · Verre liquide, DA de la liste d’attente (Donda, 18/12). Fichiers publiés à côté : verre.css, verre.js, fonds/*.jpg -->
