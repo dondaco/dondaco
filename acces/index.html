@@ -567,9 +567,12 @@ header button{flex-shrink:0}
       <div class="panel lg appel" id="appel">
         <p class="lab" style="margin:0 0 10px">Mardi 2 février · 20 h · en direct, en groupe</p>
         <h3>La présentation en direct.</h3>
-        <p>Une présentation gratuite en ligne, avec tous les inscrits : je présente tout ce qui arrive dans la Skool, ton tableau de bord, et comment on avance ensemble. Environ 1 h 30, avec un temps pour vos questions. Ajoute-la à ton agenda pour ne pas la rater. Ton lien d'accès arrive par mail.</p>
+        <p>Une présentation gratuite en ligne, avec tous les inscrits : je présente tout ce qui arrive dans la Skool, ton tableau de bord, et comment on avance ensemble. Environ 1 h 30, avec un temps pour vos questions. Ajoute-la à ton agenda pour ne pas la rater.</p>
         <div class="cal"><a class="go" id="calg" href="#" target="_blank" rel="noopener">Google Agenda</a><button class="go sec" id="cali">iPhone / Apple</button></div>
         <p class="invmsg" id="calmsg" role="status" hidden></p>
+        <h3 style="margin-top:26px">Il te reste une étape.</h3>
+        <p>Le live se passe dans la DONDA<sup>+</sup> Skool, ma communauté d'artistes. C'est gratuit, et il faut en faire partie pour entrer dans le live. Mets la même adresse mail qu'ici.</p>
+        <a class="skbtn" href="https://www.skool.com/studio-virtuel-8936/about" target="_blank" rel="noopener">Rejoindre la Skool</a>
       </div>
       <div class="panel lg beam">
         <div class="scene"><div class="tilt" id="tilt"><div class="pass" id="pass">
@@ -784,9 +787,9 @@ function finish(){if(!FREIN)FREIN=lefrein();outils();
  window.scrollTo({top:0,behavior:"smooth"});step=7;if(!RETOUR)sayStep(7);
 }
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-(function(){var T="Présentation en direct · DONDA+ Skool",D="Présentation gratuite en ligne, en groupe, avec Donda : tout ce qui arrive dans la DONDA+ Skool, ton tableau de bord, et comment on avance ensemble. Le lien arrive par mail.",A="20270202T190000Z",B="20270202T203000Z";
+(function(){var T="Présentation en direct · DONDA+ Skool",D="Présentation gratuite en ligne, en groupe, avec Donda : tout ce qui arrive dans la DONDA+ Skool, ton tableau de bord, et comment on avance ensemble. Ça se passe dans la DONDA+ Skool (gratuite), il faut en faire partie pour entrer : https://www.skool.com/studio-virtuel-8936/about",A="20270202T190000Z",B="20270202T203000Z";
  $("#calg").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(T)+"&dates="+A+"/"+B+"&details="+encodeURIComponent(D);
- function noter(btn){compte("agenda");btn.classList.add("fait");var m=$("#calmsg");m.innerHTML="<b>✓ C'est noté.</b> Le lien de la présentation arrive par mail avant le 2 février.";m.hidden=false;
+ function noter(btn){compte("agenda");btn.classList.add("fait");var m=$("#calmsg");m.innerHTML="<b>✓ C'est noté.</b> Pense à rejoindre la Skool juste en dessous : c'est là que ça se passe.";m.hidden=false;
   if(LIVE&&TOK){fetch(API+"/appel?v=agenda&t="+TOK).catch(function(){})}}
  $("#calg").addEventListener("click",function(){noter(this)});
  $("#cali").onclick=function(){var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DONDA+//Appel//FR","BEGIN:VEVENT","UID:appel-20270202@donda","DTSTAMP:20261220T000000Z","DTSTART:"+A,"DTEND:"+B,"SUMMARY:"+T,"DESCRIPTION:"+D.replace(/,/g,"\\,"),"BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:"+T,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
