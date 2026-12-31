@@ -66,6 +66,9 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .liens{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .alt{background:none;border:0;padding:6px 0 0;color:var(--ambre-t);font:600 13px Inter;cursor:pointer}
 .ex{padding-top:6px;color:var(--ambre-t);font:600 13px Inter;text-decoration:underline;text-underline-offset:2px}
+.exlock{display:inline-block;margin-top:6px;padding:5px 11px;border-radius:99px;font:500 12.5px/1.2 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;background:rgba(255,255,255,.3);border:1px solid rgba(42,28,16,.16);color:rgba(42,20,6,.62)}
+.exlock i{font-style:normal;color:#8a4a08}
+html.sombre .exlock{background:rgba(255,240,225,.1);border-color:rgba(255,230,200,.2);color:rgba(246,236,223,.68)}html.sombre .exlock i{color:#fea712}
 .due{font:700 12px 'Courier New',monospace;white-space:nowrap;text-align:right;color:var(--gris)}
 .btn{font:400 20px Anton;letter-spacing:.03em;background:var(--ambre);color:var(--encre);border:0;border-radius:10px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:50px}
 .btn:hover{background:var(--dore)}
@@ -312,6 +315,8 @@ function schema(m){ // « Tes 7 prochains posts suivent ce schéma : 4 d'attract
  return`Tes 7 prochains posts suivent ce schéma : ${parts.slice(0,-1).join(', ')} et ${parts[parts.length-1]}.`;
 }
 /* Version gratuite : seulement les idées écrites (les inspis sont dans le tableau de bord Premium) */
+/* Version gratuite : les vrais posts en exemple se voient, grisés, sur les 3 premiers posts (Donda, 31/12). Clic = page des formules. Jamais dans le tableau de bord. */
+const exGrise=n=>window.IN_TDB||(window.INSPIS_TDB||[]).length||n>2?'':'<a class="exlock" href="https://www.skool.com/studio-virtuel-8936/plans" target="_blank" rel="noopener" title="Les vrais posts en exemple sont dans le Premium">Voir un vrai post en exemple<i> · Premium</i></a>';
 function pool(t){const b=IDEES[S.profil][t];return(b[S.step]||[]).concat(b.tous.filter(x=>!(b[S.step]||[]).includes(x)))}
 function plan(){const st=MIX[S.step],R=RYTHMES[S.rythme],cnt={A:0,L:0,E:0,C:0},used={A:0,L:0,E:0,C:0},out=[];
  for(const c of st.ordre)used[c]+=R.cycles;
@@ -333,7 +338,7 @@ function render(){
  $('why').textContent='Pourquoi 7 ? C\'est assez court pour le tenir, et assez long pour que chaque type de post revienne. Le mélange, lui, dépend de ton étape. '+info[2];
  $('rythme').textContent=rythmeTxt();
  const C=plan();
- $('list').innerHTML=C.map((cy,c)=>`<div class="sec"><div class="head"><h2>Cycle ${c+1} · posts ${c*7+1} à ${c*7+7}</h2><span class="sys">${cy.filter(x=>S.done[x.k]).length}/${cy.length}</span></div>${cy.map(x=>{const day=dayOf(x.n);return`<div class="it t-${x.ty}${S.done[x.k]?' done':''}"><input type="checkbox" data-k="${x.k}" ${S.done[x.k]?'checked':''} aria-label="${x.conseil?'Fait':'Posté'} : ${esc(x.idee)}"><div><span class="tag">${TYPES[x.ty]}</span><b>${esc(x.idee)}</b><span class="liens"><button type="button" class="alt" data-a="${x.k}">↻ Autre idée</button></span></div><span class="due">${x.conseil?'pendant ce cycle':day?fmt(day):'Post '+(x.n+1)}</span></div>`}).join('')}</div>`).join('');
+ $('list').innerHTML=C.map((cy,c)=>`<div class="sec"><div class="head"><h2>Cycle ${c+1} · posts ${c*7+1} à ${c*7+7}</h2><span class="sys">${cy.filter(x=>S.done[x.k]).length}/${cy.length}</span></div>${cy.map(x=>{const day=dayOf(x.n);return`<div class="it t-${x.ty}${S.done[x.k]?' done':''}"><input type="checkbox" data-k="${x.k}" ${S.done[x.k]?'checked':''} aria-label="${x.conseil?'Fait':'Posté'} : ${esc(x.idee)}"><div><span class="tag">${TYPES[x.ty]}</span><b>${esc(x.idee)}</b><span class="liens"><button type="button" class="alt" data-a="${x.k}">↻ Autre idée</button>${x.conseil?'':exGrise(x.n)}</span></div><span class="due">${x.conseil?'pendant ce cycle':day?fmt(day):'Post '+(x.n+1)}</span></div>`}).join('')}</div>`).join('');
  const all=C.flat(),n=all.filter(x=>S.done[x.k]).length,p=Math.round(n/all.length*100);
  $('pt').textContent=`${n} / ${all.length} faits`;$('pp').textContent=p+' %';$('pb').style.width=p+'%';
  $('d').value=S.date||'';$('n').value=S.nom||'';
